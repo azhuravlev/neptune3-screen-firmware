@@ -1,0 +1,247 @@
+Page err_bedunder
+    Attributes
+        ID                 : 0
+        Scope              : local
+        Send Component ID  : disabled
+        Opacity            : 127
+        Width              : 272
+        Effect             : load
+        Locked             : no
+        Swide up page ID   : disabled
+        Swide down page ID : disabled
+        Swide left page ID : disabled
+        Swide right page ID: disabled
+        Fill               : no background (transparent)
+    
+    Events
+        Preinitialize Event
+            dim=100
+            t0.font=0
+            t1.font=0
+            t2.font=0
+            if(langue==0)
+            {
+                t0.font=1
+                t1.font=1
+                t2.font=1
+                t0.txt="确定"
+                t1.txt="请检查热床热敏接口是否断开"
+                t2.txt="热床超过最低温度限制"
+            }else if(langue==1)
+            {
+                t0.txt="Confirm"
+                t1.txt="Please check the thermistor\rinterface of the heatbed is\rshort-circuited or not."
+                t2.txt="Heatbed is too lowperature"
+            }else if(langue==2)
+            {
+                t0.txt="Confirmar"
+                t1.txt="Compruebe que el conector del termistor de la cama caliente está desconectado"
+                t2.txt="La temperatura del lecho térmico es demasiado baja"
+            }else if(langue==3)
+            {
+                t0.txt="Confirmer"
+                t1.txt="Veuillez vérifier si l'interface thermique du lit chauffant est déconnectée"
+                t2.txt="La température du lit chauffant est trop basse"
+            }else if(langue==4)
+            {
+                t0.txt="Conferma"
+                t1.txt="Controllare che l’interfaccia termistore del letto riscaldato sia cortocircuita o meno."
+                t2.txt="Il letto riscaldato ha una temperatura troppo bassa"
+            }else if(langue==5)
+            {
+                t0.txt="Подтверждать"
+                t1.txt="проверьте, является ли термисторный интерфейс тепловой платформы короткого замыкания."
+                t2.txt="Тепловая платформа имеет слишком низкую температуру"
+            }else if(langue==6)
+            {
+                t0.txt="Bestätigen"
+                t1.txt="bitte überprüfen Sie, ob die Thermistorschnittstelle des Heizbetts getrennt ist."
+                t2.txt="Die Temperatur des Heizbetts ist zu niedrig"
+            }else if(langue==7)
+            {
+                t0.font=1
+                t1.font=1
+                t2.font=1
+                t0.txt="確認"
+                t1.txt="ヒートベッドのサーミスタインタフェースが切れていないかを確認してください。"
+                t2.txt="ヒートベッドの温度が低すぎる"
+            }
+            losspage=1
+            wepo losspage,5
+        
+Text t1
+    Attributes
+        ID                      : 2
+        Scope                   : local
+        Dragging                : 0
+        Send Component ID       : disabled
+        Opacity                 : 127
+        x coordinate            : 11
+        y coordinate            : 235
+        Width                   : 249
+        Height                  : 90
+        Effect                  : load
+        Fill                    : transparent
+        Associated Keyboard     : none
+        Font ID                 : 0
+        Back. Color             : 65535
+        Cropped Back. Picture ID: 65535
+        Back. Picture ID        : 65535
+        Font Color              : 65535
+        Horizontal Alignment    : center
+        Vertical Alignment      : center
+        Input Type              : character
+        Text                    : Please check the thermistor \r\ninterface of the heatbed is \r\nshort-circuited or not.
+        Max. Text Size          : 512
+        Word wrap               : enabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+    
+    Events
+        Touch Press Event
+            if(langue==0)
+            {
+                t1.txt="热床超过最大温度限制，请检查热床热敏接口是否短接"
+            }else if(langue==1)
+            {
+                t1.txt="Le chauffage du lit chauffant échoue ; si la température du lit chauffant n'atteint pas la différence de température définie dans le délai défini, une erreur sera signalée ; veuillez vérifier les paramètres du fichier de configuration ou vérifier si l'alimentation électrique est suffisante"
+            }else if(langue==2)
+            {
+                t1.txt="Fallo en el calentamiento de la boquilla; \r error si la boquilla no alcanza la diferencia de temperatura establecida dentro del tiempo establecido; compruebe los ajustes del perfil o compruebe si la fuente de alimentación tiene suficiente potencia"
+            }else if(langue==3)
+            {
+                t1.txt="Il riscaldamento del letto è fallito; se il piano riscaldato non raggiunge la differenza di temperatura impostata entro il tempo impostato, verrà segnalato un errore; verificare le impostazioni del file di configurazione o se l'alimentazione è sufficiente."
+            }else if(langue==4)
+            {
+                t1.txt=" Il riscaldamento dell'ugello è fallito; \r se l'ugello non raggiunge la differenza di temperatura impostata entro il tempo impostato, verrà segnalato un errore; verificare le impostazioni del file di configurazione o se l'alimentazione è sufficiente."
+            }else if(langue==5)
+            {
+                t1.txt="Подогрев сопла не работает; \r если сопло не достигает установленной разницы температур в течение установленного времени, будет сообщено об ошибке; пожалуйста, проверьте настройки файла конфигурации или достаточно ли питания."
+            }else if(langue==6)
+            {
+                t1.txt="          Düsenheizung ausgefallen, \r wenn die Düse die eingestellte Temperaturdifferenz nicht innerhalb der eingestellten Zeit erreicht, wird ein Fehler gemeldet. Bitte überprüfen Sie die Einstellungen der Konfigurationsdatei oder ob die Stromversorgung ausreichtend ist "
+            }else if(langue==7)
+            {
+                t1.txt="ノズルの加熱が失敗しました。\r 設定時間内にノズルが設定温度差に達しない場合、エラーが報告されます。構成ファイルの設定や電源が十分かどうかを確認してください。"
+            }
+            losspage=42
+            wepo losspage,5
+        
+Text t0
+    Attributes
+        ID                      : 5
+        Scope                   : local
+        Dragging                : 0
+        Send Component ID       : disabled
+        Opacity                 : 127
+        x coordinate            : 86
+        y coordinate            : 341
+        Width                   : 100
+        Height                  : 30
+        Effect                  : load
+        Fill                    : transparent
+        Associated Keyboard     : none
+        Font ID                 : 1
+        Back. Color             : 65535
+        Cropped Back. Picture ID: 65535
+        Back. Picture ID        : 65535
+        Font Color              : 65535
+        Horizontal Alignment    : center
+        Vertical Alignment      : center
+        Input Type              : character
+        Text                    : 确认
+        Max. Text Size          : 32
+        Word wrap               : enabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+    
+Text t2
+    Attributes
+        ID                      : 7
+        Scope                   : local
+        Dragging                : 0
+        Send Component ID       : disabled
+        Opacity                 : 127
+        x coordinate            : 10
+        y coordinate            : 171
+        Width                   : 249
+        Height                  : 65
+        Effect                  : load
+        Fill                    : transparent
+        Associated Keyboard     : none
+        Font ID                 : 0
+        Back. Color             : 65535
+        Cropped Back. Picture ID: 65535
+        Back. Picture ID        : 65535
+        Font Color              : 65535
+        Horizontal Alignment    : center
+        Vertical Alignment      : bottom
+        Input Type              : character
+        Text                    : Heatbed is too lowperature
+        Max. Text Size          : 128
+        Word wrap               : enabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+    
+Picture p0
+    Attributes
+        ID               : 1
+        Scope            : global
+        Dragging         : 0
+        Send Component ID: disabled
+        Opacity          : 127
+        x coordinate     : 9
+        y coordinate     : 77
+        Width            : 252
+        Height           : 312
+        Effect           : load
+        Picture ID       : 87
+    
+Picture p1
+    Attributes
+        ID               : 4
+        Scope            : local
+        Dragging         : 0
+        Send Component ID: disabled
+        Opacity          : 127
+        x coordinate     : 86
+        y coordinate     : 333
+        Width            : 102
+        Height           : 43
+        Effect           : load
+        Picture ID       : 128
+    
+Hotspot m0
+    Attributes
+        ID               : 6
+        Scope            : local
+        Dragging         : 0
+        Send Component ID: disabled
+        Opacity          : 127
+        x coordinate     : 74
+        y coordinate     : 325
+        Width            : 127
+        Height           : 60
+        Effect           : load
+    
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+                beep 50
+            }
+        
+        Touch Release Event
+            page main
+        
+Timer tm0
+    Attributes
+        ID         : 3
+        Scope      : local
+        Period (ms): 1000
+        Enabled    : yes
+    
+    Events
+        Timer Event
+            beep 500
+        

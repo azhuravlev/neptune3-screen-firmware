@@ -1,0 +1,295 @@
+Page console
+    Attributes
+        ID                 : 0
+        Scope              : local
+        Send Component ID  : disabled
+        Opacity            : 127
+        Width              : 272
+        Effect             : load
+        Locked             : no
+        Swide up page ID   : disabled
+        Swide down page ID : disabled
+        Swide left page ID : disabled
+        Swide right page ID: disabled
+        Fill               : picture
+        Back. Picture ID   : 195
+    
+    Events
+        Preinitialize Event
+            slt0.aph=127
+            if(en_dim==1)
+            {
+                tm_rest.en=1
+            }
+            losspage=32
+            wepo losspage,5
+        
+        Touch Press Event
+            if(en_dim==1)
+            {
+                rest_count=0
+                tm_rest.en=1
+                dim=multiset.h0.val
+            }
+        
+Variable (int32) tot_len
+    Attributes
+        ID   : 8
+        Scope: local
+        Value: 0
+    
+Variable (int32) str_len
+    Attributes
+        ID   : 9
+        Scope: local
+        Value: 0
+    
+Variable (string) buf
+    Attributes
+        ID            : 10
+        Scope         : global
+        Text          : newtxt
+        Max. Text Size: 1088
+    
+Text t5
+    Attributes
+        ID                      : 2
+        Scope                   : local
+        Dragging                : 0
+        Send Component ID       : disabled
+        Opacity                 : 127
+        x coordinate            : 30
+        y coordinate            : 10
+        Width                   : 203
+        Height                  : 25
+        Effect                  : load
+        Fill                    : transparent
+        Associated Keyboard     : none
+        Font ID                 : 0
+        Back. Color             : 65535
+        Cropped Back. Picture ID: 65535
+        Back. Picture ID        : 65535
+        Font Color              : 65535
+        Horizontal Alignment    : center
+        Vertical Alignment      : center
+        Input Type              : character
+        Text                    : Console
+        Max. Text Size          : 128
+        Word wrap               : disabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+    
+Text t0
+    Attributes
+        ID                      : 4
+        Scope                   : global
+        Dragging                : 0
+        Send Component ID       : disabled
+        Opacity                 : 127
+        x coordinate            : 10
+        y coordinate            : 441
+        Width                   : 195
+        Height                  : 37
+        Effect                  : load
+        Fill                    : transparent
+        Associated Keyboard     : none
+        Font ID                 : 0
+        Back. Color             : 65535
+        Cropped Back. Picture ID: 65535
+        Back. Picture ID        : 65535
+        Font Color              : 65535
+        Horizontal Alignment    : left
+        Vertical Alignment      : center
+        Input Type              : character
+        Text                    : Send code...
+        Max. Text Size          : 64
+        Word wrap               : disabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+    
+SLText slt0
+    Attributes
+        ID                      : 7
+        Scope                   : global
+        Dragging                : 0
+        Send Component ID       : disabled
+        Opacity                 : 127
+        x coordinate            : 3
+        y coordinate            : 42
+        Width                   : 266
+        Height                  : 393
+        Effect                  : load
+        Fill                    : transparent
+        Associated Keyboard     : none
+        Font ID                 : 2
+        Back. Color             : 65535
+        Cropped Back. Picture ID: 65535
+        Back. Picture ID        : 65535
+        Font Color              : 65535
+        Horizontal Alignment    : left
+        Swide left page ID      : 1
+        Text                    : 
+        Max. Text Size          : 1024
+        Word wrap               : enabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+    
+Hotspot m0
+    Attributes
+        ID               : 1
+        Scope            : local
+        Dragging         : 0
+        Send Component ID: disabled
+        Opacity          : 127
+        x coordinate     : 0
+        y coordinate     : 0
+        Width            : 88
+        Height           : 40
+        Effect           : load
+    
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+                beep 50
+            }
+            if(en_dim==1)
+            {
+                rest_count=0
+                tm_rest.en=1
+                dim=multiset.h0.val
+            }
+        
+        Touch Release Event
+            printh 5A A5
+            printh 06
+            printh 83
+            printh 42 01
+            printh 01
+            printh 00 01
+        
+Hotspot m1
+    Attributes
+        ID               : 5
+        Scope            : local
+        Dragging         : 0
+        Send Component ID: disabled
+        Opacity          : 127
+        x coordinate     : 228
+        y coordinate     : 438
+        Width            : 43
+        Height           : 41
+        Effect           : load
+    
+    Events
+        Touch Release Event
+            if(t0.txt!="Send code...")
+            {
+                if(t0.txt!="")
+                {
+                    strlen t0.txt,str_len.val
+                    tot_len.val=str_len.val+4
+                    printh 5A A5
+                    prints tot_len.val,1
+                    printh 42
+                    printh 42 01
+                    prints str_len.val,1
+                    prints t0.txt,0
+                    t0.txt+="\r"
+                    //    buf.txt="> "+t0.txt+slt0.txt
+                    //    slt0.txt=buf.txt
+                    t0.txt="Send code..."
+                }
+            }
+        
+Hotspot m2
+    Attributes
+        ID               : 6
+        Scope            : local
+        Dragging         : 0
+        Send Component ID: disabled
+        Opacity          : 127
+        x coordinate     : 0
+        y coordinate     : 438
+        Width            : 186
+        Height           : 41
+        Effect           : load
+    
+    Events
+        Touch Release Event
+            if(t0.txt=="Send code...")
+            {
+                kbd.t0.txt=""
+            }else
+            {
+                kbd.t0.txt=t0.txt
+            }
+            slt0.aph=40
+            page kbd
+        
+Hotspot m3
+    Attributes
+        ID               : 11
+        Scope            : local
+        Dragging         : 0
+        Send Component ID: disabled
+        Opacity          : 127
+        x coordinate     : 225
+        y coordinate     : 0
+        Width            : 47
+        Height           : 43
+        Effect           : load
+    
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+                beep 50
+            }
+            if(en_dim==1)
+            {
+                rest_count=0
+                tm_rest.en=1
+                dim=multiset.h0.val
+            }
+        
+        Touch Release Event
+            slt0.txt=""
+        
+Hotspot m4
+    Attributes
+        ID               : 12
+        Scope            : local
+        Dragging         : 0
+        Send Component ID: disabled
+        Opacity          : 127
+        x coordinate     : 184
+        y coordinate     : 438
+        Width            : 43
+        Height           : 41
+        Effect           : load
+    
+    Events
+        Touch Release Event
+            macro.cb0.txt=t0.txt
+            slt0.aph=40
+            page macro
+        
+Timer tm_rest
+    Attributes
+        ID         : 3
+        Scope      : local
+        Period (ms): 1000
+        Enabled    : no
+    
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+                dim=default_dim
+                rest_count=0
+                tm_rest.en=0
+            }
+        

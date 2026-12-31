@@ -1,0 +1,311 @@
+Page warn_aux
+    Attributes
+        ID                 : 0
+        Scope              : local
+        Send Component ID  : disabled
+        Opacity            : 127
+        Width              : 272
+        Effect             : load
+        Locked             : no
+        Swide up page ID   : disabled
+        Swide down page ID : disabled
+        Swide left page ID : disabled
+        Swide right page ID: disabled
+        Fill               : no background (transparent)
+    
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+                tm_rest.en=1
+            }
+            t3.font=0
+            t4.font=0
+            t5.font=0
+            if(langue==0)
+            {
+                t3.font=1
+                t4.font=1
+                t5.font=1
+                t3.txt="辅助调平的方法是通过旋转平台下方的手拧螺母调整喷嘴与平台的距离(A4纸厚度)"
+                t4.txt="确认"
+                t5.txt="取消"
+            }else if(langue==1)
+            {
+                t3.txt="Adjust the distance between the nozzle and the bed by turning the nut (about A4 paper thickness)"
+                t4.txt="Confirm"
+                t5.txt="Cancle"
+            }else if(langue==2)
+            {
+                t3.txt="Ajuste la distancia entre la boquilla y la cama girando la tuerca (sobre un grosor de papel A4)"
+                t4.txt="Confirmar"
+                t5.txt="Cancelar"
+            }else if(langue==3)
+            {
+                t3.txt="Réglez la distance entre la buse et le lit en tournant l'écrou (épaisseur de papier A4 environ)"
+                t4.txt="confirmer"
+                t5.txt="Annuler"
+            }else if(langue==4)
+            {
+                t3.txt="Regolare la distanza tra l'ugello e il letto ruotando il dado (circa lo spessore della carta A4)"
+                t4.txt="Conferma"
+                t5.txt="Annulla"
+            }else if(langue==5)
+            {
+                t3.txt="Отрегулируйте расстояние между соплом и станиной, поворачивая гайку (толщина бумаги примерно А4)."
+                t4.txt="Подтверждать"
+                t5.txt="Отмена"
+            }else if(langue==6)
+            {
+                t3.txt="Passen Sie den Abstand zwischen der Düse und dem Bett an, indem Sie die Mutter drehen (etwa A4-Papierstärke)."
+                t4.txt="Bestätigen"
+                t5.txt="Stornieren"
+            }else if(langue==7)
+            {
+                t3.font=1
+                t4.font=1
+                t5.font=1
+                t3.txt="ナットを回してノズルとベッドの距離を調整します（A4用紙の厚さ程度）"
+                t4.txt="確認"
+                t5.txt="キャンセルs"
+            }
+        
+        Touch Press Event
+            if(en_dim==1)
+            {
+                rest_count=0
+                tm_rest.en=1
+                dim=multiset.h0.val
+            }
+        
+Variable (int32) va0
+    Attributes
+        ID   : 6
+        Scope: local
+        Value: 0
+    
+Text t3
+    Attributes
+        ID                      : 2
+        Scope                   : local
+        Dragging                : 0
+        Send Component ID       : disabled
+        Opacity                 : 127
+        x coordinate            : 13
+        y coordinate            : 121
+        Width                   : 249
+        Height                  : 75
+        Effect                  : load
+        Fill                    : transparent
+        Associated Keyboard     : none
+        Font ID                 : 1
+        Back. Color             : 65535
+        Cropped Back. Picture ID: 65535
+        Back. Picture ID        : 65535
+        Font Color              : 65535
+        Horizontal Alignment    : center
+        Vertical Alignment      : center
+        Input Type              : character
+        Text                    : 辅助调平的方法是通过旋转平台下方的手拧螺母调整喷嘴与平台的距离(A4纸厚度)
+        Max. Text Size          : 256
+        Word wrap               : enabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+    
+    Events
+        Touch Press Event
+            if(en_dim==1)
+            {
+                rest_count=0
+                tm_rest.en=1
+                dim=multiset.h0.val
+            }
+        
+Text t4
+    Attributes
+        ID                      : 3
+        Scope                   : local
+        Dragging                : 0
+        Send Component ID       : disabled
+        Opacity                 : 127
+        x coordinate            : 23
+        y coordinate            : 330
+        Width                   : 104
+        Height                  : 45
+        Effect                  : load
+        Fill                    : transparent
+        Associated Keyboard     : none
+        Font ID                 : 1
+        Back. Color             : 65535
+        Cropped Back. Picture ID: 65535
+        Back. Picture ID        : 65535
+        Font Color              : 65535
+        Horizontal Alignment    : center
+        Vertical Alignment      : center
+        Input Type              : character
+        Text                    : 确认
+        Max. Text Size          : 10
+        Word wrap               : disabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+    
+    Events
+        Touch Press Event
+            printh 5A A5
+            printh 06
+            printh 83
+            printh 10 44
+            printh 01
+            printh 00 14
+            if(en_beep==1)
+            {
+                beep 50
+            }
+            if(en_dim==1)
+            {
+                rest_count=0
+                tm_rest.en=1
+                dim=multiset.h0.val
+            }
+        
+        Touch Release Event
+            level_aux.q1.picc=179
+            level_aux.q2.picc=179
+            level_aux.q3.picc=179
+            level_aux.q4.picc=179
+            level_aux.q5.picc=179
+            level_aux.q6.picc=179
+            level_aux.q7.picc=179
+            page level_aux
+        
+Text t5
+    Attributes
+        ID                      : 7
+        Scope                   : local
+        Dragging                : 0
+        Send Component ID       : disabled
+        Opacity                 : 127
+        x coordinate            : 140
+        y coordinate            : 331
+        Width                   : 103
+        Height                  : 44
+        Effect                  : load
+        Fill                    : transparent
+        Associated Keyboard     : none
+        Font ID                 : 1
+        Back. Color             : 65535
+        Cropped Back. Picture ID: 65535
+        Back. Picture ID        : 65535
+        Font Color              : 65535
+        Horizontal Alignment    : center
+        Vertical Alignment      : center
+        Input Type              : character
+        Text                    : 取消
+        Max. Text Size          : 10
+        Word wrap               : disabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+    
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+                beep 50
+            }
+            if(en_dim==1)
+            {
+                rest_count=0
+                tm_rest.en=1
+                dim=multiset.h0.val
+            }
+        
+        Touch Release Event
+            if(main.va0.val==1) //Pro
+            {
+                page leveldata_36
+            }else if(main.va0.val==2) //MAX
+            {
+                page aux49_data
+            }else if(main.va0.val==3) //PLUS
+            {
+                //page aux64_data
+                page aux63_data
+            }else
+            {
+                page leveldata_36
+            }
+        
+Picture p0
+    Attributes
+        ID               : 1
+        Scope            : local
+        Dragging         : 0
+        Send Component ID: disabled
+        Opacity          : 127
+        x coordinate     : 10
+        y coordinate     : 80
+        Width            : 253
+        Height           : 313
+        Effect           : load
+        Picture ID       : 149
+    
+Picture p1
+    Attributes
+        ID               : 4
+        Scope            : local
+        Dragging         : 0
+        Send Component ID: disabled
+        Opacity          : 127
+        x coordinate     : 80
+        y coordinate     : 213
+        Width            : 116
+        Height           : 108
+        Effect           : load
+        Picture ID       : 177
+    
+    Events
+        Touch Press Event
+            if(en_dim==1)
+            {
+                rest_count=0
+                tm_rest.en=1
+                dim=multiset.h0.val
+            }
+        
+Timer tm0
+    Attributes
+        ID         : 5
+        Scope      : local
+        Period (ms): 500
+        Enabled    : yes
+    
+    Events
+        Timer Event
+            va0.val++
+            if(va0.val==1)
+            {
+                p1.pic=177
+            }else if(va0.val==2)
+            {
+                p1.pic=178
+                va0.val=0
+            }
+        
+Timer tm_rest
+    Attributes
+        ID         : 8
+        Scope      : local
+        Period (ms): 1000
+        Enabled    : no
+    
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+                dim=default_dim
+                rest_count=0
+                tm_rest.en=0
+            }
+        
