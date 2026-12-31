@@ -64,7 +64,18 @@ if(restFlag!=0x12345678)
   repo en_dim,130
 }
 baud=115200
-multiset.h0.val=50
+//n3s-3: яркость (135) и время гашения в секундах (140) пишет страница set; 0 — по умолчанию
+repo sys1,135
+if(sys1==0)
+{
+  sys1=50
+}
+multiset.h0.val=sys1
+repo sys1,140
+if(sys1!=0)
+{
+  default_re_time=sys1
+}
 dim=multiset.h0.val
 printh 00 00 00 ff ff ff 88 ff ff ff//输出上电信息到串口
 com_star

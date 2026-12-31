@@ -907,24 +907,6 @@ component tm0 {    # Timer, id 24
           ledcontrl.led2.pic=76
           adjustzoffset.led2.pic=76
         }
-        if(set.va1.val==0)
-        {
-          set.filamentdec.pic=76
-          adjustzoffset.filamentdec.pic=76
-        }else if(set.va1.val==1)
-        {
-          set.filamentdec.pic=77
-          adjustzoffset.filamentdec.pic=77
-        }
-        if(multiset.plrbutton.val==1)
-        {
-          plr.pic=77
-          adjustzoffset.plr.pic=77
-        }else if(multiset.plrbutton.val==0)
-        {
-          plr.pic=76
-          adjustzoffset.plr.pic=76
-        }
         if(adjustzoffset.zoffset_value.val==1)
         {
           adjustzoffset.p0.pic=65
@@ -1187,13 +1169,6 @@ component filamentdec {  # Picture, id 30
         }
     }
     event codesup {  # Touch Release Event
-        if(set.va1.val==0)
-        {
-          set.filamentdec.pic=90
-        }else if(set.va1.val==1)
-        {
-          set.filamentdec.pic=91
-        }
         q2.picc=53
     }
 }
