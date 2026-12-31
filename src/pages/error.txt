@@ -1,0 +1,290 @@
+# Page "error" — slot 69 (was the empty "warn_aux" page). Ошибка Klipper и восстановление.
+# Шлёт 0x4203 = 69 при показе, кнопки — 0x5008:
+#   1 Restart; 2 Firmware restart; 3 Reboot host; 4 OK. Без «назад».
+# ttitle, tmsg, thint заполняет сервис и прячет лишние кнопки (vis).
+# Шаблоны ": ИМЯ" hmitool берёт из исходного .HMI, поэтому блоки расписаны полностью.
+
+page error {
+    type     = 121
+    vscope   = 0
+    drag     = 0
+    sendkey  = 0
+    aph      = 127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0
+    first    = 0
+    time     = 300
+    lockobj  = 0
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255
+    down     = 255
+    left     = 255
+    right    = 255
+    sta      = 1
+    bco      = rgb(20,23,28)
+    pic      = 65535
+    event codesload {
+        printh 5A A5 06 83 42 03 01 00 45
+    }
+    event codesloadend {}
+    event codesdown {}
+    event codesup {}
+    event codesunload {}
+}
+
+component picon {
+    type     = 112
+    vscope   = 0
+    x        = 8
+    y        = 8
+    w        = 40
+    h        = 40
+    pic      = 248    # report
+    event codesdown {}
+    event codesup {}
+}
+
+component ttitle {
+    type     = 116
+    vscope   = 0
+    x        = 56
+    y        = 0
+    w        = 208
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = "Error"
+    txt_maxl = 40
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tmsg {
+    type     = 116
+    vscope   = 0
+    x        = 8
+    y        = 64
+    w        = 256
+    h        = 120
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 0
+    pw       = 0
+    txt      = ""
+    txt_maxl = 300
+    isbr     = 1
+    spax     = 0
+    spay     = 2
+    event codesdown {}
+    event codesup {}
+}
+
+component thint {
+    type     = 116
+    vscope   = 0
+    x        = 8
+    y        = 188
+    w        = 256
+    h        = 60
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(240,160,32)
+    xcen     = 0
+    ycen     = 0
+    pw       = 0
+    txt      = ""
+    txt_maxl = 120
+    isbr     = 1
+    spax     = 0
+    spay     = 2
+    event codesdown {}
+    event codesup {}
+}
+
+component b1 {
+    type     = 98
+    vscope   = 0
+    x        = 4
+    y        = 256
+    w        = 264
+    h        = 52
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(40,46,56)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "Restart"
+    txt_maxl = 24
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 01
+    }
+}
+
+component b2 {
+    type     = 98
+    vscope   = 0
+    x        = 4
+    y        = 312
+    w        = 264
+    h        = 52
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(40,46,56)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "Firmware restart"
+    txt_maxl = 24
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 02
+    }
+}
+
+component b3 {
+    type     = 98
+    vscope   = 0
+    x        = 4
+    y        = 368
+    w        = 264
+    h        = 52
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(40,46,56)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "Reboot host"
+    txt_maxl = 24
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 03
+    }
+}
+
+component b4 {
+    type     = 98
+    vscope   = 0
+    x        = 4
+    y        = 424
+    w        = 264
+    h        = 52
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(40,46,56)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "OK"
+    txt_maxl = 24
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 04
+    }
+}

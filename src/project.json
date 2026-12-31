@@ -275,7 +275,7 @@
     },
     {
       "entry": "66.pa",
-      "file": "pages/leveldata_16.txt"
+      "file": "pages/journal.txt"
     },
     {
       "entry": "67.pa",
@@ -287,7 +287,7 @@
     },
     {
       "entry": "69.pa",
-      "file": "pages/warn_aux.txt"
+      "file": "pages/error.txt"
     },
     {
       "entry": "70.pa",

@@ -1,173 +1,33 @@
-# ==========================================================================
-#  Page "err_bedheat"  -  mục 44.pa trong screen.HMI  -  tạo bởi hmitool 1.2.0
-#
-#  Sửa file này như sửa code, rồi chạy:   hmitool build <thư mục dự án>
-#   * Mỗi khối "component TÊN { ... }" là một component; thứ tự khối = id.
-#   * Thêm component: chép một khối cùng loại rồi đổi TÊN (hoặc viết
-#     "component TÊN : MẪU {" để lấy component MẪU làm khuôn). Xoá: xoá khối.
-#   * id, endx, endy tự tính. Thuộc tính không ghi = giữ giá trị cũ / của mẫu.
-#   * Giá trị: số (12, 0xFF, -5), "chuỗi" (escape kiểu JSON: \r\n, \"),
-#     rgb(r,g,b) cho màu, hex:0a0b cho dữ liệu thô. Sau dấu # là chú thích.
-#   * Code sự kiện nằm trong "event TÊN {" ... "}", mỗi dòng thụt 8 dấu cách.
-# ==========================================================================
+# Page "err_bedheat": опустошена, ошибки показывает страница error (69).
 
-page err_bedheat {    # Page, id 0
-    type     = 121    # Page
-    vscope   = 0      # local
-    drag     = 0      # no
-    disup    = 0      # no
-    sendkey  = 0      # không gửi id
-    aph      = 127    # độ đục 0..127
+page err_bedheat {
+    type     = 121
+    vscope   = 0
+    drag     = 0
+    sendkey  = 0
+    aph      = 127
     movex    = 0
     movey    = 0
     x        = 0
     y        = 0
     w        = 272
     h        = 480
-    effect   = 0      # load
+    effect   = 0
     first    = 0
-    time     = 300    # thời gian hiệu ứng (ms)
-    lockobj  = 0      # no
+    time     = 300
+    lockobj  = 0
     groupid0 = 0
     groupid1 = 0
-    up       = 255    # tắt (không vuốt chuyển page)
-    down     = 255    # tắt (không vuốt chuyển page)
-    left     = 255    # tắt (không vuốt chuyển page)
-    right    = 255    # tắt (không vuốt chuyển page)
-    sta      = 0      # không nền
-    bco      = 65535  # rgb(255,255,255)
-    pic      = 65535  # không có
-    event codesload {  # Preinitialize Event
-        com_stop
-        dim=100
-        t0.font=0
-        t1.font=0
-        t0.txt="Bed heating failed"
-        t1.txt="If the heatbed does not reach the set temperature difference within the set time, an error will be reported; please check the configuration file settings or whether the power supply is sufficient."
-        losspage=1
-        wepo losspage,5
-    }
-    event codesloadend {}  # Postinitialize Event
-    event codesdown {}  # Touch Press Event
-    event codesup {}  # Touch Release Event
-    event codesunload {}  # Page Exit Event
-}
-
-component p0 {      # Picture, id 1
-    type     = 112  # Picture
-    vscope   = 0    # local
-    drag     = 0    # no
-    disup    = 0    # no
-    sendkey  = 0    # không gửi id
-    aph      = 127  # độ đục 0..127
-    movex    = 0
-    movey    = 0
-    x        = 10
-    y        = 62
-    w        = 252
-    h        = 312
-    effect   = 0    # load
-    first    = 0
-    time     = 300  # thời gian hiệu ứng (ms)
-    lockobj  = 0    # no
-    groupid0 = 0
-    groupid1 = 0
-    pic      = 87   # id ảnh
-    event codesdown {}  # Touch Press Event
-    event codesup {}  # Touch Release Event
-}
-
-component tm0 {     # Timer, id 2
-    type     = 51   # Timer
-    vscope   = 0    # local
-    lockobj  = 0    # no
-    groupid0 = 0
-    groupid1 = 0
-    tim      = 500  # chu kỳ (ms)
-    en       = 1    # yes
-    event codestimer {  # Timer Event
-        beep 500
-    }
-}
-
-component t0 {           # Text, id 3
-    type     = 116       # Text
-    vscope   = 0         # local
-    drag     = 0         # no
-    disup    = 0         # no
-    sendkey  = 0         # không gửi id
-    aph      = 127       # độ đục 0..127
-    movex    = 0
-    movey    = 0
-    x        = 11
-    y        = 156
-    w        = 250
-    h        = 43
-    effect   = 0         # load
-    first    = 0
-    time     = 300       # thời gian hiệu ứng (ms)
-    lockobj  = 0         # no
-    groupid0 = 0
-    groupid1 = 0
-    sta      = 3         # transparent
-    style    = 0         # flat
-    key      = 255       # không có bàn phím
-    borderc  = 0         # rgb(0,0,0)
-    borderw  = 2         # độ dày viền
-    font     = 1         # 1.zi, cao 16px
-    bco      = 65535     # rgb(255,255,255)
-    picc     = 65535     # không có
-    pic      = 65535     # không có
-    pco      = 65535     # rgb(255,255,255)
-    xcen     = 1         # căn giữa
-    ycen     = 2         # căn dưới
-    pw       = 0         # character
-    txt      = "热床加热失败"
-    txt_maxl = 128       # số byte chữ tối đa
-    isbr     = 1         # tự xuống dòng
-    spax     = 0         # giãn chữ ngang
-    spay     = 0         # giãn chữ dọc
-    event codesdown {}   # Touch Press Event
-    event codesup {}     # Touch Release Event
-}
-
-component t1 {                                            # Text, id 4
-    type     = 116                                        # Text
-    vscope   = 0                                          # local
-    drag     = 0                                          # no
-    disup    = 0                                          # no
-    sendkey  = 0                                          # không gửi id
-    aph      = 127                                        # độ đục 0..127
-    movex    = 0
-    movey    = 0
-    x        = 12
-    y        = 200
-    w        = 249
-    h        = 174
-    effect   = 0                                          # load
-    first    = 0
-    time     = 300                                        # thời gian hiệu ứng (ms)
-    lockobj  = 0                                          # no
-    groupid0 = 0
-    groupid1 = 0
-    sta      = 3                                          # transparent
-    style    = 0                                          # flat
-    key      = 255                                        # không có bàn phím
-    borderc  = 0                                          # rgb(0,0,0)
-    borderw  = 2                                          # độ dày viền
-    font     = 1                                          # 1.zi, cao 16px
-    bco      = 65535                                      # rgb(255,255,255)
-    picc     = 65535                                      # không có
-    pic      = 65535                                      # không có
-    pco      = 65535                                      # rgb(255,255,255)
-    xcen     = 1                                          # căn giữa
-    ycen     = 1                                          # căn giữa
-    pw       = 0                                          # character
-    txt      = "在设定时间内热床温度没有达到设定温度差，则报错；请检查配置文件设置或检查电源功率是否足够"
-    txt_maxl = 512                                        # số byte chữ tối đa
-    isbr     = 1                                          # tự xuống dòng
-    spax     = 0                                          # giãn chữ ngang
-    spay     = 0                                          # giãn chữ dọc
-    event codesdown {}                                    # Touch Press Event
-    event codesup {}                                      # Touch Release Event
+    up       = 255
+    down     = 255
+    left     = 255
+    right    = 255
+    sta      = 1
+    bco      = rgb(20,23,28)
+    pic      = 65535
+    event codesload {}
+    event codesloadend {}
+    event codesdown {}
+    event codesup {}
+    event codesunload {}
 }
