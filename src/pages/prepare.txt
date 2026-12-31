@@ -1,0 +1,459 @@
+# Page "prepare" — slot 66 (was the empty "leveling_16" page). Раздел подготовки.
+# Шлёт 0x4203 = 66 при показе, кнопки — 0x5007 (общий адрес с filament и positions,
+# сервис разбирает по показанной странице):
+#   0 назад; 1 Move; 2 Temperature; 3 Filament; 4 Positions; 5 Home all; 6 Motors off.
+# Шаблоны ": ИМЯ" hmitool берёт из исходного .HMI, поэтому блоки расписаны полностью.
+
+page prepare {
+    type     = 121
+    vscope   = 0
+    drag     = 0
+    disup    = 0
+    sendkey  = 0
+    aph      = 127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0
+    first    = 0
+    time     = 300
+    lockobj  = 0
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255
+    down     = 255
+    left     = 255
+    right    = 255
+    sta      = 1
+    bco      = rgb(20,23,28)
+    pic      = 65535
+    event codesload {
+        printh 5A A5 06 83 42 03 01 00 42
+    }
+    event codesloadend {}
+    event codesdown {}
+    event codesup {}
+    event codesunload {}
+}
+
+# Шапка: назад и заголовок
+
+component pback {
+    type     = 112
+    vscope   = 0
+    x        = 8
+    y        = 8
+    w        = 40
+    h        = 40
+    pic      = 235    # arrow_back
+    event codesdown {}
+    event codesup {}
+}
+
+component ttitle {
+    type     = 116
+    vscope   = 0
+    x        = 56
+    y        = 0
+    w        = 208
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = "Prepare"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component hback {
+    type     = 109
+    vscope   = 0
+    x        = 0
+    y        = 0
+    w        = 56
+    h        = 56
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 07 01 00 00
+    }
+}
+
+# Разделы 2×2: плитка с подписью внизу, значок сверху, хотспот
+
+component tmove {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 60
+    w        = 130
+    h        = 140
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 2
+    pw       = 0
+    txt      = "Move"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 8
+    event codesdown {}
+    event codesup {}
+}
+
+component pmove {
+    type     = 112
+    vscope   = 0
+    x        = 49
+    y        = 90
+    w        = 40
+    h        = 40
+    pic      = 220    # open_with
+    event codesdown {}
+    event codesup {}
+}
+
+component hmove {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 60
+    w        = 130
+    h        = 140
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 07 01 00 01
+    }
+}
+
+component ttemp {
+    type     = 116
+    vscope   = 0
+    x        = 138
+    y        = 60
+    w        = 130
+    h        = 140
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 2
+    pw       = 0
+    txt      = "Preheat"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 8
+    event codesdown {}
+    event codesup {}
+}
+
+component ptemp {
+    type     = 112
+    vscope   = 0
+    x        = 183
+    y        = 90
+    w        = 40
+    h        = 40
+    pic      = 202    # device_thermostat
+    event codesdown {}
+    event codesup {}
+}
+
+component htemp {
+    type     = 109
+    vscope   = 0
+    x        = 138
+    y        = 60
+    w        = 130
+    h        = 140
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 07 01 00 02
+    }
+}
+
+component tfil {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 204
+    w        = 130
+    h        = 140
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 2
+    pw       = 0
+    txt      = "Filament"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 8
+    event codesdown {}
+    event codesup {}
+}
+
+component pfil {
+    type     = 112
+    vscope   = 0
+    x        = 49
+    y        = 234
+    w        = 40
+    h        = 40
+    pic      = 206    # water_drop
+    event codesdown {}
+    event codesup {}
+}
+
+component hfil {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 204
+    w        = 130
+    h        = 140
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 07 01 00 03
+    }
+}
+
+component tpos {
+    type     = 116
+    vscope   = 0
+    x        = 138
+    y        = 204
+    w        = 130
+    h        = 140
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 2
+    pw       = 0
+    txt      = "Positions"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 8
+    event codesdown {}
+    event codesup {}
+}
+
+component ppos {
+    type     = 112
+    vscope   = 0
+    x        = 183
+    y        = 234
+    w        = 40
+    h        = 40
+    pic      = 231    # location_on
+    event codesdown {}
+    event codesup {}
+}
+
+component hpos {
+    type     = 109
+    vscope   = 0
+    x        = 138
+    y        = 204
+    w        = 130
+    h        = 140
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 07 01 00 04
+    }
+}
+
+# Home all и Motors off
+
+component thome {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 348
+    w        = 130
+    h        = 128
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 2
+    pw       = 0
+    txt      = "Home all"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 8
+    event codesdown {}
+    event codesup {}
+}
+
+component phome {
+    type     = 112
+    vscope   = 0
+    x        = 49
+    y        = 374
+    w        = 40
+    h        = 40
+    pic      = 200    # home
+    event codesdown {}
+    event codesup {}
+}
+
+component hhome {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 348
+    w        = 130
+    h        = 128
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 07 01 00 05
+    }
+}
+
+component tmotor {
+    type     = 116
+    vscope   = 0
+    x        = 138
+    y        = 348
+    w        = 130
+    h        = 128
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 2
+    pw       = 0
+    txt      = "Motors off"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 8
+    event codesdown {}
+    event codesup {}
+}
+
+component pmotor {
+    type     = 112
+    vscope   = 0
+    x        = 183
+    y        = 374
+    w        = 40
+    h        = 40
+    pic      = 223    # power_settings_new
+    event codesdown {}
+    event codesup {}
+}
+
+component hmotor {
+    type     = 109
+    vscope   = 0
+    x        = 138
+    y        = 348
+    w        = 130
+    h        = 128
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 07 01 00 06
+    }
+}

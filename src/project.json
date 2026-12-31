@@ -279,7 +279,7 @@
     },
     {
       "entry": "67.pa",
-      "file": "pages/leveling_16.txt"
+      "file": "pages/prepare.txt"
     },
     {
       "entry": "68.pa",
@@ -295,11 +295,11 @@
     },
     {
       "entry": "71.pa",
-      "file": "pages/aux49_data.txt"
+      "file": "pages/filament.txt"
     },
     {
       "entry": "72.pa",
-      "file": "pages/aux64_data.txt"
+      "file": "pages/positions.txt"
     },
     {
       "entry": "73.pa",
