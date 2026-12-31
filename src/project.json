@@ -15,7 +15,7 @@
     },
     {
       "entry": "1.pa",
-      "file": "pages/file1.txt"
+      "file": "pages/files.txt"
     },
     {
       "entry": "2.pa",
@@ -235,7 +235,7 @@
     },
     {
       "entry": "56.pa",
-      "file": "pages/leveldata_25.txt"
+      "file": "pages/history.txt"
     },
     {
       "entry": "57.pa",

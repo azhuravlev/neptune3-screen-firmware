@@ -1,0 +1,921 @@
+# Page "history" — slot 56 (was the empty "leveldata_25" page). История печатей n3s-3.
+# Шлёт 0x4203 = 56 при показе, кнопки — 0x5008: 0 назад; 1–5 строка; 7 ▲; 8 ▼.
+# Сервис шлёт tn<i> (имя), ts<i> (статус, цвет через pco), ti<i> («3h 0m · 31 Dec»), tpage.
+# Шаблоны ": ИМЯ" hmitool берёт из исходного .HMI, поэтому блоки расписаны полностью.
+
+page history {
+    type     = 121
+    vscope   = 0
+    drag     = 0
+    disup    = 0
+    sendkey  = 0
+    aph      = 127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0
+    first    = 0
+    time     = 300
+    lockobj  = 0
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255
+    down     = 255
+    left     = 255
+    right    = 255
+    sta      = 1
+    bco      = rgb(20,23,28)
+    pic      = 65535
+    event codesload {
+        printh 5A A5 06 83 42 03 01 00 38
+    }
+    event codesloadend {}
+    event codesdown {}
+    event codesup {}
+    event codesunload {}
+}
+
+# Шапка: назад и заголовок
+
+component pback {
+    type     = 112
+    vscope   = 0
+    x        = 8
+    y        = 8
+    w        = 40
+    h        = 40
+    pic      = 235    # arrow_back
+    event codesdown {}
+    event codesup {}
+}
+
+component ttitle {
+    type     = 116
+    vscope   = 0
+    x        = 56
+    y        = 0
+    w        = 208
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = "History"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component hback {
+    type     = 109
+    vscope   = 0
+    x        = 0
+    y        = 0
+    w        = 56
+    h        = 56
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 00
+    }
+}
+
+# Строки: плитка, имя, статус, подпись, хотспот
+
+component tr1 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 60
+    w        = 264
+    h        = 68
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tn1 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 66
+    w        = 252
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 128
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ts1 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 96
+    w        = 110
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ti1 {
+    type     = 116
+    vscope   = 0
+    x        = 122
+    y        = 96
+    w        = 142
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 40
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component hr1 {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 60
+    w        = 264
+    h        = 68
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 01
+    }
+}
+
+component tr2 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 132
+    w        = 264
+    h        = 68
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tn2 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 138
+    w        = 252
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 128
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ts2 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 168
+    w        = 110
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ti2 {
+    type     = 116
+    vscope   = 0
+    x        = 122
+    y        = 168
+    w        = 142
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 40
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component hr2 {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 132
+    w        = 264
+    h        = 68
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 02
+    }
+}
+
+component tr3 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 204
+    w        = 264
+    h        = 68
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tn3 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 210
+    w        = 252
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 128
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ts3 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 240
+    w        = 110
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ti3 {
+    type     = 116
+    vscope   = 0
+    x        = 122
+    y        = 240
+    w        = 142
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 40
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component hr3 {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 204
+    w        = 264
+    h        = 68
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 03
+    }
+}
+
+component tr4 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 276
+    w        = 264
+    h        = 68
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tn4 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 282
+    w        = 252
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 128
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ts4 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 312
+    w        = 110
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ti4 {
+    type     = 116
+    vscope   = 0
+    x        = 122
+    y        = 312
+    w        = 142
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 40
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component hr4 {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 276
+    w        = 264
+    h        = 68
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 04
+    }
+}
+
+component tr5 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 348
+    w        = 264
+    h        = 68
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tn5 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 354
+    w        = 252
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 128
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ts5 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 384
+    w        = 110
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ti5 {
+    type     = 116
+    vscope   = 0
+    x        = 122
+    y        = 384
+    w        = 142
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 40
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component hr5 {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 348
+    w        = 264
+    h        = 68
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 05
+    }
+}
+
+# Листание: ▲ N/M ▼
+
+component tprev {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 424
+    w        = 84
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tnext {
+    type     = 116
+    vscope   = 0
+    x        = 184
+    y        = 424
+    w        = 84
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tpage {
+    type     = 116
+    vscope   = 0
+    x        = 92
+    y        = 424
+    w        = 88
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 12
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component pprev {
+    type     = 112
+    vscope   = 0
+    x        = 26
+    y        = 432
+    w        = 40
+    h        = 40
+    pic      = 228    # keyboard_arrow_up
+    event codesdown {}
+    event codesup {}
+}
+
+component pnext {
+    type     = 112
+    vscope   = 0
+    x        = 206
+    y        = 432
+    w        = 40
+    h        = 40
+    pic      = 229    # keyboard_arrow_down
+    event codesdown {}
+    event codesup {}
+}
+
+component hprev {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 424
+    w        = 84
+    h        = 56
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 07
+    }
+}
+
+component hnext {
+    type     = 109
+    vscope   = 0
+    x        = 184
+    y        = 424
+    w        = 84
+    h        = 56
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 08 01 00 08
+    }
+}

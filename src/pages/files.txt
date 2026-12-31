@@ -1,0 +1,904 @@
+# Page "files" — slot 2 (was "file1"). Список G-кодов n3s-3. Шлёт 0x4203 = 2 при показе, кнопки — 0x5003:
+#   1 назад; 2 ▲; 3 ▼; 10–14 строка 0–4; 15 History.
+# Сервис шлёт tn<i>/ti<i> (имя и «42m · 12 g · 31 Dec»), tpage, затем миниатюры:
+# ColPic 52 в thv, потом th<i>.close() / aph=127 / write(thv.txt), пустая строка — aph=0.
+# Шаблоны ": ИМЯ" hmitool берёт из исходного .HMI, поэтому блоки расписаны полностью
+# (кроме thv/th<i>: шаблоны printpause.va1/printpause.cp0 есть в исходнике).
+
+page files {
+    type     = 121
+    vscope   = 0
+    drag     = 0
+    disup    = 0
+    sendkey  = 0
+    aph      = 127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0
+    first    = 0
+    time     = 300
+    lockobj  = 0
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255
+    down     = 255
+    left     = 255
+    right    = 255
+    sta      = 1
+    bco      = rgb(20,23,28)
+    pic      = 65535
+    event codesload {
+        printh 5A A5 06 83 42 03 01 00 02
+        if(en_dim==1)
+        {
+          tm_rest.en=1
+        }
+    }
+    event codesloadend {}
+    event codesdown {
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {}
+    event codesunload {}
+}
+
+# Шапка: назад, заголовок, History
+
+component pback {
+    type     = 112
+    vscope   = 0
+    x        = 8
+    y        = 8
+    w        = 40
+    h        = 40
+    pic      = 235    # arrow_back
+    event codesdown {}
+    event codesup {}
+}
+
+component ttitle {
+    type     = 116
+    vscope   = 0
+    x        = 56
+    y        = 0
+    w        = 160
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = "Files"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component phist {
+    type     = 112
+    vscope   = 0
+    x        = 224
+    y        = 8
+    w        = 40
+    h        = 40
+    pic      = 251    # history
+    event codesdown {}
+    event codesup {}
+}
+
+component hback {
+    type     = 109
+    vscope   = 0
+    x        = 0
+    y        = 0
+    w        = 56
+    h        = 56
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 03 01 00 01
+    }
+}
+
+component hhist {
+    type     = 109
+    vscope   = 0
+    x        = 216
+    y        = 0
+    w        = 56
+    h        = 56
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 03 01 00 0F
+    }
+}
+
+# Строки: плитка, миниатюра 52, имя, подпись, хотспот
+
+component tr0 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 60
+    w        = 264
+    h        = 68
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tr1 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 132
+    w        = 264
+    h        = 68
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tr2 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 204
+    w        = 264
+    h        = 68
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tr3 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 276
+    w        = 264
+    h        = 68
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tr4 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 348
+    w        = 264
+    h        = 68
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component thv : printpause.va1 {  # ColPic миниатюры строки, собирает сервис
+    vscope   = 0
+    txt_maxl = 12000
+}
+
+component th0 : printpause.cp0 {  # миниатюра строки 0
+    vscope   = 0
+    aph      = 0
+    x        = 10
+    y        = 68
+    w        = 52
+    h        = 52
+    buffsize = 12000
+    event codesdown {}
+    event codesup {}
+}
+
+component th1 : printpause.cp0 {  # миниатюра строки 1
+    vscope   = 0
+    aph      = 0
+    x        = 10
+    y        = 140
+    w        = 52
+    h        = 52
+    buffsize = 12000
+    event codesdown {}
+    event codesup {}
+}
+
+component th2 : printpause.cp0 {  # миниатюра строки 2
+    vscope   = 0
+    aph      = 0
+    x        = 10
+    y        = 212
+    w        = 52
+    h        = 52
+    buffsize = 12000
+    event codesdown {}
+    event codesup {}
+}
+
+component th3 : printpause.cp0 {  # миниатюра строки 3
+    vscope   = 0
+    aph      = 0
+    x        = 10
+    y        = 284
+    w        = 52
+    h        = 52
+    buffsize = 12000
+    event codesdown {}
+    event codesup {}
+}
+
+component th4 : printpause.cp0 {  # миниатюра строки 4
+    vscope   = 0
+    aph      = 0
+    x        = 10
+    y        = 356
+    w        = 52
+    h        = 52
+    buffsize = 12000
+    event codesdown {}
+    event codesup {}
+}
+
+component tn0 {
+    type     = 116
+    vscope   = 0
+    x        = 70
+    y        = 66
+    w        = 194
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 128
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ti0 {
+    type     = 116
+    vscope   = 0
+    x        = 70
+    y        = 96
+    w        = 194
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 60
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tn1 {
+    type     = 116
+    vscope   = 0
+    x        = 70
+    y        = 138
+    w        = 194
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 128
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ti1 {
+    type     = 116
+    vscope   = 0
+    x        = 70
+    y        = 168
+    w        = 194
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 60
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tn2 {
+    type     = 116
+    vscope   = 0
+    x        = 70
+    y        = 210
+    w        = 194
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 128
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ti2 {
+    type     = 116
+    vscope   = 0
+    x        = 70
+    y        = 240
+    w        = 194
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 60
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tn3 {
+    type     = 116
+    vscope   = 0
+    x        = 70
+    y        = 282
+    w        = 194
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 128
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ti3 {
+    type     = 116
+    vscope   = 0
+    x        = 70
+    y        = 312
+    w        = 194
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 60
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tn4 {
+    type     = 116
+    vscope   = 0
+    x        = 70
+    y        = 354
+    w        = 194
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 128
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component ti4 {
+    type     = 116
+    vscope   = 0
+    x        = 70
+    y        = 384
+    w        = 194
+    h        = 26
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 60
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component hr0 {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 60
+    w        = 264
+    h        = 68
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 03 01 00 0A
+    }
+}
+
+component hr1 {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 132
+    w        = 264
+    h        = 68
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 03 01 00 0B
+    }
+}
+
+component hr2 {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 204
+    w        = 264
+    h        = 68
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 03 01 00 0C
+    }
+}
+
+component hr3 {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 276
+    w        = 264
+    h        = 68
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 03 01 00 0D
+    }
+}
+
+component hr4 {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 348
+    w        = 264
+    h        = 68
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 03 01 00 0E
+    }
+}
+
+# Листание: ▲ N/M ▼
+
+component tprev {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 424
+    w        = 84
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tnext {
+    type     = 116
+    vscope   = 0
+    x        = 184
+    y        = 424
+    w        = 84
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tpage {
+    type     = 116
+    vscope   = 0
+    x        = 92
+    y        = 424
+    w        = 88
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 12
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component pprev {
+    type     = 112
+    vscope   = 0
+    x        = 26
+    y        = 432
+    w        = 40
+    h        = 40
+    pic      = 228    # keyboard_arrow_up
+    event codesdown {}
+    event codesup {}
+}
+
+component pnext {
+    type     = 112
+    vscope   = 0
+    x        = 206
+    y        = 432
+    w        = 40
+    h        = 40
+    pic      = 229    # keyboard_arrow_down
+    event codesdown {}
+    event codesup {}
+}
+
+component hprev {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 424
+    w        = 84
+    h        = 56
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 03 01 00 02
+    }
+}
+
+component hnext {
+    type     = 109
+    vscope   = 0
+    x        = 184
+    y        = 424
+    w        = 84
+    h        = 56
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 03 01 00 03
+    }
+}
+
+component tm_rest {
+    type     = 51
+    vscope   = 0
+    lockobj  = 0
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 1000
+    en       = 0
+    event codestimer {
+        dim=multiset.h0.val
+        rest_count++
+        if(rest_count>=default_re_time&&printing==0)
+        {
+          dim=default_dim
+          rest_count=0
+          tm_rest.en=0
+        }
+    }
+}
