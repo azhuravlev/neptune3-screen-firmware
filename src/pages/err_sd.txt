@@ -39,33 +39,7 @@ page err_sd {         # Page, id 0
     event codesload {  # Preinitialize Event
         dim=100
         t1.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t1.txt="SD错误"
-        }else if(langue==1)
-        {
-          t1.txt="SD error"
-        }else if(langue==2)
-        {
-          t1.txt="Error SD"
-        }else if(langue==3)
-        {
-          t1.txt="Erreur SD"
-        }else if(langue==4)
-        {
-          t1.txt="Errore SD"
-        }else if(langue==5)
-        {
-          t1.txt="Ошибка SD карты"
-        }else if(langue==6)
-        {
-          t1.txt="SD-Fehler"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t1.txt="SD エラー"
-        }
+        t1.txt="SD error"
         if(losspage==1)
         {
           losspage=1

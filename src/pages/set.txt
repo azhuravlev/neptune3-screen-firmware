@@ -61,123 +61,16 @@ page set {            # Page, id 0
         t7.font=0
         t8.font=0
         t9.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t4.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t8.font=1
-          t9.font=1
-          t0.txt="语言"
-          t1.txt="温度设置"
-          t2.txt="灯光控制"
-          t3.txt="风扇"
-          t4.txt="关闭电机"
-          t5.txt="断料检测"
-          t6.txt="恢复出厂设置"
-          t7.txt="信息"
-          t8.txt="设置"
-          t9.txt="高级设置"
-        }else if(langue==1)
-        {
-          t0.txt="Language"
-          t1.txt="Temperature Settings"
-          t2.txt="Light Control"
-          t3.txt="Fan Control"
-          t4.txt="Motor-off"
-          t5.txt="Filament Detector"
-          t6.txt="Factory Settings"
-          t7.txt="About Machine"
-          t8.txt="Settings"
-          t9.txt="Advanced Settings"
-        }else if(langue==2)
-        {
-          t0.txt="Idioma"
-          t1.txt="Ajustes de temperatura"
-          t2.txt="Control de iluminación"
-          t3.txt="Ventilador"
-          t4.txt="Apagar el Motor"
-          t5.txt="Filamento Detectar"
-          t6.txt="Restaurar la Configuración de Fábrica"
-          t7.txt="Sobre La Máquina"
-          t8.txt="Ajustes"
-          t9.txt="Ajustes avanzados"
-        }else if(langue==3)
-        {
-          t0.txt="Langue"
-          t1.txt="Réglage de la température"
-          t2.txt="Contrôle d'éclairage"
-          t3.txt="Ventilateur"
-          t4.txt="Éteindre le moteur"
-          t5.txt="Filament Détecter"
-          t6.txt="Restaurer les paramètres d'usine"
-          t7.txt="À propos de la machine"
-          t8.txt="Réglage"
-          t9.txt="Réglages avancés"
-        }else if(langue==4)
-        {
-          t0.txt="Lingua"
-          t1.txt="Impostazioni di temperatura"
-          t2.txt="Controllo dell'illuminazione"
-          t3.txt="Ventilatore"
-          t4.txt="Motore spento"
-          t5.txt="Filamento Rileva"
-          t6.txt="Impostazioni di fabbrica"
-          t7.txt="A proposito di macchina"
-          t8.txt="Impostazioni"
-          t9.txt="Impostazioni avanzate"
-        }else if(langue==5)
-        {
-          t0.txt="Язык"
-          t1.txt="Настройки температуры"
-          t2.txt="Подсветка"
-          t3.txt="Охлаждение модели"
-          t4.txt="Отключение моторов"
-          t5.txt="Датчик филамента"
-          t6.txt="Сброс до заводских"
-          t7.txt="О принтере"
-          t8.txt="Настройки"
-          t9.txt="Расширенные настройки"
-        }else if(langue==6)
-        {
-          t0.txt="Sprache"
-          t1.txt="Temperatureinstellungen"
-          t2.txt="Lichtsteuerung"
-          t3.txt="Ventilator"
-          t4.txt="Motor-ausschalten"
-          t5.txt="Filament Erkennen"
-          t6.txt="Werkseinstellungen zurücksetzen"
-          t7.txt="Über Maschine"
-          t8.txt="instellungen"
-          t9.txt="Erweiterte Einstellungen"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t4.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t8.font=1
-          t9.font=1
-          t0.txt="言語"
-          t1.txt="温度設定"
-          t2.txt="照明制御"
-          t3.txt="ファン"
-          t4.txt="モーターをオフする"
-          t5.txt="フィラメント探知"
-          t6.txt="工場出荷時の設定に戻す"
-          t7.txt="インフォメーション"
-          t8.txt="設定"
-          t9.txt="詳細設定"
-        }
+        t0.txt="Console & Macros"
+        t1.txt="Temperature Settings"
+        t2.txt="Light Control"
+        t3.txt="Fan Control"
+        t4.txt="Motor-off"
+        t5.txt="Filament Detector"
+        t6.txt="Factory Settings"
+        t7.txt="About Machine"
+        t8.txt="Settings"
+        t9.txt="Advanced Settings"
         losspage=11
         wepo losspage,5
         wepo main.va0.val,125
@@ -1177,7 +1070,7 @@ component m0 {      # Hotspot, id 29
     }
     event codesup {  # Touch Release Event
         q0.picc=13
-        page language
+        page console
     }
 }
 

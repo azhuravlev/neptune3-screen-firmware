@@ -44,53 +44,9 @@ page cancleheat {     # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="是否取消加热"
-          t2.txt="确认"
-          t3.txt="取消"
-        }else if(langue==1)
-        {
-          t1.txt="Whether to cancel the heating?"
-          t2.txt="Confirm"
-          t3.txt="Cancel"
-        }else if(langue==2)
-        {
-          t1.txt="Ya sea para cancelar la calefacción?"
-          t2.txt="Confirmar"
-          t3.txt="Cancelar"
-        }else if(langue==3)
-        {
-          t1.txt="S'il faut annuler le chauffage?"
-          t2.txt="Confirmer"
-          t3.txt="Annuler"
-        }else if(langue==4)
-        {
-          t1.txt="Se annullare il riscaldamento?"
-          t2.txt="Conferma"
-          t3.txt="Annulla"
-        }else if(langue==5)
-        {
-          t1.txt="Приостановить нагрев?"
-          t2.txt="Да"
-          t3.txt="Нет"
-        }else if(langue==6)
-        {
-          t1.txt="Ob die Heizung abgebrochen werden soll?"
-          t2.txt="Bestätigen"
-          t3.txt="Stornieren"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="加熱を中止するかどうか？"
-          t2.txt="確認"
-          t3.txt="キャンセル"
-        }
+        t1.txt="Whether to cancel the heating?"
+        t2.txt="Confirm"
+        t3.txt="Cancel"
         losspage=39
         wepo losspage,5
     }

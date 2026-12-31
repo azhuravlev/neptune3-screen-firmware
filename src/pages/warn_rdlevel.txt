@@ -44,53 +44,9 @@ page warn_rdlevel {   # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="此操作将触发回零动作是否继续?"
-          t2.txt="确认"
-          t3.txt="取消"
-        }else if(langue==1)
-        {
-          t1.txt="This operation will trigger the     return to zero action whether to continue?"
-          t2.txt="Confirm"
-          t3.txt="Cancel"
-        }else if(langue==2)
-        {
-          t1.txt="Esta operación activará la acción de volver a cero si continuar?"
-          t2.txt="Confirmar"
-          t3.txt="Cancelar"
-        }else if(langue==3)
-        {
-          t1.txt="Cette opération déclenchera l'action de retour à zéro s'il faut continuer?"
-          t2.txt="Confirmer"
-          t3.txt="Annuler"
-        }else if(langue==4)
-        {
-          t1.txt="Questa operazione attiverà l'azione di ritorno a zero se continuare?"
-          t2.txt="Conferma"
-          t3.txt="Annulla"
-        }else if(langue==5)
-        {
-          t1.txt="Эта операция вызовет возврат в исходное положение, продолжить?"
-          t2.txt="Да"
-          t3.txt="Нет"
-        }else if(langue==6)
-        {
-          t1.txt="Dieser Vorgang löst die Rückkehr-zu-Null-Aktion aus, um fortzufahren"
-          t2.txt="Bestätigen"
-          t3.txt="Stornieren"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="この操作は、続行するかどうかをゼロに戻すアクションをトリガーします"
-          t2.txt="確認"
-          t3.txt="キャンセル"
-        }
+        t1.txt="This operation will trigger the     return to zero action whether to continue?"
+        t2.txt="Confirm"
+        t3.txt="Cancel"
         losspage=51
         wepo losspage,5
     }

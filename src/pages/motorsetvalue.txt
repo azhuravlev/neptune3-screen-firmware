@@ -42,33 +42,7 @@ page motorsetvalue {  # Page, id 0
           tm_rest.en=1
         }
         t0.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t0.txt="E轴脉冲"
-        }else if(langue==1)
-        {
-          t0.txt="E-axis pulse"
-        }else if(langue==2)
-        {
-          t0.txt="Pulso del eje E"
-        }else if(langue==3)
-        {
-          t0.txt="Impulsion de l'axe E"
-        }else if(langue==4)
-        {
-          t0.txt="Impulso dell'asse E"
-        }else if(langue==5)
-        {
-          t0.txt="Разрешение экструдера"
-        }else if(langue==6)
-        {
-          t0.txt="Impuls E-Achse"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t0.txt="E軸パルス"
-        }
+        t0.txt="E-axis pulse"
     }
     event codesloadend {}  # Postinitialize Event
     event codesdown {  # Touch Press Event

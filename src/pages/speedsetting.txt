@@ -44,53 +44,9 @@ page speedsetting {   # Page, id 0
         t0.font=0
         t1.font=0
         t6.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t6.font=1
-          t0.txt="最大加速度"
-          t1.txt="最大速度"
-          t6.txt="速度设置"
-        }else if(langue==1)
-        {
-          t0.txt="Maximum acceleration"
-          t1.txt="Maximum speed"
-          t6.txt="Speed Settings"
-        }else if(langue==2)
-        {
-          t0.txt="Aceleración máxima"
-          t1.txt="Velocidad máxima"
-          t6.txt="Configuración de velocidad"
-        }else if(langue==3)
-        {
-          t0.txt="Accélération maximale"
-          t1.txt="Vitesse maximum"
-          t6.txt="Paramètres de vitesse"
-        }else if(langue==4)
-        {
-          t0.txt="Accelerazione massima"
-          t1.txt="Vitesse massimo"
-          t6.txt="Impostazioni di velocità"
-        }else if(langue==5)
-        {
-          t0.txt="Максимальное ускорение"
-          t1.txt="Максимальная скорость"
-          t6.txt="Настройки скорости"
-        }else if(langue==6)
-        {
-          t0.txt="Maximale Beschleunigung"
-          t1.txt="Vitesse Massimo"
-          t6.txt="Geschwindigkeitseinstellung"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t6.font=1
-          t0.txt="最大加速度"
-          t1.txt="最大速度"
-          t6.txt="速度設定"
-        }
+        t0.txt="Maximum acceleration"
+        t1.txt="Maximum speed"
+        t6.txt="Speed Settings"
     }
     event codesloadend {}  # Postinitialize Event
     event codesdown {  # Touch Press Event

@@ -42,33 +42,7 @@ page leveldata_36 {   # Page, id 0
           tm_rest.en=1
         }
         t3.font=0
-        if(langue==0)
-        {
-          t3.font=1
-          t3.txt="调平"
-        }else if(langue==1)
-        {
-          t3.txt="Level"
-        }else if(langue==2)
-        {
-          t3.txt="Nivel"
-        }else if(langue==3)
-        {
-          t3.txt="Niveler"
-        }else if(langue==4)
-        {
-          t3.txt="Livello"
-        }else if(langue==5)
-        {
-          t3.txt="Калибровка стола"
-        }else if(langue==6)
-        {
-          t3.txt="Niveau"
-        }else if(langue==7)
-        {
-          t3.font=1
-          t3.txt="レベリング"
-        }
+        t3.txt="Level"
         losspage=60
         wepo losspage,5
     }

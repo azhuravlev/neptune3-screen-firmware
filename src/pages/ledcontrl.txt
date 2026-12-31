@@ -43,43 +43,8 @@ page ledcontrl {      # Page, id 0
         }
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t2.font=1
-          t3.font=1
-          t2.txt="照明"
-          t3.txt="照明控制"
-        }else if(langue==1)
-        {
-          t2.txt="Light"
-          t3.txt="Led Control"
-        }else if(langue==2)
-        {
-          t2.txt="lampe de poche"
-          t3.txt="control de luz led"
-        }else if(langue==3)
-        {
-          t2.txt="lampe de poche"
-          t3.txt="Contrôle de la lumière LED"
-        }else if(langue==4)
-        {
-          t2.txt="torcia elettrica"
-          t3.txt="Controllo della luce a led"
-        }else if(langue==5)
-        {
-          t2.txt="Подсветка"
-          t3.txt="Управление подсветкой"
-        }else if(langue==6)
-        {
-          t2.txt="Taschenlampe"
-          t3.txt="LED-Lichtsteuerung"
-        }else if(langue==7)
-        {
-          t2.font=1
-          t3.font=1
-          t2.txt="懐中電灯"
-          t3.txt="Led ライト制御"
-        }
+        t2.txt="Light"
+        t3.txt="Led Control"
         ledcontrl.tm0.en=1
         losspage=34
         wepo losspage,5

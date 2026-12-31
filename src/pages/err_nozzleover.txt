@@ -41,43 +41,8 @@ page err_nozzleover {  # Page, id 0
         dim=100
         t0.font=0
         t1.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t0.txt="喷头超过最大温度限制"
-          t1.txt="请检查喷头热敏接口是否短接"
-        }else if(langue==1)
-        {
-          t0.txt="Nozzle is too highterature"
-          t1.txt="Please check the thermistor\r interface of the nozzle is\r short-circuited or not."
-        }else if(langue==2)
-        {
-          t0.txt="La boquilla tiene una temperatura demasiado alta"
-          t1.txt="Compruebe que el conector del termistor de la cama caliente no está en cortocircuito."
-        }else if(langue==3)
-        {
-          t0.txt="La température de la buse est trop haute"
-          t1.txt="veuillez vérifier si l'interface thermique de la buse est en court-circuit."
-        }else if(langue==4)
-        {
-          t0.txt="Ugello ha una temperatura troppo alta"
-          t1.txt="Controllare che l’ interfaccia termistore dell’ ugello sia cortocircuita o meno. "
-        }else if(langue==5)
-        {
-          t0.txt="Тепловая платформа имеет слишком низкую температуру"
-          t1.txt="проверьте, является ли термисторный интерфейс тепловой платформы короткого замыкания."
-        }else if(langue==6)
-        {
-          t0.txt="Die Temperatur des Heizbetts ist zu niedrig"
-          t1.txt="Bitte überprüfen Sie, ob die Thermistorschnittstelle des Heizbetts getrennt ist."
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t0.txt="ノズルの温度が高すぎる"
-          t1.txt="ノズルのサーミスタインターフェイスが短絡していないかを確認してください。"
-        }
+        t0.txt="Nozzle is too highterature"
+        t1.txt="Please check the thermistor\r interface of the nozzle is\r short-circuited or not."
         losspage=1
         wepo losspage,5
     }

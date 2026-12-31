@@ -44,53 +44,9 @@ page tips_level {     # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="是否校准平台"
-          t2.txt="确认"
-          t3.txt="取消"
-        }else if(langue==1)
-        {
-          t1.txt="Calibrate the bed?"
-          t2.txt="Confirm"
-          t3.txt="Cancel"
-        }else if(langue==2)
-        {
-          t1.txt="¿Está calibrada la plataforma?"
-          t2.txt="Confirmar"
-          t3.txt="Cancelar"
-        }else if(langue==3)
-        {
-          t1.txt="La plateforme est-elle calibrée ?"
-          t2.txt="Confirmer"
-          t3.txt="Annuler"
-        }else if(langue==4)
-        {
-          t1.txt="Calibrare il letto?"
-          t2.txt="Conferma"
-          t3.txt="Annulla"
-        }else if(langue==5)
-        {
-          t1.txt="Откалибровать стол?"
-          t2.txt="Да"
-          t3.txt="Нет"
-        }else if(langue==6)
-        {
-          t1.txt="Die Plattform kalibriert?"
-          t2.txt="Bestätigen"
-          t3.txt="Stornieren"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="プラットフォームをキャリブレーションしますか？"
-          t2.txt="確認"
-          t3.txt="キャンセル"
-        }
+        t1.txt="Calibrate the bed?"
+        t2.txt="Confirm"
+        t3.txt="Cancel"
         losspage=15
         wepo losspage,5
     }
@@ -232,24 +188,8 @@ component t2 {        # Text, id 3
         }
     }
     event codesup {   # Touch Release Event
-        //根据机型确定调平点数
-        if(main.va0.val==1) //Pro
-        {
-          leveling.va1.val=1
-          page leveling_36
-        }else if(main.va0.val==2) //PLUS
-        {
-          leveling.va1.val=2
-          page leveling_49
-        }else if(main.va0.val==3) //MAX
-        {
-          leveling.va1.val=3
-          page leveling_63
-        }else
-        {
-          leveling.va1.val=1
-          page leveling_36
-        }
+        leveling.va1.val=1
+        page leveling_36
     }
 }
 
@@ -302,19 +242,7 @@ component t3 {        # Text, id 4
         }
     }
     event codesup {   # Touch Release Event
-        if(main.va0.val==1) //Pro
-        {
-          page leveldata_36
-        }else if(main.va0.val==2) //PLUS
-        {
-          page aux49_data
-        }else if(main.va0.val==3) //MAX
-        {
-          page aux63_data
-        }else
-        {
-          page leveldata_36
-        }
+        page leveldata_36
     }
 }
 

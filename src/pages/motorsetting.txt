@@ -43,43 +43,8 @@ page motorsetting {   # Page, id 0
         }
         t0.font=0
         t5.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t5.font=1
-          t0.txt="E轴脉冲"
-          t5.txt="电机设置"
-        }else if(langue==1)
-        {
-          t0.txt="E-axis pulse"
-          t5.txt="Motor Settings"
-        }else if(langue==2)
-        {
-          t0.txt="Pulso del eje E"
-          t5.txt="Ajustes del motor"
-        }else if(langue==3)
-        {
-          t0.txt="Impulsion de l'axe E"
-          t5.txt="Paramètres du moteur"
-        }else if(langue==4)
-        {
-          t0.txt="Impulso dell'asse E"
-          t5.txt="Parametri del motore"
-        }else if(langue==5)
-        {
-          t0.txt="Разрешение экструдера"
-          t5.txt="Настройки моторов"
-        }else if(langue==6)
-        {
-          t0.txt="Impuls E-Achse"
-          t5.txt="Motoreinstellungen"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t5.font=1
-          t0.txt="E軸パルス"
-          t5.txt="モーター設定"
-        }
+        t0.txt="E-axis pulse"
+        t5.txt="Motor Settings"
     }
     event codesloadend {}  # Postinitialize Event
     event codesdown {  # Touch Press Event

@@ -44,43 +44,8 @@ page noFilamentPush {  # Page, id 0
         tm0.en=1
         t1.font=0
         t2.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t1.txt="耗材即将用尽请更换耗材"
-          t2.txt="确认"
-        }else if(langue==1)
-        {
-          t1.txt="The filament are about to run out, please replace"
-          t2.txt="Confirm"
-        }else if(langue==2)
-        {
-          t1.txt="El filamento está a punto de agotarse, reemplace"
-          t2.txt="Confirmar"
-        }else if(langue==3)
-        {
-          t1.txt="Le filament est sur le point de s'épuiser, veuillez le remplacer"
-          t2.txt="confirmer"
-        }else if(langue==4)
-        {
-          t1.txt="Il filamento sta per esaurirsi, sostituirlo"
-          t2.txt="Conferma"
-        }else if(langue==5)
-        {
-          t1.txt="Филамент вот-вот закончится! Пожалуйста, замените ее"
-          t2.txt="Подтверждать"
-        }else if(langue==6)
-        {
-          t1.txt="Das Filament ist bald aufgebraucht, bitte ersetzen Sie es"
-          t2.txt="Bestätigen"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t1.txt="フィラメントがもうすぐ切れます。交換してください"
-          t2.txt="確認"
-        }
+        t1.txt="The filament are about to run out, please replace"
+        t2.txt="Confirm"
         losspage=40
         wepo losspage,5
     }

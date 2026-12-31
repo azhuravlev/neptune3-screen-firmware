@@ -44,53 +44,9 @@ page printfinish {    # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="打印完成！"
-          t2.txt="再打一次"
-          t3.txt="返回"
-        }else if(langue==1)
-        {
-          t1.txt="Done print!"
-          t2.txt="Print again"
-          t3.txt="Return"
-        }else if(langue==2)
-        {
-          t1.txt="Impresión completa!"
-          t2.txt="Volver a imprimir"
-          t3.txt="Devolver"
-        }else if(langue==3)
-        {
-          t1.txt="L'impression est terminée !"
-          t2.txt="Imprimer à nouveau"
-          t3.txt="Revenir"
-        }else if(langue==4)
-        {
-          t1.txt="Stampa fatta!"
-          t2.txt="Stampa di nuovo"
-          t3.txt="Ritorno"
-        }else if(langue==5)
-        {
-          t1.txt="Печать завершена!"
-          t2.txt="Повторить"
-          t3.txt="Вернуться"
-        }else if(langue==6)
-        {
-          t1.txt="Der Druck ist fertig!"
-          t2.txt="Drucken Sie erneut"
-          t3.txt="Zurückkehren"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="プリント完了!"
-          t2.txt="もう一度印刷する"
-          t3.txt="戻る"
-        }
+        t1.txt="Done print!"
+        t2.txt="Print again"
+        t3.txt="Return"
         printfinish.t0.txt=printpause.t0.txt
         printfinish.t4.txt=printpause.printtime.txt
         losspage=24

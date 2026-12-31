@@ -46,63 +46,10 @@ page premove {        # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t0.txt="移动"
-          t1.txt="温度"
-          t2.txt="进退料"
-          t3.txt="移动"
-        }else if(langue==1)
-        {
-          t0.txt="Move"
-          t1.txt="Temp"
-          t2.txt="Extruder"
-          t3.txt="Move"
-        }else if(langue==2)
-        {
-          t0.txt="Mover"
-          t1.txt="Temperatura"
-          t2.txt="Extrusora"
-          t3.txt="Mover"
-        }else if(langue==3)
-        {
-          t0.txt="Déplacer"
-          t1.txt="Température"
-          t2.txt="Extrudeuse"
-          t3.txt="Déplacer"
-        }else if(langue==4)
-        {
-          t0.txt="Sposta"
-          t1.txt="Temperatura"
-          t2.txt="Estrusore"
-          t3.txt="Sposta"
-        }else if(langue==5)
-        {
-          t0.txt="Положение"
-          t1.txt="Температура"
-          t2.txt="Экструдер"
-          t3.txt="Положение"
-        }else if(langue==6)
-        {
-          t0.txt="Umzug"
-          t1.txt="Temperatur"
-          t2.txt="Extruder"
-          t3.txt="Umzug"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t0.txt="移動"
-          t1.txt="温度"
-          t2.txt="押出し機"
-          t3.txt="移動"
-        }
+        t0.txt="Move"
+        t1.txt="Temp"
+        t2.txt="Extruder"
+        t3.txt="Move"
         losspage=8
         wepo losspage,5
         wepo main.va0.val,125

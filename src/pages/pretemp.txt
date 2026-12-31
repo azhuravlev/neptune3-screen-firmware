@@ -46,63 +46,10 @@ page pretemp {        # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t0.txt="移动"
-          t1.txt="温度"
-          t2.txt="进退料"
-          t3.txt="温度"
-        }else if(langue==1)
-        {
-          t0.txt="Move"
-          t1.txt="Temp"
-          t2.txt="Extruder"
-          t3.txt="Temp"
-        }else if(langue==2)
-        {
-          t0.txt="Mover"
-          t1.txt="Temperatura"
-          t2.txt="Extrusora"
-          t3.txt="Temperatura"
-        }else if(langue==3)
-        {
-          t0.txt="Déplacer"
-          t1.txt="Température"
-          t2.txt="Extrudeuse"
-          t3.txt="Température"
-        }else if(langue==4)
-        {
-          t0.txt="Sposta"
-          t1.txt="Temperatura"
-          t2.txt="Estrusore"
-          t3.txt="Temperatura"
-        }else if(langue==5)
-        {
-          t0.txt="Положение"
-          t1.txt="Температура"
-          t2.txt="Экструдер"
-          t3.txt="Температура"
-        }else if(langue==6)
-        {
-          t0.txt="Umzug"
-          t1.txt="Temperatur"
-          t2.txt="Extruder"
-          t3.txt="Temperatur"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t0.txt="移動"
-          t1.txt="温度"
-          t2.txt="押出し機"
-          t3.txt="温度"
-        }
+        t0.txt="Move"
+        t1.txt="Temp"
+        t2.txt="Extruder"
+        t3.txt="Temp"
         losspage=7
         wepo losspage,5
     }

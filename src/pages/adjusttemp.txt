@@ -50,103 +50,14 @@ page adjusttemp {     # Page, id 0
         t6.font=0
         t7.font=0
         t8.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t4.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t8.font=1
-          t1.txt="喷头"
-          t2.txt="热床"
-          t3.txt="进料"
-          t4.txt="退料"
-          t5.txt="耗材"
-          t6.txt="速度"
-          t7.txt="调整"
-          t8.txt="耗材"
-        }else if(langue==1)
-        {
-          t1.txt="Nozzle"
-          t2.txt="Heatbed"
-          t3.txt="Load"
-          t4.txt="Unload"
-          t5.txt="Filament"
-          t6.txt="Speed"
-          t7.txt="Adjust"
-          t8.txt="Filament"
-        }else if(langue==2)
-        {
-          t1.txt="Boquilla"
-          t2.txt="Cama térmica"
-          t3.txt="Cargar"
-          t4.txt="descargar"
-          t5.txt="Filamento"
-          t6.txt="Velocidad"
-          t7.txt="Ajustar"
-          t8.txt="Filamento"
-        }else if(langue==3)
-        {
-          t1.txt="Buse"
-          t2.txt="Lit chauffant"
-          t3.txt="Charge"
-          t4.txt="Décharger"
-          t5.txt="Filament"
-          t6.txt="Vitesse"
-          t7.txt="Ajuster"
-          t8.txt="Filament"
-        }else if(langue==4)
-        {
-          t1.txt="Ugello"
-          t2.txt="Letto riscaldato"
-          t3.txt="Carico"
-          t4.txt="Scaricare"
-          t5.txt="Filamento"
-          t6.txt="Velocità"
-          t7.txt="Regolare"
-          t8.txt="Filamento"
-        }else if(langue==5)
-        {
-          t1.txt="Сопло"
-          t2.txt="Стол "
-          t3.txt="Загрузка"
-          t4.txt="Выгрузка"
-          t5.txt="Филамент"
-          t6.txt="Скорость"
-          t7.txt="Настройка"
-          t8.txt="Филамент"
-        }else if(langue==6)
-        {
-          t1.txt="Düse"
-          t2.txt="Heizbett"
-          t3.txt="Belastung"
-          t4.txt="Entladen"
-          t5.txt="Filament"
-          t6.txt="Geschwindigkeit"
-          t7.txt="Anpassen"
-          t8.txt="Filament"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t4.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t8.font=1
-          t1.txt="ノズル"
-          t2.txt="ヒートベッド"
-          t3.txt="ロード"
-          t4.txt="アンロード"
-          t5.txt="フィラメント"
-          t6.txt="スピード"
-          t7.txt="調整"
-          t8.txt="フィラメント"
-        }
+        t1.txt="Nozzle"
+        t2.txt="Heatbed"
+        t3.txt="Load"
+        t4.txt="Unload"
+        t5.txt="Filament"
+        t6.txt="Speed"
+        t7.txt="Adjust"
+        t8.txt="Filament"
         adjusttemp.p0.pic=54
         adjusttemp.p1.pic=58
         adjusttemp.va0.val=1

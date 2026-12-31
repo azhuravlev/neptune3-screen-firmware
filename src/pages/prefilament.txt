@@ -48,83 +48,12 @@ page prefilament {    # Page, id 0
         t3.font=0
         t4.font=0
         t5.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t4.font=1
-          t5.font=1
-          t0.txt="移动"
-          t1.txt="温度"
-          t2.txt="进退料"
-          t3.txt="进料"
-          t4.txt="退料"
-          t5.txt="进退料"
-        }else if(langue==1)
-        {
-          t0.txt="Move"
-          t1.txt="Temp"
-          t2.txt="Extruder"
-          t3.txt="Load"
-          t4.txt="Unload"
-          t5.txt="Extruder"
-        }else if(langue==2)
-        {
-          t0.txt="Mover"
-          t1.txt="Temperatura"
-          t2.txt="Extrusora"
-          t3.txt="Cargar"
-          t4.txt="descargar"
-          t5.txt="Extrusora"
-        }else if(langue==3)
-        {
-          t0.txt="Déplacer"
-          t1.txt="Température"
-          t2.txt="Extrudeuse"
-          t3.txt="Charge"
-          t4.txt="Décharger"
-          t5.txt="Extrudeuse"
-        }else if(langue==4)
-        {
-          t0.txt="Sposta"
-          t1.txt="Temperatura"
-          t2.txt="Estrusore"
-          t3.txt="Carico"
-          t4.txt="Scaricare"
-          t5.txt="Estrusore"
-        }else if(langue==5)
-        {
-          t0.txt="Положение"
-          t1.txt="Температура"
-          t2.txt="Экструдер"
-          t3.txt="Загрузка"
-          t4.txt="Выгрузка"
-          t5.txt="Экструдер"
-        }else if(langue==6)
-        {
-          t0.txt="Umzug"
-          t1.txt="Temperatur"
-          t2.txt="Extruder"
-          t3.txt="Belastung"
-          t4.txt="Entladen"
-          t5.txt="Extruder"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t4.font=1
-          t5.font=1
-          t0.txt="移動"
-          t1.txt="温度"
-          t2.txt="押出し機"
-          t3.txt="ロード"
-          t4.txt="アンロード"
-          t5.txt="押出し機"
-        }
+        t0.txt="Move"
+        t1.txt="Temp"
+        t2.txt="Extruder"
+        t3.txt="Load"
+        t4.txt="Unload"
+        t5.txt="Extruder"
         losspage=9
         wepo losspage,5
         heatfilament.loadpageid.val=9

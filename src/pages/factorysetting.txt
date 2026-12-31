@@ -44,53 +44,9 @@ page factorysetting {  # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="是否恢复出厂设置"
-          t2.txt="确认"
-          t3.txt="取消"
-        }else if(langue==1)
-        {
-          t1.txt="Factory Default Settings\r          Recovery?"
-          t2.txt="Confirm"
-          t3.txt="Cancel"
-        }else if(langue==2)
-        {
-          t1.txt="Restaurar la Configuración de Fábrica"
-          t2.txt="Confirmar"
-          t3.txt="Cancelar"
-        }else if(langue==3)
-        {
-          t1.txt="Restaurer les paramètres d'usine"
-          t2.txt="Confirmer"
-          t3.txt="Annuler"
-        }else if(langue==4)
-        {
-          t1.txt="Impostazioni di fabbrica"
-          t2.txt="Conferma"
-          t3.txt="Annulla"
-        }else if(langue==5)
-        {
-          t1.txt="Сбросить до заводских настроек?"
-          t2.txt="Да"
-          t3.txt="Нет"
-        }else if(langue==6)
-        {
-          t1.txt="Werkseinstellungen zurücksetzen"
-          t2.txt="Bestätigen"
-          t3.txt="Stornieren"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="工場出荷時の設定に戻す"
-          t2.txt="確認"
-          t3.txt="キャンセル"
-        }
+        t1.txt="Factory Default Settings\r          Recovery?"
+        t2.txt="Confirm"
+        t3.txt="Cancel"
         losspage=10
         wepo losspage,5
     }
@@ -232,7 +188,6 @@ component t2 {        # Text, id 3
           wepo 0,sys0
         }
         //设置默认值
-        langue=1     //默认语言
         losspage=1  //默认恢复主页
         en_beep=1   //默认有按键声音
         printpause.t0.txt="" //默认打印文件名
@@ -244,7 +199,6 @@ component t2 {        # Text, id 3
         //main.va0.val=0
         en_dim=0
         //写默认值
-        wepo langue,0
         wepo losspage,5
         wepo printpause.t0.txt,10
         wepo en_beep,50
@@ -295,120 +249,6 @@ component t2 {        # Text, id 3
           leveldata_36.x33.val=0
           leveldata_36.x34.val=0
           leveldata_36.x35.val=0
-        }else if(leveling.va1.val==2) //PLUS
-        {
-          aux49_data.x0.val=0
-          aux49_data.x1.val=0
-          aux49_data.x2.val=0
-          aux49_data.x3.val=0
-          aux49_data.x4.val=0
-          aux49_data.x5.val=0
-          aux49_data.x6.val=0
-          aux49_data.x7.val=0
-          aux49_data.x8.val=0
-          aux49_data.x9.val=0
-          aux49_data.x10.val=0
-          aux49_data.x11.val=0
-          aux49_data.x12.val=0
-          aux49_data.x13.val=0
-          aux49_data.x14.val=0
-          aux49_data.x15.val=0
-          aux49_data.x16.val=0
-          aux49_data.x17.val=0
-          aux49_data.x18.val=0
-          aux49_data.x19.val=0
-          aux49_data.x20.val=0
-          aux49_data.x21.val=0
-          aux49_data.x22.val=0
-          aux49_data.x23.val=0
-          aux49_data.x24.val=0
-          aux49_data.x25.val=0
-          aux49_data.x26.val=0
-          aux49_data.x27.val=0
-          aux49_data.x28.val=0
-          aux49_data.x29.val=0
-          aux49_data.x30.val=0
-          aux49_data.x31.val=0
-          aux49_data.x32.val=0
-          aux49_data.x33.val=0
-          aux49_data.x34.val=0
-          aux49_data.x35.val=0
-          aux49_data.x36.val=0
-          aux49_data.x37.val=0
-          aux49_data.x38.val=0
-          aux49_data.x39.val=0
-          aux49_data.x40.val=0
-          aux49_data.x42.val=0
-          aux49_data.x43.val=0
-          aux49_data.x44.val=0
-          aux49_data.x45.val=0
-          aux49_data.x46.val=0
-          aux49_data.x47.val=0
-          aux49_data.x48.val=0
-        }else if(leveling.va1.val==3) //MAX
-        {
-          aux63_data.x0.val=0
-          aux63_data.x1.val=0
-          aux63_data.x2.val=0
-          aux63_data.x3.val=0
-          aux63_data.x4.val=0
-          aux63_data.x5.val=5
-          aux63_data.x6.val=0
-          aux63_data.x7.val=0
-          aux63_data.x8.val=0
-          aux63_data.x9.val=0
-          aux63_data.x10.val=0
-          aux63_data.x11.val=0
-          aux63_data.x12.val=0
-          aux63_data.x13.val=0
-          aux63_data.x14.val=0
-          aux63_data.x15.val=0
-          aux63_data.x16.val=0
-          aux63_data.x17.val=0
-          aux63_data.x18.val=0
-          aux63_data.x19.val=0
-          aux63_data.x20.val=0
-          aux63_data.x21.val=0
-          aux63_data.x22.val=0
-          aux63_data.x23.val=0
-          aux63_data.x24.val=0
-          aux63_data.x25.val=0
-          aux63_data.x26.val=0
-          aux63_data.x27.val=0
-          aux63_data.x28.val=0
-          aux63_data.x29.val=0
-          aux63_data.x30.val=0
-          aux63_data.x31.val=0
-          aux63_data.x32.val=0
-          aux63_data.x33.val=0
-          aux63_data.x34.val=0
-          aux63_data.x35.val=0
-          aux63_data.x36.val=0
-          aux63_data.x37.val=0
-          aux63_data.x38.val=0
-          aux63_data.x39.val=0
-          aux63_data.x40.val=0
-          aux63_data.x42.val=0
-          aux63_data.x43.val=0
-          aux63_data.x44.val=0
-          aux63_data.x45.val=0
-          aux63_data.x46.val=0
-          aux63_data.x47.val=0
-          aux63_data.x48.val=0
-          aux63_data.x49.val=0
-          aux63_data.x50.val=0
-          aux63_data.x51.val=0
-          aux63_data.x52.val=0
-          aux63_data.x53.val=0
-          aux63_data.x54.val=0
-          aux63_data.x55.val=0
-          aux63_data.x56.val=0
-          aux63_data.x57.val=0
-          aux63_data.x58.val=0
-          aux63_data.x59.val=0
-          aux63_data.x60.val=0
-          aux63_data.x61.val=0
-          aux63_data.x62.val=0
         }
         page wait
     }

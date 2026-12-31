@@ -46,33 +46,7 @@ page file2 {          # Page, id 0
         losspage=3
         wepo losspage,5
         t25.font=0
-        if(langue==0)
-        {
-          t25.font=1
-          t25.txt="文件"
-        }else if(langue==1)
-        {
-          t25.txt="Files"
-        }else if(langue==2)
-        {
-          t25.txt="Ficheros"
-        }else if(langue==3)
-        {
-          t25.txt="Fichiers"
-        }else if(langue==4)
-        {
-          t25.txt="File"
-        }else if(langue==5)
-        {
-          t25.txt="Файлы"
-        }else if(langue==6)
-        {
-          t25.txt="Dateien"
-        }else if(langue==7)
-        {
-          t25.font=1
-          t25.txt="ファイル"
-        }
+        t25.txt="Files"
     }
     event codesloadend {}  # Postinitialize Event
     event codesdown {  # Touch Press Event

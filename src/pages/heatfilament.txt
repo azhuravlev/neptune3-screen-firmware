@@ -44,53 +44,9 @@ page heatfilament {   # Page, id 0
         t0.font=0
         t1.font=0
         t2.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t0.txt="正在加热，请等待"
-          t1.txt="返回"
-          t2.txt="取消"
-        }else if(langue==1)
-        {
-          t0.txt="It is heating, please wait"
-          t1.txt="Return"
-          t2.txt="Cancel"
-        }else if(langue==2)
-        {
-          t0.txt="Ser calentado, por favor espere"
-          t1.txt="Devolver"
-          t2.txt="Cancelar"
-        }else if(langue==3)
-        {
-          t0.txt="Chauffe, veuillez patienter"
-          t1.txt="Annuler"
-          t2.txt="Revenir"
-        }else if(langue==4)
-        {
-          t0.txt=" Si sta riscaldando, per favore aspetta"
-          t1.txt="Annulla"
-          t2.txt="Ritorno"
-        }else if(langue==5)
-        {
-          t0.txt=" Идет нагрев, подождите"
-          t1.txt="Вернуться"
-          t2.txt="Отменить"
-        }else if(langue==6)
-        {
-          t0.txt="aufheizet werden, warten Sie bitte"
-          t1.txt="Stornieren"
-          t2.txt="Zurückkehren"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t0.txt="加熱中、お待ちください"
-          t1.txt="キャンセル"
-          t2.txt="戻る"
-        }
+        t0.txt="It is heating, please wait"
+        t1.txt="Return"
+        t2.txt="Cancel"
         losspage=38
         wepo losspage,5
     }

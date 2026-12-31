@@ -38,33 +38,7 @@ page wait {           # Page, id 0
     pic      = 50     # id ảnh
     event codesload {  # Preinitialize Event
         t1.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t1.txt="处理中请稍后"
-        }else if(langue==1)
-        {
-          t1.txt="Processing please wait"
-        }else if(langue==2)
-        {
-          t1.txt="Procesando .. por favor espere"
-        }else if(langue==3)
-        {
-          t1.txt="Traitement veuillez patienter"
-        }else if(langue==4)
-        {
-          t1.txt="In elaborazione attendere"
-        }else if(langue==5)
-        {
-          t1.txt="Обработка... пожалуйста подождите"
-        }else if(langue==6)
-        {
-          t1.txt="Verarbeite .. Bitte warten"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t1.txt="処理中です お待ちください"
-        }
+        t1.txt="Processing please wait"
         losspage=27
         wepo losspage,5
     }

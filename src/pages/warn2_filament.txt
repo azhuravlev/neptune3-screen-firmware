@@ -44,53 +44,9 @@ page warn2_filament {  # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="温度不足请点击确认\r开始加热喷头或取消"
-          t2.txt="确认"
-          t3.txt="取消"
-        }else if(langue==1)
-        {
-          t1.txt="Insufficient temperature, please click to confirm to start heating the nozzle or cancel"
-          t2.txt="Confirm"
-          t3.txt="Cancel"
-        }else if(langue==2)
-        {
-          t1.txt="Temperatura insuficiente, haga clic para confirmar para comenzar a calentar la boquilla o cancelar"
-          t2.txt="Confirmar"
-          t3.txt="Cancelar"
-        }else if(langue==3)
-        {
-          t1.txt="Température insuffisante, veuillez cliquer pour confirmer pour démarrer le chauffage de la buse ou annuler"
-          t2.txt="Confirmer"
-          t3.txt="Annuler"
-        }else if(langue==4)
-        {
-          t1.txt="Temperatura insufficiente, fare clic per confermare per avviare il riscaldamento dell'ugello o annullare"
-          t2.txt="Conferma"
-          t3.txt="Annulla"
-        }else if(langue==5)
-        {
-          t1.txt="Низкая температура, пожалуйста нажмите «Да» для нагрева сопла или «Нет» для отмены"
-          t2.txt="Подтверждать"
-          t3.txt="Отмена"
-        }else if(langue==6)
-        {
-          t1.txt="Unzureichende Temperatur, klicken Sie bitte zur Bestätigung, um mit dem Aufheizen der Düse zu beginnen, oder brechen Sie ab"
-          t2.txt="Bestätigen"
-          t3.txt="Stornieren"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="温度が不十分です。クリックして確認し、ノズルの加熱を開始するか、キャンセルしてください"
-          t2.txt="確認"
-          t3.txt="キャンセル"
-        }
+        t1.txt="Insufficient temperature, please click to confirm to start heating the nozzle or cancel"
+        t2.txt="Confirm"
+        t3.txt="Cancel"
         losspage=37
         wepo losspage,5
     }

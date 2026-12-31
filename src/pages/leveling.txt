@@ -51,33 +51,7 @@ page leveling {       # Page, id 0
         }
         leveling.tm0.en=0
         level_heating.font=0
-        if(langue==0)
-        {
-          level_heating.font=1
-          level_heating.txt="正在加热，请等待"
-        }else if(langue==1)
-        {
-          level_heating.txt="It is heating, please wait"
-        }else if(langue==2)
-        {
-          level_heating.txt="Ser calentado, por favor espere"
-        }else if(langue==3)
-        {
-          level_heating.txt="Chauffe, veuillez patienter"
-        }else if(langue==4)
-        {
-          level_heating.txt=" Si sta riscaldando, per favore aspetta"
-        }else if(langue==5)
-        {
-          level_heating.txt=" Идет нагрев, подождите"
-        }else if(langue==6)
-        {
-          level_heating.txt="aufheizet werden, warten Sie bitte"
-        }else if(langue==7)
-        {
-          level_heating.font=1
-          level_heating.txt="加熱中、お待ちください"
-        }
+        level_heating.txt="It is heating, please wait"
         losspage=16
         wepo losspage,5
         wepo leveling.va1.val,120
@@ -144,31 +118,7 @@ component tm0 {     # Timer, id 2
     tim      = 400  # chu kỳ (ms)
     en       = 0    # no
     event codestimer {  # Timer Event
-        if(langue==0)
-        {
-          level_heating.txt="调平中，请等待"
-        }else if(langue==1)
-        {
-          level_heating.txt="Leveling, please wait."
-        }else if(langue==2)
-        {
-          level_heating.txt="Nivelando, por favor espere"
-        }else if(langue==3)
-        {
-          level_heating.txt="Mise à niveau, veuillez patienter"
-        }else if(langue==4)
-        {
-          level_heating.txt="Livellamento, attendere"
-        }else if(langue==5)
-        {
-          level_heating.txt="Выравнивание, подождите"
-        }else if(langue==6)
-        {
-          level_heating.txt="Leveln, bitte warten"
-        }else if(langue==7)
-        {
-          level_heating.txt="レベリング、お待ちください"
-        }
+        level_heating.txt="Leveling, please wait."
     }
 }
 

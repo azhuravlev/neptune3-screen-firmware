@@ -42,43 +42,8 @@ page err_bedover {    # Page, id 0
         dim=100
         t0.font=0
         t1.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t0.txt="热床超过最大温度限制"
-          t1.txt="请检查热床热敏接口是否短接"
-        }else if(langue==1)
-        {
-          t0.txt="Heatbed is too higherature"
-          t1.txt="Please check the thermistor\rinterface of the heatbed is\rshort-circuited or not."
-        }else if(langue==2)
-        {
-          t0.txt="El lecho térmico está a una temperatura demasiado alta"
-          t1.txt="Compruebe que el conector del termistor de la cama caliente no está en cortocircuito."
-        }else if(langue==3)
-        {
-          t0.txt="La température du lit chauffant est trop haute"
-          t1.txt="Veuillez vérifier si l'interface thermique du lit chauffant est en court-circuit"
-        }else if(langue==4)
-        {
-          t0.txt="Il letto riscaldato ha una temperatura troppo alta"
-          t1.txt="Controllare che l’interfaccia termistore del letto riscaldato sia cortocircuita o meno. "
-        }else if(langue==5)
-        {
-          t0.txt="Тепловая платформа имеет слишком высокую температуру"
-          t1.txt="проверьте, является ли термисторный интерфейс тепловой платформы короткого замыкания."
-        }else if(langue==6)
-        {
-          t0.txt="Die Temperatur des Heizbettes ist zu hoch, bitte überprüfen Sie"
-          t1.txt="ob die Thermistorschnittstelle des Heizbetts kurzgeschlossen ist."
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t0.txt="ヒートベッドの温度が高すぎる"
-          t1.txt="ヒートベッドのサーミスタインターフェイスが短絡していないかを確認してください。"
-        }
+        t0.txt="Heatbed is too higherature"
+        t1.txt="Please check the thermistor\rinterface of the heatbed is\rshort-circuited or not."
         losspage=1
         wepo losspage,5
     }

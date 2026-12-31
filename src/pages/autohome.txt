@@ -43,33 +43,7 @@ page autohome {       # Page, id 0
         }
         wepo main.va0.val,125
         t1.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t1.txt="回零中，请稍后"
-        }else if(langue==1)
-        {
-          t1.txt="Returning to zero, please wait"
-        }else if(langue==2)
-        {
-          t1.txt="Volviendo a cero, por favor espere"
-        }else if(langue==3)
-        {
-          t1.txt="Retour à zéro, veuillez patienter"
-        }else if(langue==4)
-        {
-          t1.txt="Tornando a zero, attendere"
-        }else if(langue==5)
-        {
-          t1.txt="Возвращение в исходное положение..."
-        }else if(langue==6)
-        {
-          t1.txt="Rückkehr zu Null, bitte warten"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t1.txt="ゼロに戻ります、お待ちください"
-        }
+        t1.txt="Returning to zero, please wait"
         losspage=13
         wepo losspage,5
         tm0.en=1

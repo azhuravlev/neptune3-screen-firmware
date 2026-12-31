@@ -48,83 +48,12 @@ page filamentresume {  # Page, id 0
         t5.font=0
         t6.font=0
         t7.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t1.txt="更换耗材后点继续开始打印"
-          t2.txt="恢复"
-          t3.txt="停止"
-          t5.txt="进料"
-          t6.txt="退料"
-          t7.txt="停止"
-        }else if(langue==1)
-        {
-          t1.txt=" After replacing the filament, \rclick Continue to start to print"
-          t2.txt="Continue"
-          t3.txt="Stop"
-          t5.txt="Load"
-          t6.txt="Unload"
-          t7.txt="Stop"
-        }else if(langue==2)
-        {
-          t1.txt="Después de reemplazar el filamento, haga clic en Continuar para comenzar a imprimir"
-          t2.txt="Currículum"
-          t3.txt="Detenerse"
-          t5.txt="Cargar"
-          t6.txt="descargar"
-          t7.txt="detenerse"
-        }else if(langue==3)
-        {
-          t1.txt="Après avoir remplacé le filament, cliquez sur Continuer pour lancer l'impression"
-          t2.txt="Reprendre"
-          t3.txt="Arrêter"
-          t5.txt="Charge"
-          t6.txt="Décharger"
-          t7.txt="Arrêter"
-        }else if(langue==4)
-        {
-          t1.txt="Dopo aver sostituito il filamento, fare clic su Continua per avviare la stampa"
-          t2.txt="Riprendi"
-          t3.txt="Ferma"
-          t5.txt="Carico"
-          t6.txt="Scaricare"
-          t7.txt="Ferma"
-        }else if(langue==5)
-        {
-          t1.txt="После замены нити нажмите «Продолжить» для продолжения печати"
-          t2.txt="Продолжить"
-          t3.txt="Остановить"
-          t5.txt="Загрузка"
-          t6.txt="Выгрузка"
-          t7.txt="Остановить"
-        }else if(langue==6)
-        {
-          t1.txt="Klicken Sie nach dem Filamentwechsel auf „Weiter“, um den Druck zu starten"
-          t2.txt="Fortsetzen"
-          t3.txt="Stoppen"
-          t5.txt="Belastung"
-          t6.txt="Entladen"
-          t7.txt="Stoppen"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t1.txt="フィラメントを交換したら、「続行」をクリックして印刷を開始します"
-          t2.txt="再開"
-          t3.txt="停止"
-          t5.txt="ロード"
-          t6.txt="アンロード"
-          t7.txt="停止"
-        }
+        t1.txt=" After replacing the filament, \rclick Continue to start to print"
+        t2.txt="Continue"
+        t3.txt="Stop"
+        t5.txt="Load"
+        t6.txt="Unload"
+        t7.txt="Stop"
         losspage=22
         wepo losspage,5
     }

@@ -42,43 +42,8 @@ page err_heatfail {   # Page, id 0
         dim=100
         t0.font=0
         t1.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t0.txt="热失控"
-          t1.txt="当升温到目标温度后 , 当前温度在设定时间内低于目标温度值或者超过目标温度,则报错;请检查热敏电阻是否正常或检测PID值是否合适."
-        }else if(langue==1)
-        {
-          t0.txt="Thermal runaway"
-          t1.txt="when reaching the target temperature, if the current temperature is lower than or exceeds the target temperature within the set time, an error will be reported; please check whether the thermistor is normal or the PID value is appropriate."
-        }else if(langue==2)
-        {
-          t0.txt="Desenfreno térmico"
-          t1.txt="Cuando se calienta a la temperatura deseada, Se informa de un error si la temperatura actual cae por debajo del valor de la temperatura objetivo o supera la temperatura objetivo dentro del tiempo establecido; Por favor, compruebe si el termistor está bien o compruebe si el valor del PID es apropiado."
-        }else if(langue==3)
-        {
-          t0.txt="Emballement thermique"
-          t1.txt="Lorsque la température atteint la température cible, si la température actuelle dépasse ou est inférieure à la température cible dans le temps défini, une erreur sera signalée ; veuillez vérifier si la thermistance est normale ou si la valeur PID est appropriée."
-        }else if(langue==4)
-        {
-          t0.txt="Fuga termica"
-          t1.txt="al raggiungimento della temperatura target, se la temperatura attuale è inferiore o superiore alla temperatura target entro il tempo impostato, verrà segnalato un errore; verificare se il termistore è normale o se il valore PID è appropriato."
-        }else if(langue==5)
-        {
-          t0.txt="Тепловой разгон"
-          t1.txt="при достижении заданной температуры, если текущая температура ниже или превышает заданную температуру в течение установленного времени, будет сообщено об ошибке; пожалуйста, проверьте, исправен ли термистор или соответствует ли значение PID подходящим."
-        }else if(langue==6)
-        {
-          t0.txt="Thermisches Durchgehen"
-          t1.txt="bei Erreichen der Zieltemperatur, wenn die aktuelle Temperatur innerhalb der eingestellten Zeit unter oder über der Zieltemperatur liegt, wird ein Fehler gemeldet. Bitte überprüfen Sie, ob der Thermistor normal ist oder der PID-Wert angemessen ist."
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t0.txt="熱暴走"
-          t1.txt="目標温度に達したとき、設定時間内に現在の温度が目標温度より低くなったり、目標温度を超えたりすると、エラーが報告されます。サーミスタが正常であるか、PID値が適切であるかを確認してください。"
-        }
+        t0.txt="Thermal runaway"
+        t1.txt="when reaching the target temperature, if the current temperature is lower than or exceeds the target temperature within the set time, an error will be reported; please check whether the thermistor is normal or the PID value is appropriate."
         losspage=1
         wepo losspage,5
     }

@@ -42,43 +42,8 @@ page err_nozzleheat {  # Page, id 0
         dim=100
         t0.font=0
         t1.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t0.txt="喷头加热失败"
-          t1.txt="在设定时间内喷头没有达到设定的温度差,则报错;请检查配置文件设置或检查电源功率是否足够"
-        }else if(langue==1)
-        {
-          t0.txt="Nozzle heating failed"
-          t1.txt="if the nozzle does not reach the set temperature difference within the set time, an error will be reported; please check the configuration file settings or whether the power supply is sufficient."
-        }else if(langue==2)
-        {
-          t0.txt="Fallo en el calentamiento de la boquilla"
-          t1.txt="error si la boquilla no alcanza la diferencia de temperatura establecida dentro del tiempo establecido; compruebe los ajustes del perfil o compruebe si la fuente de alimentación tiene suficiente potencia"
-        }else if(langue==3)
-        {
-          t0.txt="Le chauffage de la buse échoue"
-          t1.txt="si la buse n'atteint pas la différence de température définie dans le délai défini, une erreur sera signalée ; veuillez vérifier les paramètres du fichier de configuration ou vérifier si l'alimentation électrique est suffisante"
-        }else if(langue==4)
-        {
-          t0.txt="Il riscaldamento dell'ugello è fallito"
-          t1.txt="se l'ugello non raggiunge la differenza di temperatura impostata entro il tempo impostato, verrà segnalato un errore; verificare le impostazioni del file di configurazione o se l'alimentazione è sufficiente."
-        }else if(langue==5)
-        {
-          t0.txt="Подогрев сопла не работает"
-          t1.txt="если сопло не достигает установленной разницы температур в течение установленного времени, будет сообщено об ошибке; пожалуйста, проверьте настройки файла конфигурации или достаточно ли питания."
-        }else if(langue==6)
-        {
-          t0.txt="Düsenheizung ausgefallen"
-          t1.txt="wenn die Düse die eingestellte Temperaturdifferenz nicht innerhalb der eingestellten Zeit erreicht, wird ein Fehler gemeldet. Bitte überprüfen Sie die Einstellungen der Konfigurationsdatei oder ob die Stromversorgung ausreichtend ist"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t0.txt="ノズルの加熱が失敗しました"
-          t1.txt="設定時間内にノズルが設定温度差に達しない場合、エラーが報告されます。構成ファイルの設定や電源が十分かどうかを確認してください。"
-        }
+        t0.txt="Nozzle heating failed"
+        t1.txt="if the nozzle does not reach the set temperature difference within the set time, an error will be reported; please check the configuration file settings or whether the power supply is sufficient."
         losspage=1
         wepo losspage,5
     }

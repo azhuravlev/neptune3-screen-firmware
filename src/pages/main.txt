@@ -45,63 +45,10 @@ page main {           # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t0.txt="打印"
-          t1.txt="准备"
-          t2.txt="设置"
-          t3.txt="调平"
-        }else if(langue==1)
-        {
-          t0.txt="Print"
-          t1.txt="Prepare"
-          t2.txt="Settings"
-          t3.txt="Level"
-        }else if(langue==2)
-        {
-          t0.txt="Imprimir"
-          t1.txt="Preparación"
-          t2.txt="Ajustes"
-          t3.txt="Nivel"
-        }else if(langue==3)
-        {
-          t0.txt="Imprimer"
-          t1.txt="Préparer"
-          t2.txt="Réglages"
-          t3.txt="Niveler"
-        }else if(langue==4)
-        {
-          t0.txt="Stampa"
-          t1.txt="Preparare"
-          t2.txt="Impostazioni"
-          t3.txt="Livello"
-        }else if(langue==5)
-        {
-          t0.txt="Печать"
-          t1.txt="Подготовка"
-          t2.txt="Настройки"
-          t3.txt="Выравнивание"
-        }else if(langue==6)
-        {
-          t0.txt="Drucken"
-          t1.txt="Vorbereiten"
-          t2.txt="Einstellungen"
-          t3.txt="Niveau"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t0.txt="プリント"
-          t1.txt="準備"
-          t2.txt="設定"
-          t3.txt="レベリング"
-        }
+        t0.txt="Print"
+        t1.txt="Prepare"
+        t2.txt="Settings"
+        t3.txt="Level"
         if(losspage==77)
         {
           page_return.val=77

@@ -44,43 +44,8 @@ page filamentcheck {  # Page, id 0
         tm0.en=1
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t2.font=1
-          t3.font=1
-          t2.txt="恢复"
-          t3.txt="停止"
-        }else if(langue==1)
-        {
-          t2.txt="Resume"
-          t3.txt="Stop"
-        }else if(langue==2)
-        {
-          t2.txt="Currículum"
-          t3.txt="Detenerse"
-        }else if(langue==3)
-        {
-          t2.txt="Reprendre"
-          t3.txt="Arrêter"
-        }else if(langue==4)
-        {
-          t2.txt="Riprendi"
-          t3.txt="Ferma"
-        }else if(langue==5)
-        {
-          t2.txt="Продолжить"
-          t3.txt="Остановить"
-        }else if(langue==6)
-        {
-          t2.txt="Fortsetzen"
-          t3.txt="Stoppen"
-        }else if(langue==7)
-        {
-          t2.font=1
-          t3.font=1
-          t2.txt="再開"
-          t3.txt="停止"
-        }
+        t2.txt="Resume"
+        t3.txt="Stop"
         losspage=21
         wepo losspage,5
     }

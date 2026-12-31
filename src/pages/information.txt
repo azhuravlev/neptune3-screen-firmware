@@ -65,93 +65,13 @@ page information {    # Page, id 0
         t4.font=0
         t5.font=0
         t10.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t4.font=1
-          t5.font=1
-          t10.font=1
-          t0.txt="型号"
-          t1.txt="打印尺寸"
-          t2.txt="固件版本"
-          t3.txt="屏幕版本"
-          t4.txt="制造商"
-          t5.txt="联系我们"
-          t10.txt="信息"
-        }else if(langue==1)
-        {
-          t0.txt="Machine"
-          t1.txt="Size"
-          t2.txt="Firmware Version"
-          t3.txt="UI Version"
-          t4.txt="Manufacturer"
-          t5.txt="Contact"
-          t10.txt="About Machine"
-        }else if(langue==2)
-        {
-          t0.txt="Modelo"
-          t1.txt="Tamaño de la Impresión"
-          t2.txt="Firmware Versiones"
-          t3.txt="versión lcd"
-          t4.txt="fabricante"
-          t5.txt="Contáctenos"
-          t10.txt="Sobre La Máquina"
-        }else if(langue==3)
-        {
-          t0.txt="Modèle"
-          t1.txt="Taille d'impression"
-          t2.txt="Version du firmware"
-          t3.txt="version lcd"
-          t4.txt="fabricante"
-          t5.txt="Contáctenos"
-          t10.txt="À propos de la machine"
-        }else if(langue==4)
-        {
-          t0.txt="Tipo di macchina"
-          t1.txt="Dimensioni di stampa"
-          t2.txt="Versione del firmware"
-          t3.txt="versione lcd"
-          t4.txt="fabricant"
-          t5.txt="Nous contacter"
-          t10.txt="A proposito di macchina"
-        }else if(langue==5)
-        {
-          t0.txt="Модель"
-          t1.txt="Размер печати"
-          t2.txt="Версия прошивки"
-          t3.txt="Версия экрана"
-          t4.txt="Производитель"
-          t5.txt="Обратная связь"
-          t10.txt="О принтере"
-        }else if(langue==6)
-        {
-          t0.txt="Maschinentyp"
-          t1.txt="Druckgröße"
-          t2.txt="Firmware Version"
-          t3.txt="LCD-Version"
-          t4.txt="Hersteller"
-          t5.txt="kontaktiere uns"
-          t10.txt="Über Maschine"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t4.font=1
-          t5.font=1
-          t10.font=1
-          t0.txt="機械のモデル"
-          t1.txt="プリントサイズ"
-          t2.txt="ファームウェアのバージョン"
-          t3.txt="液晶版"
-          t4.txt="メーカー"
-          t5.txt="お問い合わせ"
-          t10.txt="インフォメーション"
-        }
+        t0.txt="Machine"
+        t1.txt="Size"
+        t2.txt="Firmware Version"
+        t3.txt="UI Version"
+        t4.txt="Manufacturer"
+        t5.txt="Contact"
+        t10.txt="About Machine"
         losspage=35
         wepo losspage,5
     }
@@ -594,7 +514,7 @@ component lversion {       # Text, id 11
     xcen     = 2           # căn phải
     ycen     = 1           # căn giữa
     pw       = 0           # character
-    txt      = "20260822"
+    txt      = "n3s-1"
     txt_maxl = 32          # số byte chữ tối đa
     isbr     = 0           # không xuống dòng
     spax     = 0           # giãn chữ ngang

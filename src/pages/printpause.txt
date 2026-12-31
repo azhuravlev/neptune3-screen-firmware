@@ -45,119 +45,17 @@ page printpause {     # Page, id 0
         t2.font=0
         t3.font=0
         t4.font=0
-        if(langue==0)
+        t1.txt="Settings"
+        if(restFlag1==1)
         {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t4.font=1
-          t1.txt="设置"
-          if(restFlag1==1)
-          {
-            t2.txt="恢复"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="暂停"
-          }
-          t3.txt="停止"
-          t4.txt="打印中"
-        }else if(langue==1)
+          t2.txt="Resume"
+          printpause.p0.pic=69
+        }else
         {
-          t1.txt="Settings"
-          if(restFlag1==1)
-          {
-            t2.txt="Resume"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Pause"
-          }
-          t3.txt="Stop"
-          t4.txt="Printing"
-        }else if(langue==2)
-        {
-          t1.txt="Ajustes"
-          if(restFlag1==1)
-          {
-            t2.txt="Currículum"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Pausa"
-          }
-          t3.txt="Detenerse"
-          t4.txt="Imprimir"
-        }else if(langue==3)
-        {
-          t1.txt="Réglages"
-          if(restFlag1==1)
-          {
-            t2.txt="Reprendre"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Suspendre"
-          }
-          t3.txt="Arrêter"
-          t4.txt="Imprimer"
-        }else if(langue==4)
-        {
-          t1.txt="Impostazioni"
-          if(restFlag1==1)
-          {
-            t2.txt="Riprendi"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Pausa"
-          }
-          t3.txt="Ferma"
-          t4.txt="Stampa"
-        }else if(langue==5)
-        {
-          t1.txt="Настройки"
-          if(restFlag1==1)
-          {
-            t2.txt="Продолжить"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Пауза"
-          }
-          t3.txt="Остановить"
-          t4.txt="Печать"
-        }else if(langue==6)
-        {
-          t1.txt="Einstellungen"
-          if(restFlag1==1)
-          {
-            t2.txt="Fortsetzen"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Pause"
-          }
-          t3.txt="Stoppen"
-          t4.txt="Drucken"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t4.font=1
-          t1.txt="設定"
-          if(restFlag1==1)
-          {
-            t2.txt="再開"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="一時停止"
-          }
-          t3.txt="停止"
-          t4.txt="プリント"
+          t2.txt="Pause"
         }
+        t3.txt="Stop"
+        t4.txt="Printing"
         losspage=19
         wepo losspage,5
         wepo printpause.t0.txt,10
@@ -1102,111 +1000,17 @@ component tm4 {     # Timer, id 29
         {
           printpause.p0.pic=68
         }
-        if(langue==0)
+        t1.txt="Settings"
+        if(restFlag1==1)
         {
-          t1.txt="设置"
-          if(restFlag1==1)
-          {
-            t2.txt="恢复"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="暂停"
-          }
-          t3.txt="停止"
-          t4.txt="打印中"
-        }else if(langue==1)
+          t2.txt="Resume"
+          printpause.p0.pic=69
+        }else
         {
-          t1.txt="Settings"
-          if(restFlag1==1)
-          {
-            t2.txt="Resume"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Pause"
-          }
-          t3.txt="Stop"
-          t4.txt="Printing"
-        }else if(langue==2)
-        {
-          t1.txt="Ajustes"
-          if(restFlag1==1)
-          {
-            t2.txt="Currículum"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Pausa"
-          }
-          t3.txt="Detenerse"
-          t4.txt="Correr"
-        }else if(langue==3)
-        {
-          t1.txt="Réglages"
-          if(restFlag1==1)
-          {
-            t2.txt="Reprendre"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Suspendre"
-          }
-          t3.txt="Arrêter"
-          t4.txt="Fonctionnement"
-        }else if(langue==4)
-        {
-          t1.txt="Impostazioni"
-          if(restFlag1==1)
-          {
-            t2.txt="Riprendi"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Pausa"
-          }
-          t3.txt="Ferma"
-          t4.txt="in esecuzione"
-        }else if(langue==5)
-        {
-          t1.txt="Настройки"
-          if(restFlag1==1)
-          {
-            t2.txt="Продолжить"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Пауза"
-          }
-          t3.txt="Останавливаться"
-          t4.txt="Бег"
-        }else if(langue==6)
-        {
-          t1.txt="Einstellungen"
-          if(restFlag1==1)
-          {
-            t2.txt="Fortsetzen"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="Pause"
-          }
-          t3.txt="Stoppen"
-          t4.txt="Laufend"
-        }else if(langue==7)
-        {
-          t1.txt="設定"
-          if(restFlag1==1)
-          {
-            t2.txt="再開"
-            printpause.p0.pic=69
-          }else
-          {
-            t2.txt="一時停止"
-          }
-          t3.txt="停止"
-          t4.txt="ランニング"
+          t2.txt="Pause"
         }
+        t3.txt="Stop"
+        t4.txt="Printing"
     }
 }
 

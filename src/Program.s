@@ -10,7 +10,6 @@ int status_led1=0
 int status_led2=1
 int fan_flag=0
 int filamentsens_flag=0
-int langue
 int losspage=0
 int en_beep=0
 int en_dim=1
@@ -28,7 +27,6 @@ if(restFlag!=0x12345678)
     wepo 0,sys0
   }
   //设置默认值
-  langue=1     //默认语言
   losspage=1  //默认恢复主页
   en_beep=1   //默认有按键声音
   printpause.t0.txt="" //默认打印文件名
@@ -39,7 +37,6 @@ if(restFlag!=0x12345678)
   leveling.va1.val=0
   main.va0.val=0
   //写默认值
-  wepo langue,0
   wepo losspage,5
   wepo printpause.t0.txt,10
   wepo en_beep,50
@@ -54,7 +51,6 @@ if(restFlag!=0x12345678)
 }else
 {
   //获取保存值
-  repo langue,0
   repo losspage,5
   repo printpause.t0.txt,10
   repo en_beep,50

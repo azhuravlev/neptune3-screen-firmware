@@ -52,83 +52,12 @@ page multiset {       # Page, id 0
         t5.font=0
         t6.font=0
         t7.font=0
-        if(langue==0)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t0.txt="高级设置"
-          t1.txt="按键声音"
-          t2.txt="背光"
-          t5.txt="电机设置"
-          t6.txt="速度设置"
-          t7.txt="断电续打"
-        }else if(langue==1)
-        {
-          t0.txt="Advanced Settings"
-          t1.txt="Key Sound"
-          t2.txt="Backlight"
-          t5.txt="Motor Settings"
-          t6.txt="Speed Settings"
-          t7.txt="Resume Printing"
-        }else if(langue==2)
-        {
-          t0.txt="Ajustes avanzados"
-          t1.txt="Sonido clave"
-          t2.txt="Iluminar desde el fondo"
-          t5.txt="Ajustes del motor"
-          t6.txt="Configuración de velocidad"
-          t7.txt="Recuperación de pérdida de energía"
-        }else if(langue==3)
-        {
-          t0.txt="Réglages avancés"
-          t1.txt="Son des touches"
-          t2.txt="luminosité de l'écran"
-          t5.txt="Paramètres du moteur"
-          t6.txt="Paramètres de vitesse"
-          t7.txt="Récupération de perte de puissance"
-        }else if(langue==4)
-        {
-          t0.txt="Impostazioni avanzate"
-          t1.txt="Suono chiave"
-          t2.txt="luminosità dello schermo"
-          t5.txt="Parametri del motore"
-          t6.txt="Impostazioni di velocità"
-          t7.txt="Recupero della perdita di potenza"
-        }else if(langue==5)
-        {
-          t0.txt="Расширенные настройки"
-          t1.txt="Звук"
-          t2.txt="Подсветка"
-          t5.txt="Настройки моторов"
-          t6.txt="Настройки скорости"
-          t7.txt="Восстановление печати"
-        }else if(langue==6)
-        {
-          t0.txt="Erweiterte Einstellungen"
-          t1.txt="Tastenton"
-          t2.txt="Hintergrundbeleuchtung"
-          t5.txt="Motoreinstellungen"
-          t6.txt="Geschwindigkeitseinstellung"
-          t7.txt="Wiederherstellung nach Stromausfall"
-        }else if(langue==7)
-        {
-          t0.font=1
-          t1.font=1
-          t2.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t0.txt="高度な設定"
-          t1.txt="キーサウンド"
-          t2.txt="バックライト"
-          t5.txt="モーター設定"
-          t6.txt="速度設定"
-          t7.txt="停電回復"
-        }
+        t0.txt="Advanced Settings"
+        t1.txt="Key Sound"
+        t2.txt="Backlight"
+        t5.txt="Motor Settings"
+        t6.txt="Speed Settings"
+        t7.txt="Resume Printing"
         if(multiset.plrbutton.val==1)
         {
           plr.pic=77

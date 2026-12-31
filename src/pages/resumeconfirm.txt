@@ -44,53 +44,9 @@ page resumeconfirm {  # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="是否停止打印？"
-          t2.txt="确认"
-          t3.txt="取消"
-        }else if(langue==1)
-        {
-          t1.txt="Stop print?"
-          t2.txt="Confirm"
-          t3.txt="Cancel"
-        }else if(langue==2)
-        {
-          t1.txt="¿Dejar de imprimir?"
-          t2.txt="Confirmar"
-          t3.txt="Cancelar"
-        }else if(langue==3)
-        {
-          t1.txt="Arrêter l'impression ?"
-          t2.txt="Confirmer"
-          t3.txt="Annuler"
-        }else if(langue==4)
-        {
-          t1.txt="Ferma la stampa?"
-          t2.txt="Conferma"
-          t3.txt="Annulla"
-        }else if(langue==5)
-        {
-          t1.txt="Остановить печать?"
-          t2.txt="Да"
-          t3.txt="Нет"
-        }else if(langue==6)
-        {
-          t1.txt="Drucken stoppen?"
-          t2.txt="Bestätigen"
-          t3.txt="Stornieren"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="プリントを中止する？"
-          t2.txt="確認"
-          t3.txt="キャンセル"
-        }
+        t1.txt="Stop print?"
+        t2.txt="Confirm"
+        t3.txt="Cancel"
         losspage=26
         wepo losspage,5
     }

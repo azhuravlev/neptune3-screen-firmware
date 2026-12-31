@@ -41,33 +41,7 @@ page err_homefail {   # Page, id 0
         com_stop
         dim=100
         t1.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t1.txt="回原点失败"
-        }else if(langue==1)
-        {
-          t1.txt="Home Failed"
-        }else if(langue==2)
-        {
-          t1.txt="Vuelta al origen fallida"
-        }else if(langue==3)
-        {
-          t1.txt="Le retour à l'origine a échoué"
-        }else if(langue==4)
-        {
-          t1.txt="Ritorno all'origine fallito"
-        }else if(langue==5)
-        {
-          t1.txt="Не удалось вернуться в исходное положение"
-        }else if(langue==6)
-        {
-          t1.txt="Rückkehr zum Ursprung fehlgeschlagen"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t1.txt="原点復帰失敗"
-        }
+        t1.txt="Home Failed"
         losspage=1
         wepo losspage,5
     }

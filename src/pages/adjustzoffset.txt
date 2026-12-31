@@ -51,103 +51,14 @@ page adjustzoffset {  # Page, id 0
         t8.font=0
         t9.font=0
         t10.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t8.font=1
-          t9.font=1
-          t10.font=1
-          t1.txt="调整"
-          t2.txt="照明"
-          t5.txt="耗材"
-          t6.txt="速度"
-          t7.txt="调整"
-          t8.txt="Z补偿"
-          t9.txt="断电续打"
-          t10.txt="断料检测"
-        }else if(langue==1)
-        {
-          t1.txt="Adjust"
-          t2.txt="LED"
-          t5.txt="Filament"
-          t6.txt="Speed"
-          t7.txt="Adjust"
-          t8.txt="Z-offset"
-          t9.txt="Resume Printing"
-          t10.txt="Filament Detect"
-        }else if(langue==2)
-        {
-          t1.txt="Ajustar"
-          t2.txt="lampe de poche"
-          t5.txt="Filamento"
-          t6.txt="Velocidad"
-          t7.txt="Ajustar"
-          t8.txt="z-compensación"
-          t9.txt="Recuperación de pérdida de energía"
-          t10.txt="Filamento Detectar"
-        }else if(langue==3)
-        {
-          t1.txt="Ajuster"
-          t2.txt="lampe de poche"
-          t5.txt="Filament"
-          t6.txt="Vitesse"
-          t7.txt="Ajuster"
-          t8.txt="Z-compensation"
-          t9.txt="Récupération de perte de puissance"
-          t10.txt="Filament Détecter"
-        }else if(langue==4)
-        {
-          t1.txt="Regolare"
-          t2.txt="torcia elettrica"
-          t5.txt="Filamento"
-          t6.txt="Velocità"
-          t7.txt="Regolare"
-          t8.txt="Offset Z"
-          t9.txt="Recupero della perdita di potenza"
-          t10.txt="Filamento Rileva"
-        }else if(langue==5)
-        {
-          t1.txt="Настройка"
-          t2.txt="Подсветка"
-          t5.txt="Филамент"
-          t6.txt="Скорость"
-          t7.txt="Настройка"
-          t8.txt="Z-смещение"
-          t9.txt="Восстановление печати"
-          t10.txt="Датчик филамента"
-        }else if(langue==6)
-        {
-          t1.txt="Anpassen"
-          t2.txt="Taschenlampe"
-          t5.txt="Filament"
-          t6.txt="Geschwindigkeit"
-          t7.txt="Anpassen"
-          t8.txt="Z-Ausgleich"
-          t9.txt="Wiederherstellung nach Stromausfall"
-          t10.txt="Filament Erkennen"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t8.font=1
-          t9.font=1
-          t10.font=1
-          t1.txt="調整"
-          t2.txt="懐中電灯"
-          t5.txt="フィラメント"
-          t6.txt="スピード"
-          t7.txt="調整"
-          t8.txt="Z-補正"
-          t9.txt="停電回復"
-          t10.txt="フィラメント探知"
-        }
+        t1.txt="Adjust"
+        t2.txt="LED"
+        t5.txt="Filament"
+        t6.txt="Speed"
+        t7.txt="Adjust"
+        t8.txt="Z-offset"
+        t9.txt="Resume Printing"
+        t10.txt="Filament Detect"
         adjustzoffset.p0.pic=66
         losspage=30
         wepo losspage,5

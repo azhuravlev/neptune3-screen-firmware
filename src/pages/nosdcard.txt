@@ -44,53 +44,9 @@ page nosdcard {       # Page, id 0
         t1.font=0
         t2.font=0
         t3.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="请插入SD卡后点击确认继续或者点击取消返回首页"
-          t2.txt="确认"
-          t3.txt="取消"
-        }else if(langue==1)
-        {
-          t1.txt="Please insert TF card and click\rConfirm to continue or Cancel"
-          t2.txt="Confirm"
-          t3.txt="Cancel"
-        }else if(langue==2)
-        {
-          t1.txt="Inserte la tarjeta SD y haga clic en Confirmar para continuar o Cancelar"
-          t2.txt="Confirmar"
-          t3.txt="Cancelar"
-        }else if(langue==3)
-        {
-          t1.txt="Veuillez insérer la carte SD et cliquez sur Confirmer pour continuer ou Annuler"
-          t2.txt="Confirmer"
-          t3.txt="Annuler"
-        }else if(langue==4)
-        {
-          t1.txt="Inserisci la scheda SD e fai clic su Conferma per continuare o Annulla"
-          t2.txt="Conferma"
-          t3.txt="Annulla"
-        }else if(langue==5)
-        {
-          t1.txt="Вставьте SD-карту и нажмите «Да», чтобы продолжить, или «Нет» для отмены"
-          t2.txt="Да"
-          t3.txt="Нет"
-        }else if(langue==6)
-        {
-          t1.txt="Bitte legen Sie die SD-Karte ein und klicken Sie auf Bestätigen,um fortzufahren, oder auf Abbrechen"
-          t2.txt="Bestätigen"
-          t3.txt="Stornieren"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t1.txt="SD カードを挿入し、[確認] をクリックして続行 するか、[キャンセル]  をクリックしてください"
-          t2.txt="確認"
-          t3.txt="キャンセル"
-        }
+        t1.txt="Please insert TF card and click\rConfirm to continue or Cancel"
+        t2.txt="Confirm"
+        t3.txt="Cancel"
         tm0.en=1
         losspage=17
         wepo losspage,5

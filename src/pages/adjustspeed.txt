@@ -48,93 +48,13 @@ page adjustspeed {    # Page, id 0
         t6.font=0
         t7.font=0
         t8.font=0
-        if(langue==0)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t8.font=1
-          t1.txt="打印"
-          t2.txt="流量"
-          t3.txt="风扇"
-          t5.txt="耗材"
-          t6.txt="速度"
-          t7.txt="调整"
-          t8.txt="速度"
-        }else if(langue==1)
-        {
-          t1.txt="Print"
-          t2.txt="Flow"
-          t3.txt="Fan"
-          t5.txt="Filament"
-          t6.txt="Speed"
-          t7.txt="Adjust"
-          t8.txt="Speed"
-        }else if(langue==2)
-        {
-          t1.txt="Imprimir"
-          t2.txt="Flujo"
-          t3.txt="Ventilador"
-          t5.txt="Filamento"
-          t6.txt="Velocidad"
-          t7.txt="Ajustar"
-          t8.txt="Velocidad"
-        }else if(langue==3)
-        {
-          t1.txt="Imprimer"
-          t2.txt="Débit"
-          t3.txt="Ventilateur"
-          t5.txt="Filament"
-          t6.txt="Vitesse"
-          t7.txt="Ajuster"
-          t8.txt="Vitesse"
-        }else if(langue==4)
-        {
-          t1.txt="Stampa"
-          t2.txt="Flusso"
-          t3.txt="Ventilatore"
-          t5.txt="Filamento"
-          t6.txt="Velocità"
-          t7.txt="Regolare"
-          t8.txt="Velocità"
-        }else if(langue==5)
-        {
-          t1.txt="Печать"
-          t2.txt="Поток"
-          t3.txt="Охлаждение"
-          t5.txt="Филамент"
-          t6.txt="Скорость"
-          t7.txt="Настройка"
-          t8.txt="Скорость"
-        }else if(langue==6)
-        {
-          t1.txt="Drucken"
-          t2.txt="Fluss"
-          t3.txt="Ventilator"
-          t5.txt="Filament"
-          t6.txt="Geschwindigkeit"
-          t7.txt="Anpassens"
-          t8.txt="Geschwindigkeit"
-        }else if(langue==7)
-        {
-          t1.font=1
-          t2.font=1
-          t3.font=1
-          t5.font=1
-          t6.font=1
-          t7.font=1
-          t8.font=1
-          t1.txt="プリント"
-          t2.txt="フロー"
-          t3.txt="ファン"
-          t5.txt="フィラメント"
-          t6.txt="スピード"
-          t7.txt="調整"
-          t8.txt="スピード"
-        }
+        t1.txt="Print"
+        t2.txt="Flow"
+        t3.txt="Fan"
+        t5.txt="Filament"
+        t6.txt="Speed"
+        t7.txt="Adjust"
+        t8.txt="Speed"
         adjustspeed.p0.pic=59
         adjustspeed.p1.pic=64
         losspage=29

@@ -44,33 +44,7 @@ page tempsetvalue {   # Page, id 0
         }
         tempsetvalue.p1.pic=58
         t5.font=0
-        if(langue==0)
-        {
-          t5.font=1
-          t5.txt="温度设置"
-        }else if(langue==1)
-        {
-          t5.txt="Temperature Settings"
-        }else if(langue==2)
-        {
-          t5.txt="Ajustes de temperatura"
-        }else if(langue==3)
-        {
-          t5.txt="Réglage de la température"
-        }else if(langue==4)
-        {
-          t5.txt="Impostazioni di temperatura"
-        }else if(langue==5)
-        {
-          t5.txt="Настройки температуры"
-        }else if(langue==6)
-        {
-          t5.txt="Temperatureinstellungen"
-        }else if(langue==7)
-        {
-          t5.font=1
-          t5.txt="温度設定"
-        }
+        t5.txt="Temperature Settings"
         losspage=33
         wepo losspage,5
     }
