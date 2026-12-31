@@ -1,0 +1,262 @@
+# ==========================================================================
+#  Page "err_sd"  -  mục 79.pa trong screen.HMI  -  tạo bởi hmitool 1.2.0
+#
+#  Sửa file này như sửa code, rồi chạy:   hmitool build <thư mục dự án>
+#   * Mỗi khối "component TÊN { ... }" là một component; thứ tự khối = id.
+#   * Thêm component: chép một khối cùng loại rồi đổi TÊN (hoặc viết
+#     "component TÊN : MẪU {" để lấy component MẪU làm khuôn). Xoá: xoá khối.
+#   * id, endx, endy tự tính. Thuộc tính không ghi = giữ giá trị cũ / của mẫu.
+#   * Giá trị: số (12, 0xFF, -5), "chuỗi" (escape kiểu JSON: \r\n, \"),
+#     rgb(r,g,b) cho màu, hex:0a0b cho dữ liệu thô. Sau dấu # là chú thích.
+#   * Code sự kiện nằm trong "event TÊN {" ... "}", mỗi dòng thụt 8 dấu cách.
+# ==========================================================================
+
+page err_sd {         # Page, id 0
+    type     = 121    # Page
+    vscope   = 0      # local
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255    # tắt (không vuốt chuyển page)
+    down     = 255    # tắt (không vuốt chuyển page)
+    left     = 255    # tắt (không vuốt chuyển page)
+    right    = 255    # tắt (không vuốt chuyển page)
+    sta      = 0      # không nền
+    bco      = 65535  # rgb(255,255,255)
+    pic      = 65535  # không có
+    event codesload {  # Preinitialize Event
+        dim=100
+        t1.font=0
+        if(langue==0)
+        {
+          t1.font=1
+          t1.txt="SD错误"
+        }else if(langue==1)
+        {
+          t1.txt="SD error"
+        }else if(langue==2)
+        {
+          t1.txt="Error SD"
+        }else if(langue==3)
+        {
+          t1.txt="Erreur SD"
+        }else if(langue==4)
+        {
+          t1.txt="Errore SD"
+        }else if(langue==5)
+        {
+          t1.txt="Ошибка SD карты"
+        }else if(langue==6)
+        {
+          t1.txt="SD-Fehler"
+        }else if(langue==7)
+        {
+          t1.font=1
+          t1.txt="SD エラー"
+        }
+        if(losspage==1)
+        {
+          losspage=1
+        }else if(losspage==23)
+        {
+          losspage=23
+        }else if(losspage==19)
+        {
+          losspage=78
+          wepo losspage,5
+        }else if(losspage==28)
+        {
+          losspage=78
+          wepo losspage,5
+        }else if(losspage==29)
+        {
+          losspage=78
+          wepo losspage,5
+        }else if(losspage==30)
+        {
+          losspage=78
+          wepo losspage,5
+        }
+    }
+    event codesloadend {}  # Postinitialize Event
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+    event codesunload {}  # Page Exit Event
+}
+
+component p0 {      # Picture, id 1
+    type     = 112  # Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 80
+    w        = 252
+    h        = 312
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 87   # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component t1 {         # Text, id 2
+    type     = 116     # Text
+    vscope   = 0       # local
+    drag     = 0       # no
+    sendkey  = 0       # không gửi id
+    aph      = 127     # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 12
+    y        = 175
+    w        = 249
+    h        = 158
+    effect   = 0       # load
+    first    = 0
+    time     = 300     # thời gian hiệu ứng (ms)
+    lockobj  = 0       # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3       # transparent
+    style    = 0       # flat
+    key      = 255     # không có bàn phím
+    borderc  = 0       # rgb(0,0,0)
+    borderw  = 2       # độ dày viền
+    font     = 1       # 1.zi, cao 16px
+    bco      = 65535   # rgb(255,255,255)
+    picc     = 65535   # không có
+    pic      = 65535   # không có
+    pco      = 65535   # rgb(255,255,255)
+    xcen     = 1       # căn giữa
+    ycen     = 1       # căn giữa
+    pw       = 0       # character
+    txt      = "SD错误"
+    txt_maxl = 128     # số byte chữ tối đa
+    isbr     = 1       # tự xuống dòng
+    spax     = 0       # giãn chữ ngang
+    spay     = 0       # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}   # Touch Release Event
+}
+
+component p1 {      # Picture, id 3
+    type     = 112  # Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 89
+    y        = 337
+    w        = 102
+    h        = 43
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 128  # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component t0 {        # Text, id 4
+    type     = 116    # Text
+    vscope   = 0      # local
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 87
+    y        = 337
+    w        = 102
+    h        = 43
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = "确认"
+    txt_maxl = 32     # số byte chữ tối đa
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        page losspage
+    }
+    event codesup {}  # Touch Release Event
+}
+
+component tm0 {      # Timer, id 5
+    type     = 51    # Timer
+    vscope   = 0     # local
+    lockobj  = 0     # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 1000  # chu kỳ (ms)
+    en       = 1     # yes
+    event codestimer {  # Timer Event
+        va0.val++
+        if(va0.val<=30)
+        {
+          beep 500
+        }else
+        {
+          va0.val=0
+          tm0.en=0
+        }
+    }
+}
+
+component va0 {          # Variable, id 6
+    type     = 52        # Variable
+    vscope   = 0         # local
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 0         # int32
+    txt      = "newtxt"
+    txt_maxl = 10        # số byte chữ tối đa
+    val      = 0
+}

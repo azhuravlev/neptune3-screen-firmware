@@ -1,0 +1,369 @@
+# ==========================================================================
+#  Page "macro"  -  mục 85.pa trong screen.HMI  -  tạo bởi hmitool 1.2.0
+#
+#  Sửa file này như sửa code, rồi chạy:   hmitool build <thư mục dự án>
+#   * Mỗi khối "component TÊN { ... }" là một component; thứ tự khối = id.
+#   * Thêm component: chép một khối cùng loại rồi đổi TÊN (hoặc viết
+#     "component TÊN : MẪU {" để lấy component MẪU làm khuôn). Xoá: xoá khối.
+#   * id, endx, endy tự tính. Thuộc tính không ghi = giữ giá trị cũ / của mẫu.
+#   * Giá trị: số (12, 0xFF, -5), "chuỗi" (escape kiểu JSON: \r\n, \"),
+#     rgb(r,g,b) cho màu, hex:0a0b cho dữ liệu thô. Sau dấu # là chú thích.
+#   * Code sự kiện nằm trong "event TÊN {" ... "}", mỗi dòng thụt 8 dấu cách.
+# ==========================================================================
+
+page macro {          # Page, id 0
+    type     = 121    # Page
+    vscope   = 0      # local
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255    # tắt (không vuốt chuyển page)
+    down     = 255    # tắt (không vuốt chuyển page)
+    left     = 255    # tắt (không vuốt chuyển page)
+    right    = 255    # tắt (không vuốt chuyển page)
+    sta      = 2      # image
+    bco      = 65535  # rgb(255,255,255)
+    pic      = 65535  # không có
+    event codesload {  # Preinitialize Event
+        cb0.down=1
+        va0.txt=cb0.txt
+        if(en_dim==1)
+        {
+          tm_rest.en=1
+        }
+        losspage=32
+        wepo losspage,5
+    }
+    event codesloadend {}  # Postinitialize Event
+    event codesdown {  # Touch Press Event
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {}  # Touch Release Event
+    event codesunload {}  # Page Exit Event
+}
+
+component m0 {      # Hotspot, id 1
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 271
+    h        = 432
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        if(cb0.txt!="")
+        {
+          console.t0.txt=cb0.txt
+        }
+        page console
+    }
+}
+
+component tm_rest {  # Timer, id 2
+    type     = 51    # Timer
+    vscope   = 0     # local
+    lockobj  = 0     # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 1000  # chu kỳ (ms)
+    en       = 0     # no
+    event codestimer {  # Timer Event
+        dim=multiset.h0.val
+        rest_count++
+        if(rest_count>=default_re_time)
+        {
+          dim=default_dim
+          rest_count=0
+          tm_rest.en=0
+        }
+    }
+}
+
+component t0 {                 # Text, id 3
+    type     = 116             # Text
+    vscope   = 1               # global
+    drag     = 0               # no
+    sendkey  = 0               # không gửi id
+    aph      = 127             # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 441
+    w        = 215
+    h        = 37
+    effect   = 0               # load
+    first    = 0
+    time     = 300             # thời gian hiệu ứng (ms)
+    lockobj  = 0               # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3               # transparent
+    style    = 0               # flat
+    key      = 255             # không có bàn phím
+    borderc  = 0               # rgb(0,0,0)
+    borderw  = 2               # độ dày viền
+    font     = 0               # 0.zi, cao 16px
+    bco      = 65535           # rgb(255,255,255)
+    picc     = 65535           # không có
+    pic      = 65535           # không có
+    pco      = 65535           # rgb(255,255,255)
+    xcen     = 0               # căn trái
+    ycen     = 1               # căn giữa
+    pw       = 0               # character
+    txt      = "Send code..."
+    txt_maxl = 64              # số byte chữ tối đa
+    isbr     = 0               # không xuống dòng
+    spax     = 0               # giãn chữ ngang
+    spay     = 0               # giãn chữ dọc
+    event codesdown {}         # Touch Press Event
+    event codesup {}           # Touch Release Event
+}
+
+component m1 {      # Hotspot, id 4
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 228
+    y        = 438
+    w        = 43
+    h        = 41
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {  # Touch Release Event
+        if(cb0.txt!="Send code...")
+        {
+          if(cb0.txt!="")
+          {
+            strlen cb0.txt,str_len.val
+            tot_len.val=str_len.val+4
+            printh 5A A5
+            prints tot_len.val,1
+            printh 42
+            printh 42 01
+            prints str_len.val,1
+            prints cb0.txt,0
+            cb0.txt+="\r"
+            //    console.buf.txt="> "+cb0.txt+console.slt0.txt
+            //    console.slt0.txt=console.buf.txt
+            page console
+          }
+        }
+    }
+}
+
+component tot_len {      # Variable, id 5
+    type     = 52        # Variable
+    vscope   = 0         # local
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 0         # int32
+    txt      = "newtxt"
+    txt_maxl = 10        # số byte chữ tối đa
+    val      = 0
+}
+
+component str_len {      # Variable, id 6
+    type     = 52        # Variable
+    vscope   = 0         # local
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 0         # int32
+    txt      = "newtxt"
+    txt_maxl = 10        # số byte chữ tối đa
+    val      = 0
+}
+
+component m3 {      # Hotspot, id 7
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 225
+    y        = 0
+    w        = 47
+    h        = 43
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        console.slt0.txt=""
+        page console
+    }
+}
+
+component cb0 {                                           # Combo Box, id 8
+    type     = 61                                         # Combo Box
+    vscope   = 1                                          # global
+    drag     = 0                                          # no
+    sendkey  = 0                                          # không gửi id
+    aph      = 127                                        # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 441
+    w        = 210
+    h        = 36
+    effect   = 0                                          # load
+    first    = 0
+    time     = 300                                        # thời gian hiệu ứng (ms)
+    lockobj  = 0                                          # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1                                          # solid color
+    style    = 0                                          # flat
+    borderc  = 0                                          # rgb(0,0,0)
+    borderw  = 2                                          # độ dày viền
+    font     = 0                                          # 0.zi, cao 16px
+    bco      = 18984                                      # rgb(74,69,66)
+    picc     = 65535                                      # không có
+    pic      = 65535                                      # không có
+    pco      = 63421                                      # rgb(247,247,239)
+    xcen     = 0                                          # căn trái
+    ycen     = 1                                          # căn giữa
+    spax     = 0                                          # giãn chữ ngang
+    dis      = 25                                         # bo góc (%)
+    txt      = "Send code..."
+    txt_maxl = 32                                         # số byte chữ tối đa
+    up       = 1
+    pco3     = 6370                                       # rgb(25,28,16)
+    bco1     = 12677                                      # rgb(49,49,41)
+    pco1     = 63389                                      # rgb(247,243,239)
+    path     = "MACRO1\r\nMACRO2\r\nMACRO3\r\nMACRO4\r\nMACRO5\r\nMACRO6\r\nMACRO7\r\nMACRO8\r\nMACRO9\r\nMACRO10"  # danh sách mục, ngăn cách bởi \r\n
+    path_m   = 256                                        # số byte tối đa của path
+    dir      = 0
+    qty      = 6
+    vvs0     = 4
+    val      = 0
+    bco2     = 65270                                      # rgb(255,223,181)
+    pco2     = 6370                                       # rgb(25,28,16)
+    hig      = 36
+    down     = 0
+    mode     = 2
+    wid      = 12
+    vvs1     = 2
+    ch       = 8
+    drastate = 0
+    event codesdown {}                                    # Touch Press Event
+    event codesup {                                       # Touch Release Event
+        if(cb0.txt!=va0.txt)
+        {
+          if(cb0.txt!="")
+          {
+            console.t0.txt=cb0.txt
+          }
+          page console
+        }
+    }
+}
+
+component m2 {      # Hotspot, id 9
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 1
+    y        = 438
+    w        = 186
+    h        = 41
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {  # Touch Release Event
+        if(cb0.txt=="Send code...")
+        {
+          kbd.t0.txt=""
+        }else
+        {
+          kbd.t0.txt=cb0.txt
+        }
+        cb0.down=0
+        page kbd
+    }
+}
+
+component va0 {          # Variable, id 10
+    type     = 52        # Variable
+    vscope   = 0         # local
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1         # string
+    txt      = "newtxt"
+    txt_maxl = 64        # số byte chữ tối đa
+    val      = 0
+}

@@ -1,0 +1,919 @@
+# ==========================================================================
+#  Page "hardwaretest"  -  mục 74.pa trong screen.HMI  -  tạo bởi hmitool 1.2.0
+#
+#  Sửa file này như sửa code, rồi chạy:   hmitool build <thư mục dự án>
+#   * Mỗi khối "component TÊN { ... }" là một component; thứ tự khối = id.
+#   * Thêm component: chép một khối cùng loại rồi đổi TÊN (hoặc viết
+#     "component TÊN : MẪU {" để lấy component MẪU làm khuôn). Xoá: xoá khối.
+#   * id, endx, endy tự tính. Thuộc tính không ghi = giữ giá trị cũ / của mẫu.
+#   * Giá trị: số (12, 0xFF, -5), "chuỗi" (escape kiểu JSON: \r\n, \"),
+#     rgb(r,g,b) cho màu, hex:0a0b cho dữ liệu thô. Sau dấu # là chú thích.
+#   * Code sự kiện nằm trong "event TÊN {" ... "}", mỗi dòng thụt 8 dấu cách.
+# ==========================================================================
+
+page hardwaretest {   # Page, id 0
+    type     = 121    # Page
+    vscope   = 0      # local
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255    # tắt (không vuốt chuyển page)
+    down     = 255    # tắt (không vuốt chuyển page)
+    left     = 255    # tắt (không vuốt chuyển page)
+    right    = 255    # tắt (không vuốt chuyển page)
+    sta      = 2      # image
+    bco      = 65535  # rgb(255,255,255)
+    pic      = 2      # id ảnh
+    event codesload {}  # Preinitialize Event
+    event codesloadend {}  # Postinitialize Event
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+    event codesunload {}  # Page Exit Event
+}
+
+component x {         # Dual-state Button, id 1
+    type     = 53     # Dual-state Button
+    vscope   = 0      # local
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 5
+    y        = 21
+    w        = 60
+    h        = 60
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1      # solid color
+    style    = 4      # 3D auto
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    pic      = 65535  # không có
+    picc     = 65535  # không có
+    bco      = 50712  # rgb(197,194,197)
+    pic2     = 65535  # không có
+    picc2    = 65535  # không có
+    bco2     = 50712  # rgb(197,194,197)
+    pco      = 0      # rgb(0,0,0)
+    pco2     = 0      # rgb(0,0,0)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    val      = 0
+    txt      = "X限位"
+    txt_maxl = 10     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component y {         # Dual-state Button, id 2
+    type     = 53     # Dual-state Button
+    vscope   = 0      # local
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 74
+    y        = 21
+    w        = 60
+    h        = 60
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1      # solid color
+    style    = 4      # 3D auto
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    pic      = 65535  # không có
+    picc     = 65535  # không có
+    bco      = 50712  # rgb(197,194,197)
+    pic2     = 65535  # không có
+    picc2    = 65535  # không có
+    bco2     = 50712  # rgb(197,194,197)
+    pco      = 0      # rgb(0,0,0)
+    pco2     = 0      # rgb(0,0,0)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    val      = 0
+    txt      = "Y限位"
+    txt_maxl = 10     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component z {         # Dual-state Button, id 3
+    type     = 53     # Dual-state Button
+    vscope   = 0      # local
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 143
+    y        = 21
+    w        = 60
+    h        = 60
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1      # solid color
+    style    = 4      # 3D auto
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    pic      = 65535  # không có
+    picc     = 65535  # không có
+    bco      = 50712  # rgb(197,194,197)
+    pic2     = 65535  # không có
+    picc2    = 65535  # không có
+    bco2     = 50712  # rgb(197,194,197)
+    pco      = 0      # rgb(0,0,0)
+    pco2     = 0      # rgb(0,0,0)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    val      = 0
+    txt      = "Z限位"
+    txt_maxl = 10     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component mtd {        # Dual-state Button, id 4
+    type     = 53      # Dual-state Button
+    vscope   = 0       # local
+    drag     = 0       # no
+    disup    = 0       # no
+    sendkey  = 0       # không gửi id
+    aph      = 127     # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 209
+    y        = 21
+    w        = 60
+    h        = 60
+    effect   = 0       # load
+    first    = 0
+    time     = 300     # thời gian hiệu ứng (ms)
+    lockobj  = 0       # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1       # solid color
+    style    = 4       # 3D auto
+    borderc  = 0       # rgb(0,0,0)
+    borderw  = 2       # độ dày viền
+    font     = 1       # 1.zi, cao 16px
+    pic      = 65535   # không có
+    picc     = 65535   # không có
+    bco      = 50712   # rgb(197,194,197)
+    pic2     = 65535   # không có
+    picc2    = 65535   # không có
+    bco2     = 50712   # rgb(197,194,197)
+    pco      = 0       # rgb(0,0,0)
+    pco2     = 0       # rgb(0,0,0)
+    xcen     = 1       # căn giữa
+    ycen     = 1       # căn giữa
+    val      = 0
+    txt      = "断料检测"
+    txt_maxl = 20      # số byte chữ tối đa
+    isbr     = 1       # tự xuống dòng
+    spax     = 0       # giãn chữ ngang
+    spay     = 0       # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}   # Touch Release Event
+}
+
+component nozzle {     # Dual-state Button, id 5
+    type     = 53      # Dual-state Button
+    vscope   = 0       # local
+    drag     = 0       # no
+    disup    = 0       # no
+    sendkey  = 0       # không gửi id
+    aph      = 127     # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 5
+    y        = 89
+    w        = 139
+    h        = 60
+    effect   = 0       # load
+    first    = 0
+    time     = 300     # thời gian hiệu ứng (ms)
+    lockobj  = 0       # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1       # solid color
+    style    = 4       # 3D auto
+    borderc  = 0       # rgb(0,0,0)
+    borderw  = 2       # độ dày viền
+    font     = 1       # 1.zi, cao 16px
+    pic      = 65535   # không có
+    picc     = 65535   # không có
+    bco      = 50712   # rgb(197,194,197)
+    pic2     = 65535   # không có
+    picc2    = 65535   # không có
+    bco2     = 50712   # rgb(197,194,197)
+    pco      = 0       # rgb(0,0,0)
+    pco2     = 0       # rgb(0,0,0)
+    xcen     = 1       # căn giữa
+    ycen     = 1       # căn giữa
+    val      = 0
+    txt      = "喷头加热"
+    txt_maxl = 20      # số byte chữ tối đa
+    isbr     = 0       # không xuống dòng
+    spax     = 0       # giãn chữ ngang
+    spay     = 0       # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}   # Touch Release Event
+}
+
+component bed {        # Dual-state Button, id 6
+    type     = 53      # Dual-state Button
+    vscope   = 0       # local
+    drag     = 0       # no
+    disup    = 0       # no
+    sendkey  = 0       # không gửi id
+    aph      = 127     # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 5
+    y        = 153
+    w        = 139
+    h        = 60
+    effect   = 0       # load
+    first    = 0
+    time     = 300     # thời gian hiệu ứng (ms)
+    lockobj  = 0       # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1       # solid color
+    style    = 4       # 3D auto
+    borderc  = 0       # rgb(0,0,0)
+    borderw  = 2       # độ dày viền
+    font     = 1       # 1.zi, cao 16px
+    pic      = 65535   # không có
+    picc     = 65535   # không có
+    bco      = 50712   # rgb(197,194,197)
+    pic2     = 65535   # không có
+    picc2    = 65535   # không có
+    bco2     = 50712   # rgb(197,194,197)
+    pco      = 0       # rgb(0,0,0)
+    pco2     = 0       # rgb(0,0,0)
+    xcen     = 1       # căn giữa
+    ycen     = 1       # căn giữa
+    val      = 0
+    txt      = "热床加热"
+    txt_maxl = 20      # số byte chữ tối đa
+    isbr     = 0       # không xuống dòng
+    spax     = 0       # giãn chữ ngang
+    spay     = 0       # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}   # Touch Release Event
+}
+
+component fan {        # Dual-state Button, id 7
+    type     = 53      # Dual-state Button
+    vscope   = 0       # local
+    drag     = 0       # no
+    disup    = 0       # no
+    sendkey  = 0       # không gửi id
+    aph      = 127     # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 5
+    y        = 218
+    w        = 139
+    h        = 60
+    effect   = 0       # load
+    first    = 0
+    time     = 300     # thời gian hiệu ứng (ms)
+    lockobj  = 0       # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1       # solid color
+    style    = 4       # 3D auto
+    borderc  = 0       # rgb(0,0,0)
+    borderw  = 2       # độ dày viền
+    font     = 1       # 1.zi, cao 16px
+    pic      = 65535   # không có
+    picc     = 65535   # không có
+    bco      = 50712   # rgb(197,194,197)
+    pic2     = 65535   # không có
+    picc2    = 65535   # không có
+    bco2     = 50712   # rgb(197,194,197)
+    pco      = 0       # rgb(0,0,0)
+    pco2     = 0       # rgb(0,0,0)
+    xcen     = 1       # căn giữa
+    ycen     = 1       # căn giữa
+    val      = 0
+    txt      = "模型风扇"
+    txt_maxl = 20      # số byte chữ tối đa
+    isbr     = 0       # không xuống dòng
+    spax     = 0       # giãn chữ ngang
+    spay     = 0       # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}   # Touch Release Event
+}
+
+component bt7 {        # Dual-state Button, id 8
+    type     = 53      # Dual-state Button
+    vscope   = 0       # local
+    drag     = 0       # no
+    disup    = 0       # no
+    sendkey  = 0       # không gửi id
+    aph      = 127     # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 168
+    y        = 417
+    w        = 101
+    h        = 60
+    effect   = 0       # load
+    first    = 0
+    time     = 300     # thời gian hiệu ứng (ms)
+    lockobj  = 0       # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1       # solid color
+    style    = 4       # 3D auto
+    borderc  = 0       # rgb(0,0,0)
+    borderw  = 2       # độ dày viền
+    font     = 1       # 1.zi, cao 16px
+    pic      = 65535   # không có
+    picc     = 65535   # không có
+    bco      = 50712   # rgb(197,194,197)
+    pic2     = 65535   # không có
+    picc2    = 65535   # không có
+    bco2     = 1024    # rgb(0,130,0)
+    pco      = 0       # rgb(0,0,0)
+    pco2     = 65535   # rgb(255,255,255)
+    xcen     = 1       # căn giữa
+    ycen     = 1       # căn giữa
+    val      = 0
+    txt      = "结束测试"
+    txt_maxl = 20      # số byte chữ tối đa
+    isbr     = 0       # không xuống dòng
+    spax     = 0       # giãn chữ ngang
+    spay     = 0       # giãn chữ dọc
+    event codesdown {  # Touch Press Event
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 22 02
+        printh 01
+        printh 00 08
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 22 02
+        printh 01
+        printh 00 09
+    }
+    event codesup {    # Touch Release Event
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 22 02
+        printh 01
+        printh 00 0A
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 22 02
+        printh 01
+        printh 00 0B
+        page main
+    }
+}
+
+component motor1 {    # Dual-state Button, id 9
+    type     = 53     # Dual-state Button
+    vscope   = 0      # local
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 7
+    y        = 347
+    w        = 63
+    h        = 60
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1      # solid color
+    style    = 4      # 3D auto
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    pic      = 65535  # không có
+    picc     = 65535  # không có
+    bco      = 50712  # rgb(197,194,197)
+    pic2     = 65535  # không có
+    picc2    = 65535  # không có
+    bco2     = 50712  # rgb(197,194,197)
+    pco      = 0      # rgb(0,0,0)
+    pco2     = 0      # rgb(0,0,0)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    val      = 0
+    txt      = "正转"
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component led {       # Dual-state Button, id 10
+    type     = 53     # Dual-state Button
+    vscope   = 0      # local
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 5
+    y        = 282
+    w        = 139
+    h        = 60
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1      # solid color
+    style    = 4      # 3D auto
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    pic      = 65535  # không có
+    picc     = 65535  # không có
+    bco      = 50712  # rgb(197,194,197)
+    pic2     = 65535  # không có
+    picc2    = 65535  # không có
+    bco2     = 50712  # rgb(197,194,197)
+    pco      = 0      # rgb(0,0,0)
+    pco2     = 0      # rgb(0,0,0)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    val      = 0
+    txt      = "照明灯"
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component count1 {       # Variable, id 11
+    type     = 52        # Variable
+    vscope   = 0         # local
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 0         # int32
+    txt      = "newtxt"
+    txt_maxl = 10        # số byte chữ tối đa
+    val      = 0
+}
+
+component tm0 {     # Timer, id 12
+    type     = 51   # Timer
+    vscope   = 0    # local
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 100  # chu kỳ (ms)
+    en       = 1    # yes
+    event codestimer {  # Timer Event
+        count1.val++
+        count2.val++
+        count3.val++
+        //风扇控制
+        if(set.va0.val==0)
+        {
+          hardwaretest.fanstatue.pic=76
+        }else if(set.va0.val==1)
+        {
+          hardwaretest.fanstatue.pic=77
+        }
+        //LED控制
+        if(status_led2==1)
+        {
+          hardwaretest.led2.pic=164
+        }else if(status_led2==0)
+        {
+          hardwaretest.led2.pic=165
+        }
+        //输入引脚
+        if(count1.val==1) //获取X限位状态
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 00
+          p1.pic=155
+        }else if(count1.val==2) //获取Y限位状态
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 01
+          p1.pic=156
+        }else if(count1.val==3) //获取Z限位状态
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 02
+          p1.pic=157
+        }else if(count1.val==4) //获取mtd状态
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 03
+          count1.val=0
+        }
+        //输出引脚
+        if(count2.val==5) //喷头加热
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 04
+        }else if(count2.val==10) //热床加热
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 05
+        }else if(count2.val==15) //开模型风扇
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 06
+        }else if(count2.val==20) //开照明灯
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 07
+        }else if(count2.val==50) //关喷头
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 08
+        }else if(count2.val==55) //关热床
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 09
+        }else if(count2.val==60) //关模型风扇
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 0A
+        }else if(count2.val==65) //关照明灯
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 0B
+        }else if(count2.val==70)
+        {
+          count2.val=0
+        }
+        //电机控制
+        if(count3.val==5)//正转
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 0C
+        }else if(count3.val==10)//反转
+        {
+          printh 5A A5
+          printh 06
+          printh 83
+          printh 22 02
+          printh 01
+          printh 00 0D
+        }else if(count3.val==16)
+        {
+          count3.val=0
+        }
+    }
+}
+
+component count2 {       # Variable, id 13
+    type     = 52        # Variable
+    vscope   = 0         # local
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 0         # int32
+    txt      = "newtxt"
+    txt_maxl = 10        # số byte chữ tối đa
+    val      = 0
+}
+
+component nozzletemp {  # Text, id 14
+    type     = 116    # Text
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 162
+    y        = 104
+    w        = 93
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 0      # 0.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = ""
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component bedtemp {   # Text, id 15
+    type     = 116    # Text
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 161
+    y        = 168
+    w        = 94
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 0      # 0.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = ""
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component led2 {    # Picture, id 16
+    type     = 112  # Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 198
+    y        = 299
+    w        = 24
+    h        = 24
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 165  # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component p1 {      # Picture, id 17
+    type     = 112  # Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 185
+    y        = 353
+    w        = 48
+    h        = 48
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 155  # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component fanstatue {  # Picture, id 18
+    type     = 112  # Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 191
+    y        = 235
+    w        = 39
+    h        = 20
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 76   # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component motor2 {    # Dual-state Button, id 19
+    type     = 53     # Dual-state Button
+    vscope   = 0      # local
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 79
+    y        = 347
+    w        = 63
+    h        = 60
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 1      # solid color
+    style    = 4      # 3D auto
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    pic      = 65535  # không có
+    picc     = 65535  # không có
+    bco      = 50712  # rgb(197,194,197)
+    pic2     = 65535  # không có
+    picc2    = 65535  # không có
+    bco2     = 50712  # rgb(197,194,197)
+    pco      = 0      # rgb(0,0,0)
+    pco2     = 0      # rgb(0,0,0)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    val      = 0
+    txt      = "反转"
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component count3 {       # Variable, id 20
+    type     = 52        # Variable
+    vscope   = 0         # local
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 0         # int32
+    txt      = "newtxt"
+    txt_maxl = 10        # số byte chữ tối đa
+    val      = 0
+}
+
+component tm1 {    # Timer, id 21
+    type     = 51  # Timer
+    vscope   = 0   # local
+    lockobj  = 0   # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 50  # chu kỳ (ms)
+    en       = 1   # yes
+    event codestimer {  # Timer Event
+        hardwaretest.nozzletemp.txt=main.nozzletemp.txt
+        hardwaretest.bedtemp.txt=main.bedtemp.txt
+    }
+}

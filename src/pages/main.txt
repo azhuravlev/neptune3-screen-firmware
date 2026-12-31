@@ -1,0 +1,979 @@
+# ==========================================================================
+#  Page "main"  -  mục 0.pa trong screen.HMI  -  tạo bởi hmitool 1.2.0
+#
+#  Sửa file này như sửa code, rồi chạy:   hmitool build <thư mục dự án>
+#   * Mỗi khối "component TÊN { ... }" là một component; thứ tự khối = id.
+#   * Thêm component: chép một khối cùng loại rồi đổi TÊN (hoặc viết
+#     "component TÊN : MẪU {" để lấy component MẪU làm khuôn). Xoá: xoá khối.
+#   * id, endx, endy tự tính. Thuộc tính không ghi = giữ giá trị cũ / của mẫu.
+#   * Giá trị: số (12, 0xFF, -5), "chuỗi" (escape kiểu JSON: \r\n, \"),
+#     rgb(r,g,b) cho màu, hex:0a0b cho dữ liệu thô. Sau dấu # là chú thích.
+#   * Code sự kiện nằm trong "event TÊN {" ... "}", mỗi dòng thụt 8 dấu cách.
+# ==========================================================================
+
+page main {           # Page, id 0
+    type     = 121    # Page
+    vscope   = 0      # local
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255    # tắt (không vuốt chuyển page)
+    down     = 255    # tắt (không vuốt chuyển page)
+    left     = 255    # tắt (không vuốt chuyển page)
+    right    = 255    # tắt (không vuốt chuyển page)
+    sta      = 2      # image
+    bco      = 65535  # rgb(255,255,255)
+    pic      = 0      # id ảnh
+    event codesload {  # Preinitialize Event
+        if(en_dim==1)
+        {
+          tm_rest.en=1
+        }
+        t0.font=0
+        t1.font=0
+        t2.font=0
+        t3.font=0
+        if(langue==0)
+        {
+          t0.font=1
+          t1.font=1
+          t2.font=1
+          t3.font=1
+          t0.txt="打印"
+          t1.txt="准备"
+          t2.txt="设置"
+          t3.txt="调平"
+        }else if(langue==1)
+        {
+          t0.txt="Print"
+          t1.txt="Prepare"
+          t2.txt="Settings"
+          t3.txt="Level"
+        }else if(langue==2)
+        {
+          t0.txt="Imprimir"
+          t1.txt="Preparación"
+          t2.txt="Ajustes"
+          t3.txt="Nivel"
+        }else if(langue==3)
+        {
+          t0.txt="Imprimer"
+          t1.txt="Préparer"
+          t2.txt="Réglages"
+          t3.txt="Niveler"
+        }else if(langue==4)
+        {
+          t0.txt="Stampa"
+          t1.txt="Preparare"
+          t2.txt="Impostazioni"
+          t3.txt="Livello"
+        }else if(langue==5)
+        {
+          t0.txt="Печать"
+          t1.txt="Подготовка"
+          t2.txt="Настройки"
+          t3.txt="Выравнивание"
+        }else if(langue==6)
+        {
+          t0.txt="Drucken"
+          t1.txt="Vorbereiten"
+          t2.txt="Einstellungen"
+          t3.txt="Niveau"
+        }else if(langue==7)
+        {
+          t0.font=1
+          t1.font=1
+          t2.font=1
+          t3.font=1
+          t0.txt="プリント"
+          t1.txt="準備"
+          t2.txt="設定"
+          t3.txt="レベリング"
+        }
+        if(losspage==77)
+        {
+          page_return.val=77
+          losspage=1
+          wepo losspage,5
+          page page_return.val
+        }else if(losspage==78)
+        {
+          page_return.val=78
+          losspage=1
+          wepo losspage,5
+          page page_return.val
+        }else if(losspage==79)
+        {
+          page_return.val=79
+          losspage=1
+          wepo losspage,5
+          page page_return.val
+        }else
+        {
+          page_return.val=0
+          losspage=1
+          wepo losspage,5
+        }
+    }
+    event codesloadend {  # Postinitialize Event
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 22 02
+        printh 01
+        printh 00 0F
+    }
+    event codesdown {  # Touch Press Event
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {}  # Touch Release Event
+    event codesunload {  # Page Exit Event
+        //
+    }
+}
+
+component q2 {      # Crop Picture, id 1
+    type     = 113  # Crop Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 11
+    y        = 220
+    w        = 123
+    h        = 126
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 0    # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q3 {      # Crop Picture, id 2
+    type     = 113  # Crop Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 141
+    y        = 226
+    w        = 119
+    h        = 119
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 0    # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q1 {      # Crop Picture, id 3
+    type     = 113  # Crop Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 141
+    y        = 94
+    w        = 117
+    h        = 120
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 0    # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q0 {      # Crop Picture, id 4
+    type     = 113  # Crop Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 12
+    y        = 94
+    w        = 121
+    h        = 121
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 0    # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component nozzletemp {  # Text, id 5
+    type     = 116    # Text
+    vscope   = 1      # global
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 115
+    y        = 383
+    w        = 93
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 0      # 0.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 0      # căn trái
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = ""
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component bedtemp {   # Text, id 6
+    type     = 116    # Text
+    vscope   = 1      # global
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 115
+    y        = 427
+    w        = 94
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 0      # 0.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 0      # căn trái
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = ""
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component t0 {        # Text, id 7
+    type     = 116    # Text
+    vscope   = 0      # local
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 12
+    y        = 173
+    w        = 119
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = "打印"
+    txt_maxl = 64     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component t1 {        # Text, id 8
+    type     = 116    # Text
+    vscope   = 0      # local
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 140
+    y        = 171
+    w        = 120
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = "准备"
+    txt_maxl = 64     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component t2 {        # Text, id 9
+    type     = 116    # Text
+    vscope   = 0      # local
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 12
+    y        = 301
+    w        = 119
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = "设置"
+    txt_maxl = 64     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component t3 {        # Text, id 10
+    type     = 116    # Text
+    vscope   = 0      # local
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 139
+    y        = 301
+    w        = 120
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = "调平"
+    txt_maxl = 64     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component p0 {      # Picture, id 11
+    type     = 112  # Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 69
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 159  # id ảnh
+    event codesdown {  # Touch Press Event
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=100
+        }
+    }
+    event codesup {}  # Touch Release Event
+}
+
+component va0 {          # Variable, id 12
+    type     = 52        # Variable
+    vscope   = 1         # global
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 0         # int32
+    txt      = "newtxt"
+    txt_maxl = 10        # số byte chữ tối đa
+    val      = 0
+}
+
+component tm0 {     # Timer, id 13
+    type     = 51   # Timer
+    vscope   = 0    # local
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 400  # chu kỳ (ms)
+    en       = 1    # yes
+    event codestimer {  # Timer Event
+        if(main.va0.val==1) //Pro
+        {
+          main.p0.pic=159
+        }else if(main.va0.val==2) //MAX
+        {
+          main.p0.pic=161
+        }else if(main.va0.val==3) //PLUS
+        {
+          main.p0.pic=160
+        }else
+        {
+          main.p0.pic=159
+        }
+    }
+}
+
+component tm_rest {  # Timer, id 14
+    type     = 51    # Timer
+    vscope   = 0     # local
+    lockobj  = 0     # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 1000  # chu kỳ (ms)
+    en       = 0     # no
+    event codestimer {  # Timer Event
+        dim=multiset.h0.val
+        rest_count++
+        if(rest_count>=default_re_time)
+        {
+          dim=default_dim
+          rest_count=0
+          tm_rest.en=0
+        }
+    }
+}
+
+component tm1 {     # Timer, id 15
+    type     = 51   # Timer
+    vscope   = 0    # local
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 500  # chu kỳ (ms)
+    en       = 1    # yes
+    event codestimer {  # Timer Event
+        tm1_count.val++
+        if(tm1_count.val==1)
+        {
+          p1.pic=155
+          p2.pic=175
+        }else if(tm1_count.val==2)
+        {
+          p1.pic=156
+          p2.pic=176
+        }else if(tm1_count.val==3)
+        {
+          p1.pic=157
+          p2.pic=152
+          tm1_count.val=0
+        }
+    }
+}
+
+component tm1_count {    # Variable, id 16
+    type     = 52        # Variable
+    vscope   = 0         # local
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 0         # int32
+    txt      = "newtxt"
+    txt_maxl = 10        # số byte chữ tối đa
+    val      = 0
+}
+
+component p2 {      # Picture, id 17
+    type     = 112  # Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 46
+    y        = 115
+    w        = 48
+    h        = 48
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 175  # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component m0 {      # Hotspot, id 18
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 17
+    y        = 105
+    w        = 105
+    h        = 98
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 10 02
+        printh 01
+        printh 00 01
+        q0.picc=29
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+        file1.t0.pco=65535
+        file1.t1.pco=65535
+        file1.t2.pco=65535
+        file1.t3.pco=65535
+        file1.t4.pco=65535
+        file2.t5.pco=65535
+        file2.t6.pco=65535
+        file2.t7.pco=65535
+        file2.t8.pco=65535
+        file2.t9.pco=65535
+        file3.t10.pco=65535
+        file3.t11.pco=65535
+        file3.t12.pco=65535
+        file3.t13.pco=65535
+        file3.t14.pco=65535
+        file4.t15.pco=65535
+        file4.t16.pco=65535
+        file4.t17.pco=65535
+        file4.t18.pco=65535
+        file4.t19.pco=65535
+        file5.t20.pco=65535
+        file5.t21.pco=65535
+        file5.t22.pco=65535
+        file5.t23.pco=65535
+        file5.t24.pco=65535
+    }
+    event codesup {  # Touch Release Event
+        q0.picc=0
+    }
+}
+
+component p3 {      # Picture, id 19
+    type     = 112  # Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 177
+    y        = 241
+    w        = 48
+    h        = 48
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 153  # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component tm2 {      # Timer, id 20
+    type     = 51    # Timer
+    vscope   = 0     # local
+    lockobj  = 0     # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 1000  # chu kỳ (ms)
+    en       = 0     # no
+    event codestimer {  # Timer Event
+        tm2_count.val++
+        if(tm2_count.val==1)
+        {
+          p3.pic=153
+          p4.pic=183
+        }else if(tm2_count.val==2)
+        {
+          p3.pic=154
+          p4.pic=184
+        }else if(tm2_count.val==3)
+        {
+          p3.pic=158
+          p4.pic=185
+          tm2_count.val=0
+        }
+    }
+}
+
+component tm2_count {    # Variable, id 21
+    type     = 52        # Variable
+    vscope   = 0         # local
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 0         # int32
+    txt      = "newtxt"
+    txt_maxl = 10        # số byte chữ tối đa
+    val      = 0
+}
+
+component m3 {      # Hotspot, id 22
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 152
+    y        = 233
+    w        = 101
+    h        = 93
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        //printh 5A A5
+        //printh 06
+        //printh 83
+        //printh 10 3E
+        //printh 01
+        //printh 00 0C
+        q3.picc=29
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        q3.picc=0
+        page warn_rdlevel
+    }
+}
+
+component p4 {      # Picture, id 23
+    type     = 112  # Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 175
+    y        = 116
+    w        = 48
+    h        = 48
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 183  # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component m1 {      # Hotspot, id 24
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 145
+    y        = 103
+    w        = 105
+    h        = 102
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        //printh 5A A5
+        //printh 06
+        //printh 83
+        //printh 10 3E
+        //printh 01
+        //printh 00 03
+        q1.picc=29
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        q1.picc=0
+        page premove
+    }
+}
+
+component p1 {      # Picture, id 25
+    type     = 112  # Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 47
+    y        = 241
+    w        = 48
+    h        = 48
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 155  # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component m2 {      # Hotspot, id 26
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 19
+    y        = 231
+    w        = 103
+    h        = 102
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        //printh 5A A5
+        //printh 06
+        //printh 83
+        //printh 10 3E
+        //printh 01
+        //printh 00 0B
+        q2.picc=29
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        q2.picc=0
+        page set
+    }
+}
+
+component page_return {  # Variable, id 27
+    type     = 52        # Variable
+    vscope   = 0         # local
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 0         # int32
+    txt      = "newtxt"
+    txt_maxl = 10        # số byte chữ tối đa
+    val      = 0
+}
+
+component m4 {      # Hotspot, id 28
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 60
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {  # Touch Release Event
+        page console
+    }
+}

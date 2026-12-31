@@ -1,0 +1,208 @@
+# ==========================================================================
+#  Page "err_nozzleheat"  -  mục 43.pa trong screen.HMI  -  tạo bởi hmitool 1.2.0
+#
+#  Sửa file này như sửa code, rồi chạy:   hmitool build <thư mục dự án>
+#   * Mỗi khối "component TÊN { ... }" là một component; thứ tự khối = id.
+#   * Thêm component: chép một khối cùng loại rồi đổi TÊN (hoặc viết
+#     "component TÊN : MẪU {" để lấy component MẪU làm khuôn). Xoá: xoá khối.
+#   * id, endx, endy tự tính. Thuộc tính không ghi = giữ giá trị cũ / của mẫu.
+#   * Giá trị: số (12, 0xFF, -5), "chuỗi" (escape kiểu JSON: \r\n, \"),
+#     rgb(r,g,b) cho màu, hex:0a0b cho dữ liệu thô. Sau dấu # là chú thích.
+#   * Code sự kiện nằm trong "event TÊN {" ... "}", mỗi dòng thụt 8 dấu cách.
+# ==========================================================================
+
+page err_nozzleheat {  # Page, id 0
+    type     = 121    # Page
+    vscope   = 0      # local
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255    # tắt (không vuốt chuyển page)
+    down     = 255    # tắt (không vuốt chuyển page)
+    left     = 255    # tắt (không vuốt chuyển page)
+    right    = 255    # tắt (không vuốt chuyển page)
+    sta      = 0      # không nền
+    bco      = 65535  # rgb(255,255,255)
+    pic      = 65535  # không có
+    event codesload {  # Preinitialize Event
+        com_stop
+        dim=100
+        t0.font=0
+        t1.font=0
+        if(langue==0)
+        {
+          t0.font=1
+          t1.font=1
+          t0.txt="喷头加热失败"
+          t1.txt="在设定时间内喷头没有达到设定的温度差,则报错;请检查配置文件设置或检查电源功率是否足够"
+        }else if(langue==1)
+        {
+          t0.txt="Nozzle heating failed"
+          t1.txt="if the nozzle does not reach the set temperature difference within the set time, an error will be reported; please check the configuration file settings or whether the power supply is sufficient."
+        }else if(langue==2)
+        {
+          t0.txt="Fallo en el calentamiento de la boquilla"
+          t1.txt="error si la boquilla no alcanza la diferencia de temperatura establecida dentro del tiempo establecido; compruebe los ajustes del perfil o compruebe si la fuente de alimentación tiene suficiente potencia"
+        }else if(langue==3)
+        {
+          t0.txt="Le chauffage de la buse échoue"
+          t1.txt="si la buse n'atteint pas la différence de température définie dans le délai défini, une erreur sera signalée ; veuillez vérifier les paramètres du fichier de configuration ou vérifier si l'alimentation électrique est suffisante"
+        }else if(langue==4)
+        {
+          t0.txt="Il riscaldamento dell'ugello è fallito"
+          t1.txt="se l'ugello non raggiunge la differenza di temperatura impostata entro il tempo impostato, verrà segnalato un errore; verificare le impostazioni del file di configurazione o se l'alimentazione è sufficiente."
+        }else if(langue==5)
+        {
+          t0.txt="Подогрев сопла не работает"
+          t1.txt="если сопло не достигает установленной разницы температур в течение установленного времени, будет сообщено об ошибке; пожалуйста, проверьте настройки файла конфигурации или достаточно ли питания."
+        }else if(langue==6)
+        {
+          t0.txt="Düsenheizung ausgefallen"
+          t1.txt="wenn die Düse die eingestellte Temperaturdifferenz nicht innerhalb der eingestellten Zeit erreicht, wird ein Fehler gemeldet. Bitte überprüfen Sie die Einstellungen der Konfigurationsdatei oder ob die Stromversorgung ausreichtend ist"
+        }else if(langue==7)
+        {
+          t0.font=1
+          t1.font=1
+          t0.txt="ノズルの加熱が失敗しました"
+          t1.txt="設定時間内にノズルが設定温度差に達しない場合、エラーが報告されます。構成ファイルの設定や電源が十分かどうかを確認してください。"
+        }
+        losspage=1
+        wepo losspage,5
+    }
+    event codesloadend {}  # Postinitialize Event
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+    event codesunload {}  # Page Exit Event
+}
+
+component p0 {      # Picture, id 1
+    type     = 112  # Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 11
+    y        = 62
+    w        = 252
+    h        = 312
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 87   # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component t1 {                                            # Text, id 2
+    type     = 116                                        # Text
+    vscope   = 0                                          # local
+    drag     = 0                                          # no
+    disup    = 0                                          # no
+    sendkey  = 0                                          # không gửi id
+    aph      = 127                                        # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 12
+    y        = 228
+    w        = 249
+    h        = 146
+    effect   = 0                                          # load
+    first    = 0
+    time     = 300                                        # thời gian hiệu ứng (ms)
+    lockobj  = 0                                          # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3                                          # transparent
+    style    = 0                                          # flat
+    key      = 255                                        # không có bàn phím
+    borderc  = 0                                          # rgb(0,0,0)
+    borderw  = 2                                          # độ dày viền
+    font     = 1                                          # 1.zi, cao 16px
+    bco      = 65535                                      # rgb(255,255,255)
+    picc     = 65535                                      # không có
+    pic      = 65535                                      # không có
+    pco      = 65535                                      # rgb(255,255,255)
+    xcen     = 1                                          # căn giữa
+    ycen     = 1                                          # căn giữa
+    pw       = 0                                          # character
+    txt      = "在设定时间内喷头没有达到设定的温度差，则报错；请检查配置文件设置或检查电源功率是否足"
+    txt_maxl = 512                                        # số byte chữ tối đa
+    isbr     = 1                                          # tự xuống dòng
+    spax     = 0                                          # giãn chữ ngang
+    spay     = 0                                          # giãn chữ dọc
+    event codesdown {}                                    # Touch Press Event
+    event codesup {}                                      # Touch Release Event
+}
+
+component tm0 {     # Timer, id 3
+    type     = 51   # Timer
+    vscope   = 0    # local
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 500  # chu kỳ (ms)
+    en       = 1    # yes
+    event codestimer {  # Timer Event
+        beep 500
+    }
+}
+
+component t0 {           # Text, id 4
+    type     = 116       # Text
+    vscope   = 0         # local
+    drag     = 0         # no
+    disup    = 0         # no
+    sendkey  = 0         # không gửi id
+    aph      = 127       # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 11
+    y        = 156
+    w        = 250
+    h        = 70
+    effect   = 0         # load
+    first    = 0
+    time     = 300       # thời gian hiệu ứng (ms)
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3         # transparent
+    style    = 0         # flat
+    key      = 255       # không có bàn phím
+    borderc  = 0         # rgb(0,0,0)
+    borderw  = 2         # độ dày viền
+    font     = 1         # 1.zi, cao 16px
+    bco      = 65535     # rgb(255,255,255)
+    picc     = 65535     # không có
+    pic      = 65535     # không có
+    pco      = 65535     # rgb(255,255,255)
+    xcen     = 1         # căn giữa
+    ycen     = 2         # căn dưới
+    pw       = 0         # character
+    txt      = "喷头加热失败"
+    txt_maxl = 128       # số byte chữ tối đa
+    isbr     = 1         # tự xuống dòng
+    spax     = 0         # giãn chữ ngang
+    spay     = 0         # giãn chữ dọc
+    event codesdown {}   # Touch Press Event
+    event codesup {}     # Touch Release Event
+}

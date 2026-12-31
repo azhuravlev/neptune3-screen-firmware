@@ -1,0 +1,1920 @@
+# ==========================================================================
+#  Page "leveling_63"  -  mục 76.pa trong screen.HMI  -  tạo bởi hmitool 1.2.0
+#
+#  Sửa file này như sửa code, rồi chạy:   hmitool build <thư mục dự án>
+#   * Mỗi khối "component TÊN { ... }" là một component; thứ tự khối = id.
+#   * Thêm component: chép một khối cùng loại rồi đổi TÊN (hoặc viết
+#     "component TÊN : MẪU {" để lấy component MẪU làm khuôn). Xoá: xoá khối.
+#   * id, endx, endy tự tính. Thuộc tính không ghi = giữ giá trị cũ / của mẫu.
+#   * Giá trị: số (12, 0xFF, -5), "chuỗi" (escape kiểu JSON: \r\n, \"),
+#     rgb(r,g,b) cho màu, hex:0a0b cho dữ liệu thô. Sau dấu # là chú thích.
+#   * Code sự kiện nằm trong "event TÊN {" ... "}", mỗi dòng thụt 8 dấu cách.
+# ==========================================================================
+
+page leveling_63 {    # Page, id 0
+    type     = 121    # Page
+    vscope   = 0      # local
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255    # tắt (không vuốt chuyển page)
+    down     = 255    # tắt (không vuốt chuyển page)
+    left     = 255    # tắt (không vuốt chuyển page)
+    right    = 255    # tắt (không vuốt chuyển page)
+    sta      = 2      # image
+    bco      = 65535  # rgb(255,255,255)
+    pic      = 190    # id ảnh
+    event codesload {  # Preinitialize Event
+        if(en_dim==1)
+        {
+          tm_rest.en=1
+        }
+        leveling_63.tm0.en=0
+        level_heating.font=0
+        if(langue==0)
+        {
+          level_heating.font=1
+          level_heating.txt="正在加热，请等待"
+        }else if(langue==1)
+        {
+          level_heating.txt="It is heating, please wait"
+        }else if(langue==2)
+        {
+          level_heating.txt="Ser calentado, por favor espere"
+        }else if(langue==3)
+        {
+          level_heating.txt="Chauffe, veuillez patienter"
+        }else if(langue==4)
+        {
+          level_heating.txt=" Si sta riscaldando, per favore aspetta"
+        }else if(langue==5)
+        {
+          level_heating.txt=" Идет нагрев, подождите"
+        }else if(langue==6)
+        {
+          level_heating.txt="aufheizet werden, warten Sie bitte"
+        }else if(langue==7)
+        {
+          level_heating.font=1
+          level_heating.txt="加熱中、お待ちください"
+        }
+        leveling_63.q0.picc=190
+        leveling_63.q1.picc=190
+        leveling_63.q2.picc=190
+        leveling_63.q3.picc=190
+        leveling_63.q4.picc=190
+        leveling_63.q5.picc=190
+        leveling_63.q6.picc=190
+        leveling_63.q7.picc=190
+        leveling_63.q8.picc=190
+        leveling_63.q9.picc=190
+        leveling_63.q10.picc=190
+        leveling_63.q11.picc=190
+        leveling_63.q12.picc=190
+        leveling_63.q13.picc=190
+        leveling_63.q14.picc=190
+        leveling_63.q15.picc=190
+        leveling_63.q16.picc=190
+        leveling_63.q17.picc=190
+        leveling_63.q18.picc=190
+        leveling_63.q19.picc=190
+        leveling_63.q20.picc=190
+        leveling_63.q21.picc=190
+        leveling_63.q22.picc=190
+        leveling_63.q23.picc=190
+        leveling_63.q24.picc=190
+        leveling_63.q25.picc=190
+        leveling_63.q26.picc=190
+        leveling_63.q27.picc=190
+        leveling_63.q28.picc=190
+        leveling_63.q29.picc=190
+        leveling_63.q30.picc=190
+        leveling_63.q31.picc=190
+        leveling_63.q32.picc=190
+        leveling_63.q33.picc=190
+        leveling_63.q34.picc=190
+        leveling_63.q35.picc=190
+        leveling_63.q36.picc=190
+        leveling_63.q37.picc=190
+        leveling_63.q38.picc=190
+        leveling_63.q39.picc=190
+        leveling_63.q40.picc=190
+        leveling_63.q41.picc=190
+        leveling_63.q42.picc=190
+        leveling_63.q43.picc=190
+        leveling_63.q44.picc=190
+        leveling_63.q45.picc=190
+        leveling_63.q46.picc=190
+        leveling_63.q47.picc=190
+        leveling_63.q48.picc=190
+        leveling_63.q49.picc=190
+        leveling_63.q50.picc=190
+        leveling_63.q51.picc=190
+        leveling_63.q52.picc=190
+        leveling_63.q53.picc=190
+        leveling_63.q54.picc=190
+        leveling_63.q55.picc=190
+        leveling_63.q56.picc=190
+        leveling_63.q57.picc=190
+        leveling_63.q58.picc=190
+        leveling_63.q59.picc=190
+        leveling_63.q60.picc=190
+        leveling_63.q61.picc=190
+        leveling_63.q62.picc=190
+        losspage=76
+        wepo losspage,5
+        wepo leveling.va1.val,120
+    }
+    event codesloadend {}  # Postinitialize Event
+    event codesdown {  # Touch Press Event
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {}  # Touch Release Event
+    event codesunload {}  # Page Exit Event
+}
+
+component bedtemp {   # Text, id 1
+    type     = 116    # Text
+    vscope   = 1      # global
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 110
+    y        = 408
+    w        = 80
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 0      # 0.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 0      # căn trái
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = ""
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component nozzletemp {  # Text, id 2
+    type     = 116    # Text
+    vscope   = 1      # global
+    drag     = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 109
+    y        = 374
+    w        = 93
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 0      # 0.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 0      # căn trái
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = ""
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q0 {      # Crop Picture, id 3
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 13
+    y        = 294
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q1 {      # Crop Picture, id 4
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 49
+    y        = 294
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q2 {      # Crop Picture, id 5
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 86
+    y        = 294
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q3 {      # Crop Picture, id 6
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 125
+    y        = 294
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q4 {      # Crop Picture, id 7
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 160
+    y        = 294
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q5 {      # Crop Picture, id 8
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 198
+    y        = 294
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q6 {      # Crop Picture, id 9
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 235
+    y        = 294
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q7 {      # Crop Picture, id 10
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 233
+    y        = 265
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q8 {      # Crop Picture, id 11
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 197
+    y        = 265
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q9 {      # Crop Picture, id 12
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 161
+    y        = 265
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q10 {     # Crop Picture, id 13
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 125
+    y        = 265
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q11 {     # Crop Picture, id 14
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 86
+    y        = 265
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q12 {     # Crop Picture, id 15
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 50
+    y        = 265
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q13 {     # Crop Picture, id 16
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 12
+    y        = 265
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q14 {     # Crop Picture, id 17
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 11
+    y        = 235
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q15 {     # Crop Picture, id 18
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 50
+    y        = 235
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q16 {     # Crop Picture, id 19
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 88
+    y        = 235
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q17 {     # Crop Picture, id 20
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 124
+    y        = 235
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q18 {     # Crop Picture, id 21
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 160
+    y        = 235
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q19 {     # Crop Picture, id 22
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 197
+    y        = 235
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q20 {     # Crop Picture, id 23
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 234
+    y        = 235
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q21 {     # Crop Picture, id 24
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 235
+    y        = 205
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q22 {     # Crop Picture, id 25
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 197
+    y        = 205
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q23 {     # Crop Picture, id 26
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 160
+    y        = 205
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q24 {     # Crop Picture, id 27
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 124
+    y        = 205
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q25 {     # Crop Picture, id 28
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 88
+    y        = 205
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q26 {     # Crop Picture, id 29
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 49
+    y        = 205
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q27 {     # Crop Picture, id 30
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 13
+    y        = 205
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q28 {     # Crop Picture, id 31
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 13
+    y        = 178
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q29 {     # Crop Picture, id 32
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 50
+    y        = 178
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q30 {     # Crop Picture, id 33
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 85
+    y        = 178
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q31 {     # Crop Picture, id 34
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 123
+    y        = 178
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q32 {     # Crop Picture, id 35
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 160
+    y        = 178
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q33 {     # Crop Picture, id 36
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 196
+    y        = 178
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q34 {     # Crop Picture, id 37
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 235
+    y        = 178
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q35 {     # Crop Picture, id 38
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 235
+    y        = 149
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q36 {     # Crop Picture, id 39
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 197
+    y        = 149
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q37 {     # Crop Picture, id 40
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 160
+    y        = 149
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q38 {     # Crop Picture, id 41
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 124
+    y        = 149
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q39 {     # Crop Picture, id 42
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 88
+    y        = 149
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q40 {     # Crop Picture, id 43
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 50
+    y        = 149
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q41 {     # Crop Picture, id 44
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 14
+    y        = 149
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q42 {     # Crop Picture, id 45
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 12
+    y        = 120
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q43 {     # Crop Picture, id 46
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 50
+    y        = 120
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q44 {     # Crop Picture, id 47
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 86
+    y        = 120
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q45 {     # Crop Picture, id 48
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 125
+    y        = 120
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q46 {     # Crop Picture, id 49
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 161
+    y        = 120
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q47 {     # Crop Picture, id 50
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 199
+    y        = 120
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q48 {     # Crop Picture, id 51
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 235
+    y        = 120
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q49 {     # Crop Picture, id 52
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 235
+    y        = 89
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q50 {     # Crop Picture, id 53
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 199
+    y        = 89
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q51 {     # Crop Picture, id 54
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 162
+    y        = 89
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q52 {     # Crop Picture, id 55
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 124
+    y        = 89
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q53 {     # Crop Picture, id 56
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 86
+    y        = 89
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q54 {     # Crop Picture, id 57
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 50
+    y        = 89
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q55 {     # Crop Picture, id 58
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 12
+    y        = 89
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q56 {     # Crop Picture, id 59
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 60
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q57 {     # Crop Picture, id 60
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 51
+    y        = 60
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q58 {     # Crop Picture, id 61
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 86
+    y        = 60
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q59 {     # Crop Picture, id 62
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 124
+    y        = 60
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q60 {     # Crop Picture, id 63
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 160
+    y        = 60
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q61 {     # Crop Picture, id 64
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 196
+    y        = 60
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q62 {     # Crop Picture, id 65
+    type     = 113  # Crop Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 234
+    y        = 60
+    w        = 25
+    h        = 25
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 190  # id ảnh crop
+    vvs0     = 0
+    vvs1     = 0
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component tm0 {    # Timer, id 66
+    type     = 51  # Timer
+    vscope   = 1   # global
+    lockobj  = 0   # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 50  # chu kỳ (ms)
+    en       = 1   # yes
+    event codestimer {  # Timer Event
+        level_heating.font=0
+        if(langue==0)
+        {
+          level_heating.font=1
+          level_heating.txt="调平中，请等待"
+        }else if(langue==1)
+        {
+          level_heating.txt="Leveling, please wait."
+        }else if(langue==2)
+        {
+          level_heating.txt="Nivelando, por favor espere"
+        }else if(langue==3)
+        {
+          level_heating.txt="Mise à niveau, veuillez patienter"
+        }else if(langue==4)
+        {
+          level_heating.txt="Livellamento, attendere"
+        }else if(langue==5)
+        {
+          level_heating.txt="Выравнивание, подождите"
+        }else if(langue==6)
+        {
+          level_heating.txt="Leveln, bitte warten"
+        }else if(langue==7)
+        {
+          level_heating.font=1
+          level_heating.txt="レベリング、お待ちください"
+        }
+    }
+}
+
+component tm1 {    # Timer, id 67
+    type     = 51  # Timer
+    vscope   = 1   # global
+    lockobj  = 0   # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 50  # chu kỳ (ms)
+    en       = 1   # yes
+    event codestimer {  # Timer Event
+        leveling_63.nozzletemp.txt=main.nozzletemp.txt
+        leveling_63.bedtemp.txt=main.bedtemp.txt
+    }
+}
+
+component tm_rest {  # Timer, id 68
+    type     = 51    # Timer
+    vscope   = 0     # local
+    lockobj  = 0     # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 1000  # chu kỳ (ms)
+    en       = 0     # no
+    event codestimer {  # Timer Event
+        dim=multiset.h0.val
+        rest_count++
+        if(rest_count>=default_re_time)
+        {
+          dim=default_dim
+          rest_count=0
+          tm_rest.en=0
+        }
+    }
+}
+
+component level_heating {  # Text, id 69
+    type     = 116         # Text
+    vscope   = 1           # global
+    drag     = 0           # no
+    sendkey  = 0           # không gửi id
+    aph      = 127         # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 320
+    w        = 265
+    h        = 50
+    effect   = 0           # load
+    first    = 0
+    time     = 300         # thời gian hiệu ứng (ms)
+    lockobj  = 0           # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3           # transparent
+    style    = 0           # flat
+    key      = 255         # không có bàn phím
+    borderc  = 0           # rgb(0,0,0)
+    borderw  = 2           # độ dày viền
+    font     = 1           # 1.zi, cao 16px
+    bco      = 65535       # rgb(255,255,255)
+    picc     = 65535       # không có
+    pic      = 65535       # không có
+    pco      = 65535       # rgb(255,255,255)
+    xcen     = 1           # căn giữa
+    ycen     = 1           # căn giữa
+    pw       = 0           # character
+    txt      = "正在加热，请等待"
+    txt_maxl = 128         # số byte chữ tối đa
+    isbr     = 1           # tự xuống dòng
+    spax     = 0           # giãn chữ ngang
+    spay     = 0           # giãn chữ dọc
+    event codesdown {}     # Touch Press Event
+    event codesup {}       # Touch Release Event
+}

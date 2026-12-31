@@ -1,0 +1,3444 @@
+# ==========================================================================
+#  Page "aux63_data"  -  mục 75.pa trong screen.HMI  -  tạo bởi hmitool 1.2.0
+#
+#  Sửa file này như sửa code, rồi chạy:   hmitool build <thư mục dự án>
+#   * Mỗi khối "component TÊN { ... }" là một component; thứ tự khối = id.
+#   * Thêm component: chép một khối cùng loại rồi đổi TÊN (hoặc viết
+#     "component TÊN : MẪU {" để lấy component MẪU làm khuôn). Xoá: xoá khối.
+#   * id, endx, endy tự tính. Thuộc tính không ghi = giữ giá trị cũ / của mẫu.
+#   * Giá trị: số (12, 0xFF, -5), "chuỗi" (escape kiểu JSON: \r\n, \"),
+#     rgb(r,g,b) cho màu, hex:0a0b cho dữ liệu thô. Sau dấu # là chú thích.
+#   * Code sự kiện nằm trong "event TÊN {" ... "}", mỗi dòng thụt 8 dấu cách.
+# ==========================================================================
+
+page aux63_data {     # Page, id 0
+    type     = 121    # Page
+    vscope   = 0      # local
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255    # tắt (không vuốt chuyển page)
+    down     = 255    # tắt (không vuốt chuyển page)
+    left     = 255    # tắt (không vuốt chuyển page)
+    right    = 255    # tắt (không vuốt chuyển page)
+    sta      = 2      # image
+    bco      = 65535  # rgb(255,255,255)
+    pic      = 188    # id ảnh
+    event codesload {  # Preinitialize Event
+        if(en_dim==1)
+        {
+          tm_rest.en=1
+        }
+        losspage=75
+        wepo losspage,5
+        t0.font=0
+        t1.font=0
+        t3.font=0
+        if(langue==0)
+        {
+          t0.font=1
+          t1.font=1
+          t3.font=1
+          t0.txt="平台测量"
+          t1.txt="辅助调平"
+          t3.txt="调平"
+        }else if(langue==1)
+        {
+          t0.txt="Measure"
+          t1.txt="Manual"
+          t3.txt="Level"
+        }else if(langue==2)
+        {
+          t0.txt="Medida"
+          t1.txt="Manual"
+          t3.txt="Nivel"
+        }else if(langue==3)
+        {
+          t0.txt="Mesure"
+          t1.txt="Manuel"
+          t3.txt="Niveler"
+        }else if(langue==4)
+        {
+          t0.txt="Misurare"
+          t1.txt="Manuale"
+          t3.txt="Livello"
+        }else if(langue==5)
+        {
+          t0.txt="Мера"
+          t1.txt="Руководство"
+          t3.txt="Уровень"
+        }else if(langue==6)
+        {
+          t0.txt="Messen"
+          t1.txt="Handbuch"
+          t3.txt="Niveau"
+        }else if(langue==7)
+        {
+          t0.font=1
+          t1.font=1
+          t3.font=1
+          t0.txt="計測"
+          t1.txt="マニュアル"
+          t3.txt="レベリング"
+        }
+    }
+    event codesloadend {}  # Postinitialize Event
+    event codesdown {  # Touch Press Event
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {}  # Touch Release Event
+    event codesunload {}  # Page Exit Event
+}
+
+component x0 {        # XFloat, id 1
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 454
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x1 {        # XFloat, id 2
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 47
+    y        = 454
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x2 {        # XFloat, id 3
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 82
+    y        = 454
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x3 {        # XFloat, id 4
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 119
+    y        = 454
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x4 {        # XFloat, id 5
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 155
+    y        = 454
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x5 {        # XFloat, id 6
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 191
+    y        = 454
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x6 {        # XFloat, id 7
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 226
+    y        = 454
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x7 {        # XFloat, id 8
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 226
+    y        = 437
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x8 {        # XFloat, id 9
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 191
+    y        = 437
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x9 {        # XFloat, id 10
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 155
+    y        = 437
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x10 {       # XFloat, id 11
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 119
+    y        = 437
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x11 {       # XFloat, id 12
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 82
+    y        = 437
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x12 {       # XFloat, id 13
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 47
+    y        = 437
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x13 {       # XFloat, id 14
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 437
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x14 {       # XFloat, id 15
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 419
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x15 {       # XFloat, id 16
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 47
+    y        = 419
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x16 {       # XFloat, id 17
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 82
+    y        = 419
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x17 {       # XFloat, id 18
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 119
+    y        = 419
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x18 {       # XFloat, id 19
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 155
+    y        = 419
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x19 {       # XFloat, id 20
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 191
+    y        = 419
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x20 {       # XFloat, id 21
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 226
+    y        = 419
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x21 {       # XFloat, id 22
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 226
+    y        = 400
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x22 {       # XFloat, id 23
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 191
+    y        = 400
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x23 {       # XFloat, id 24
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 155
+    y        = 400
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x24 {       # XFloat, id 25
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 119
+    y        = 400
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x25 {       # XFloat, id 26
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 82
+    y        = 400
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x26 {       # XFloat, id 27
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 47
+    y        = 400
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x27 {       # XFloat, id 28
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 400
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x28 {       # XFloat, id 29
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 383
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x29 {       # XFloat, id 30
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 47
+    y        = 382
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x30 {       # XFloat, id 31
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 82
+    y        = 383
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x31 {       # XFloat, id 32
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 119
+    y        = 383
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x32 {       # XFloat, id 33
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 155
+    y        = 382
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x33 {       # XFloat, id 34
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 191
+    y        = 382
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x34 {       # XFloat, id 35
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 226
+    y        = 382
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x35 {       # XFloat, id 36
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 226
+    y        = 365
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x36 {       # XFloat, id 37
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 191
+    y        = 365
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x37 {       # XFloat, id 38
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 155
+    y        = 365
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x38 {       # XFloat, id 39
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 119
+    y        = 365
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x39 {       # XFloat, id 40
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 82
+    y        = 364
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x40 {       # XFloat, id 41
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 47
+    y        = 364
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x41 {       # XFloat, id 42
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 365
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x42 {       # XFloat, id 43
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 347
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x43 {       # XFloat, id 44
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 47
+    y        = 347
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x44 {       # XFloat, id 45
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 82
+    y        = 347
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x45 {       # XFloat, id 46
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 119
+    y        = 347
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x46 {       # XFloat, id 47
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 155
+    y        = 347
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x47 {       # XFloat, id 48
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 191
+    y        = 347
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x48 {       # XFloat, id 49
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 226
+    y        = 347
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x49 {       # XFloat, id 50
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 226
+    y        = 329
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x50 {       # XFloat, id 51
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 191
+    y        = 329
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x51 {       # XFloat, id 52
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 155
+    y        = 329
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x52 {       # XFloat, id 53
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 119
+    y        = 329
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x53 {       # XFloat, id 54
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 82
+    y        = 329
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x54 {       # XFloat, id 55
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 47
+    y        = 329
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x55 {       # XFloat, id 56
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 329
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x56 {       # XFloat, id 57
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 310
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x57 {       # XFloat, id 58
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 47
+    y        = 310
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x58 {       # XFloat, id 59
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 82
+    y        = 311
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x59 {       # XFloat, id 60
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 119
+    y        = 311
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x60 {       # XFloat, id 61
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 155
+    y        = 310
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x61 {       # XFloat, id 62
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 191
+    y        = 311
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component x62 {       # XFloat, id 63
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 226
+    y        = 311
+    w        = 35
+    h        = 15
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 2      # 2.zi, cao 18px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 2      # căn phải
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 1      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q3 {      # Crop Picture, id 64
+    type     = 113  # Crop Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 140
+    y        = 233
+    w        = 106
+    h        = 56
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 188  # id ảnh crop
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q2 {      # Crop Picture, id 65
+    type     = 113  # Crop Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 23
+    y        = 233
+    w        = 110
+    h        = 70
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 188  # id ảnh crop
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q0 {      # Crop Picture, id 66
+    type     = 113  # Crop Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 22
+    y        = 177
+    w        = 55
+    h        = 50
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 188  # id ảnh crop
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component q1 {      # Crop Picture, id 67
+    type     = 113  # Crop Picture
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 192
+    y        = 178
+    w        = 55
+    h        = 50
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    picc     = 188  # id ảnh crop
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component p0 {      # Picture, id 68
+    type     = 112  # Picture
+    vscope   = 1    # global
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 10
+    y        = 123
+    w        = 252
+    h        = 56
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    pic      = 66   # id ảnh
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component m1 {      # Hotspot, id 69
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 17
+    y        = 128
+    w        = 73
+    h        = 44
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 10 44
+        printh 01
+        printh 00 04
+        p0.pic=65
+    }
+}
+
+component m2 {      # Hotspot, id 70
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 100
+    y        = 129
+    w        = 73
+    h        = 44
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 10 44
+        printh 01
+        printh 00 05
+        p0.pic=66
+    }
+}
+
+component m3 {      # Hotspot, id 71
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 186
+    y        = 127
+    w        = 73
+    h        = 44
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 10 44
+        printh 01
+        printh 00 06
+        p0.pic=67
+    }
+}
+
+component level_nozzel {  # Text, id 72
+    type     = 116    # Text
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 37
+    y        = 87
+    w        = 93
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 0      # 0.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = ""
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component level_bed {  # Text, id 73
+    type     = 116    # Text
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 150
+    y        = 84
+    w        = 80
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 0      # 0.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = ""
+    txt_maxl = 20     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component z_offset {  # XFloat, id 74
+    type     = 59     # XFloat
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 88
+    y        = 192
+    w        = 90
+    h        = 30
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 0      # 0.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    val      = 0
+    vvs0     = 0      # số chữ số phần nguyên
+    vvs1     = 2      # số chữ số thập phân
+    isbr     = 1      # tự xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {  # Touch Press Event
+        rest_count=0
+        tm_rest.en=1
+        dim=100
+    }
+    event codesup {}  # Touch Release Event
+}
+
+component t0 {            # Text, id 75
+    type     = 116        # Text
+    vscope   = 0          # local
+    drag     = 0          # no
+    disup    = 0          # no
+    sendkey  = 0          # không gửi id
+    aph      = 127        # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 145
+    y        = 265
+    w        = 99
+    h        = 40
+    effect   = 0          # load
+    first    = 0
+    time     = 300        # thời gian hiệu ứng (ms)
+    lockobj  = 0          # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3          # transparent
+    style    = 0          # flat
+    key      = 255        # không có bàn phím
+    borderc  = 0          # rgb(0,0,0)
+    borderw  = 2          # độ dày viền
+    font     = 0          # 0.zi, cao 16px
+    bco      = 65535      # rgb(255,255,255)
+    picc     = 65535      # không có
+    pic      = 65535      # không có
+    pco      = 65535      # rgb(255,255,255)
+    xcen     = 1          # căn giữa
+    ycen     = 0          # căn trên
+    pw       = 0          # character
+    txt      = "Measure"
+    txt_maxl = 32         # số byte chữ tối đa
+    isbr     = 1          # tự xuống dòng
+    spax     = 0          # giãn chữ ngang
+    spay     = 0          # giãn chữ dọc
+    event codesdown {}    # Touch Press Event
+    event codesup {}      # Touch Release Event
+}
+
+component t1 {           # Text, id 76
+    type     = 116       # Text
+    vscope   = 0         # local
+    drag     = 0         # no
+    disup    = 0         # no
+    sendkey  = 0         # không gửi id
+    aph      = 127       # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 27
+    y        = 267
+    w        = 103
+    h        = 40
+    effect   = 0         # load
+    first    = 0
+    time     = 300       # thời gian hiệu ứng (ms)
+    lockobj  = 0         # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3         # transparent
+    style    = 0         # flat
+    key      = 255       # không có bàn phím
+    borderc  = 0         # rgb(0,0,0)
+    borderw  = 2         # độ dày viền
+    font     = 0         # 0.zi, cao 16px
+    bco      = 65535     # rgb(255,255,255)
+    picc     = 65535     # không có
+    pic      = 65535     # không có
+    pco      = 65535     # rgb(255,255,255)
+    xcen     = 1         # căn giữa
+    ycen     = 0         # căn trên
+    pw       = 0         # character
+    txt      = "Manual"
+    txt_maxl = 32        # số byte chữ tối đa
+    isbr     = 1         # tự xuống dòng
+    spax     = 0         # giãn chữ ngang
+    spay     = 0         # giãn chữ dọc
+    event codesdown {}   # Touch Press Event
+    event codesup {}     # Touch Release Event
+}
+
+component t3 {        # Text, id 77
+    type     = 116    # Text
+    vscope   = 1      # global
+    drag     = 0      # no
+    disup    = 0      # no
+    sendkey  = 0      # không gửi id
+    aph      = 127    # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 45
+    y        = 12
+    w        = 184
+    h        = 25
+    effect   = 0      # load
+    first    = 0
+    time     = 300    # thời gian hiệu ứng (ms)
+    lockobj  = 0      # no
+    groupid0 = 0
+    groupid1 = 0
+    sta      = 3      # transparent
+    style    = 0      # flat
+    key      = 255    # không có bàn phím
+    borderc  = 0      # rgb(0,0,0)
+    borderw  = 2      # độ dày viền
+    font     = 1      # 1.zi, cao 16px
+    bco      = 65535  # rgb(255,255,255)
+    picc     = 65535  # không có
+    pic      = 65535  # không có
+    pco      = 65535  # rgb(255,255,255)
+    xcen     = 1      # căn giữa
+    ycen     = 1      # căn giữa
+    pw       = 0      # character
+    txt      = "调平"
+    txt_maxl = 32     # số byte chữ tối đa
+    isbr     = 0      # không xuống dòng
+    spax     = 0      # giãn chữ ngang
+    spay     = 0      # giãn chữ dọc
+    event codesdown {}  # Touch Press Event
+    event codesup {}  # Touch Release Event
+}
+
+component m7 {      # Hotspot, id 78
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 3
+    y        = 3
+    w        = 85
+    h        = 36
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 10 40
+        printh 01
+        printh 00 01
+        page main
+    }
+}
+
+component tm0 {    # Timer, id 79
+    type     = 51  # Timer
+    vscope   = 1   # global
+    lockobj  = 0   # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 50  # chu kỳ (ms)
+    en       = 1   # yes
+    event codestimer {  # Timer Event
+        aux63_data.level_nozzel.txt=main.nozzletemp.txt
+        aux63_data.level_bed.txt=main.bedtemp.txt
+        aux63_data.z_offset.val=leveldata.z_offset.val
+        if(adjustzoffset.zoffset_value.val==1)
+        {
+          adjustzoffset.p0.pic=65
+          aux63_data.p0.pic=65
+        }else if(adjustzoffset.zoffset_value.val==2)
+        {
+          adjustzoffset.p0.pic=66
+          aux63_data.p0.pic=66
+        }else if(adjustzoffset.zoffset_value.val==3)
+        {
+          adjustzoffset.p0.pic=67
+          aux63_data.p0.pic=67
+        }else
+        {
+          adjustzoffset.p0.pic=66
+          aux63_data.p0.pic=66
+        }
+    }
+}
+
+component tm_rest {  # Timer, id 80
+    type     = 51    # Timer
+    vscope   = 0     # local
+    lockobj  = 0     # no
+    groupid0 = 0
+    groupid1 = 0
+    tim      = 1000  # chu kỳ (ms)
+    en       = 0     # no
+    event codestimer {  # Timer Event
+        dim=multiset.h0.val
+        rest_count++
+        if(rest_count>=default_re_time)
+        {
+          dim=default_dim
+          rest_count=0
+          tm_rest.en=0
+        }
+    }
+}
+
+component m4 {      # Hotspot, id 81
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 24
+    y        = 183
+    w        = 52
+    h        = 40
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        q0.picc=189
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 10 44
+        printh 01
+        printh 00 02
+        q0.picc=188
+    }
+}
+
+component m5 {      # Hotspot, id 82
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 197
+    y        = 181
+    w        = 50
+    h        = 40
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        q1.picc=189
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 10 44
+        printh 01
+        printh 00 03
+        q1.picc=188
+    }
+}
+
+component m0 {      # Hotspot, id 83
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 27
+    y        = 237
+    w        = 100
+    h        = 55
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        q2.picc=189
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        q2.picc=188
+        page warn_aux
+    }
+}
+
+component m6 {      # Hotspot, id 84
+    type     = 109  # Hotspot
+    vscope   = 0    # local
+    drag     = 0    # no
+    disup    = 0    # no
+    sendkey  = 0    # không gửi id
+    aph      = 127  # độ đục 0..127
+    movex    = 0
+    movey    = 0
+    x        = 142
+    y        = 235
+    w        = 100
+    h        = 53
+    effect   = 0    # load
+    first    = 0
+    time     = 300  # thời gian hiệu ứng (ms)
+    lockobj  = 0    # no
+    groupid0 = 0
+    groupid1 = 0
+    event codesdown {  # Touch Press Event
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        q3.picc=189
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+    }
+    event codesup {  # Touch Release Event
+        q3.picc=188
+        page tips_level
+    }
+}

@@ -1,0 +1,4 @@
+# собранный .HMI и .tft: результат hmitool build и редактора
+build/
+# резервные копии hmitool
+src/.backups/
