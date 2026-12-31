@@ -90,7 +90,7 @@ component tm0 {      # Timer, id 2
         if(j0.val==0)
         {
           va0.val++
-          t0.txt="Waiting for KlipperLCD.service..."
+          t0.txt="Waiting for host..."
         }else if(j0.val>0)
         {
           //t0.txt="starting..."

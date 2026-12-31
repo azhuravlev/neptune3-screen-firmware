@@ -17,6 +17,7 @@ int rest_count=0
 int default_dim=5
 int default_re_time=180
 int factory_dim=100
+int printing=0 //1 во время печати и паузы: сервис ставит, экран не гаснет
 sets "eepstate",1
 repo restFlag,1020
 if(restFlag!=0x12345678)

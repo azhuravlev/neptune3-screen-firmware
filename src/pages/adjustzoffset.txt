@@ -52,7 +52,7 @@ page adjustzoffset {  # Page, id 0
         t9.font=0
         t10.font=0
         t1.txt="Adjust"
-        t2.txt="LED"
+        t2.txt="Light"
         t5.txt="Filament"
         t6.txt="Speed"
         t7.txt="Adjust"
@@ -1222,7 +1222,7 @@ component tm_rest {  # Timer, id 32
     event codestimer {  # Timer Event
         dim=multiset.h0.val
         rest_count++
-        if(rest_count>=default_re_time)
+        if(rest_count>=default_re_time&&printing==0)
         {
           dim=default_dim
           rest_count=0

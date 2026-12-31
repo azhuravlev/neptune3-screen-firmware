@@ -42,7 +42,7 @@ page err_bedover {    # Page, id 0
         dim=100
         t0.font=0
         t1.font=0
-        t0.txt="Heatbed is too higherature"
+        t0.txt="Bed temperature too high"
         t1.txt="Please check the thermistor\rinterface of the heatbed is\rshort-circuited or not."
         losspage=1
         wepo losspage,5

@@ -923,7 +923,7 @@ component t6 {        # Text, id 26
     xcen     = 1      # căn giữa
     ycen     = 1      # căn giữa
     pw       = 0      # character
-    txt      = "Led"
+    txt      = "Light"
     txt_maxl = 32     # số byte chữ tối đa
     isbr     = 1      # tự xuống dòng
     spax     = 0      # giãn chữ ngang
@@ -1200,7 +1200,7 @@ component tm_rest {  # Timer, id 34
     event codestimer {  # Timer Event
         dim=multiset.h0.val
         rest_count++
-        if(rest_count>=default_re_time)
+        if(rest_count>=default_re_time&&printing==0)
         {
           dim=default_dim
           rest_count=0
@@ -1473,6 +1473,27 @@ component m0 {      # Hotspot, id 45
     groupid1 = 0
     event codesdown {}  # Touch Press Event
     event codesup {  # Touch Release Event
+        page console
+    }
+}
+
+component tcon : t4 {  # подпись видимого входа в консоль
+    vscope   = 0
+    x        = 196
+    y        = 3
+    w        = 72
+    h        = 39
+    pco      = rgb(170,178,190)
+    txt      = "Console"
+}
+
+component mcon : m0 {  # видимый вход в консоль, 84×46 по правому краю шапки
+    x        = 188
+    y        = 0
+    w        = 84
+    h        = 46
+    event codesdown {}
+    event codesup {
         page console
     }
 }

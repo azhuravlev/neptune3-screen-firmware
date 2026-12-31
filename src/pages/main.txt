@@ -514,7 +514,7 @@ component tm_rest {  # Timer, id 14
     event codestimer {  # Timer Event
         dim=multiset.h0.val
         rest_count++
-        if(rest_count>=default_re_time)
+        if(rest_count>=default_re_time&&printing==0)
         {
           dim=default_dim
           rest_count=0
@@ -899,6 +899,15 @@ component page_return {  # Variable, id 27
     txt      = "newtxt"
     txt_maxl = 10        # số byte chữ tối đa
     val      = 0
+}
+
+component tcon : t0 {  # подпись видимого входа в консоль; касание ловит m4 поверх
+    x        = 190
+    y        = 14
+    w        = 78
+    h        = 34
+    pco      = rgb(170,178,190)
+    txt      = "Console"
 }
 
 component m4 {      # Hotspot, id 28

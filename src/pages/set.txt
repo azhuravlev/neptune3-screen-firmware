@@ -65,7 +65,7 @@ page set {            # Page, id 0
         t1.txt="Temperature Settings"
         t2.txt="Light Control"
         t3.txt="Fan Control"
-        t4.txt="Motor-off"
+        t4.txt="Motors off"
         t5.txt="Filament Detector"
         t6.txt="Factory Settings"
         t7.txt="About Machine"
@@ -1202,7 +1202,7 @@ component tm_rest {  # Timer, id 33
     event codestimer {  # Timer Event
         dim=multiset.h0.val
         rest_count++
-        if(rest_count>=default_re_time)
+        if(rest_count>=default_re_time&&printing==0)
         {
           dim=default_dim
           rest_count=0

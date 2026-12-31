@@ -43,7 +43,7 @@ page autohome {       # Page, id 0
         }
         wepo main.va0.val,125
         t1.font=0
-        t1.txt="Returning to zero, please wait"
+        t1.txt="Homing, please wait"
         losspage=13
         wepo losspage,5
         tm0.en=1
@@ -227,7 +227,7 @@ component t1 {                                   # Text, id 6
     xcen     = 1                                 # căn giữa
     ycen     = 1                                 # căn giữa
     pw       = 0                                 # character
-    txt      = "Returning to zero, please wait"
+    txt      = "Homing, please wait"
     txt_maxl = 128                               # số byte chữ tối đa
     isbr     = 1                                 # tự xuống dòng
     spax     = 0                                 # giãn chữ ngang
@@ -247,7 +247,7 @@ component tm_rest {  # Timer, id 7
     event codestimer {  # Timer Event
         dim=multiset.h0.val
         rest_count++
-        if(rest_count>=default_re_time)
+        if(rest_count>=default_re_time&&printing==0)
         {
           dim=default_dim
           rest_count=0

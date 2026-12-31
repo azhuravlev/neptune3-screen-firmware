@@ -187,7 +187,7 @@ component t0 {        # Text, id 4
     xcen     = 1      # căn giữa
     ycen     = 1      # căn giữa
     pw       = 0      # character
-    txt      = "确认"
+    txt      = "Confirm"
     txt_maxl = 32     # số byte chữ tối đa
     isbr     = 1      # tự xuống dòng
     spax     = 0      # giãn chữ ngang

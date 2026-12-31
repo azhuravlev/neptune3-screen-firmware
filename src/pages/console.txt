@@ -69,7 +69,7 @@ component m0 {      # Hotspot, id 1
     x        = 0
     y        = 0
     w        = 88
-    h        = 40
+    h        = 48
     effect   = 0    # load
     first    = 0
     time     = 300  # thời gian hiệu ứng (ms)
@@ -149,7 +149,7 @@ component tm_rest {  # Timer, id 3
     event codestimer {  # Timer Event
         dim=multiset.h0.val
         rest_count++
-        if(rest_count>=default_re_time)
+        if(rest_count>=default_re_time&&printing==0)
         {
           dim=default_dim
           rest_count=0
@@ -207,9 +207,9 @@ component m1 {      # Hotspot, id 5
     movex    = 0
     movey    = 0
     x        = 228
-    y        = 438
-    w        = 43
-    h        = 41
+    y        = 432
+    w        = 44
+    h        = 48
     effect   = 0    # load
     first    = 0
     time     = 300  # thời gian hiệu ứng (ms)
@@ -248,9 +248,9 @@ component m2 {      # Hotspot, id 6
     movex    = 0
     movey    = 0
     x        = 0
-    y        = 438
-    w        = 186
-    h        = 41
+    y        = 432
+    w        = 184
+    h        = 48
     effect   = 0    # load
     first    = 0
     time     = 300  # thời gian hiệu ứng (ms)
@@ -360,10 +360,10 @@ component m3 {      # Hotspot, id 11
     aph      = 127  # độ đục 0..127
     movex    = 0
     movey    = 0
-    x        = 225
+    x        = 220
     y        = 0
-    w        = 47
-    h        = 43
+    w        = 52
+    h        = 48
     effect   = 0    # load
     first    = 0
     time     = 300  # thời gian hiệu ứng (ms)
@@ -396,9 +396,9 @@ component m4 {      # Hotspot, id 12
     movex    = 0
     movey    = 0
     x        = 184
-    y        = 438
-    w        = 43
-    h        = 41
+    y        = 432
+    w        = 44
+    h        = 48
     effect   = 0    # load
     first    = 0
     time     = 300  # thời gian hiệu ứng (ms)

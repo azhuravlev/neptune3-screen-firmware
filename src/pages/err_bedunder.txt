@@ -44,7 +44,7 @@ page err_bedunder {   # Page, id 0
         t2.font=0
         t0.txt="Confirm"
         t1.txt="Please check the thermistor\rinterface of the heatbed is\rshort-circuited or not."
-        t2.txt="Heatbed is too lowperature"
+        t2.txt="Bed temperature too low"
         losspage=1
         wepo losspage,5
     }
@@ -116,7 +116,6 @@ component t1 {                                            # Text, id 2
     spax     = 0                                          # giãn chữ ngang
     spay     = 0                                          # giãn chữ dọc
     event codesdown {                                     # Touch Press Event
-        t1.txt="Le chauffage du lit chauffant échoue ; si la température du lit chauffant n'atteint pas la différence de température définie dans le délai défini, une erreur sera signalée ; veuillez vérifier les paramètres du fichier de configuration ou vérifier si l'alimentation électrique est suffisante"
         losspage=42
         wepo losspage,5
     }
@@ -263,7 +262,7 @@ component t2 {                               # Text, id 7
     xcen     = 1                             # căn giữa
     ycen     = 2                             # căn dưới
     pw       = 0                             # character
-    txt      = "Heatbed is too lowperature"
+    txt      = "Bed temperature too low"
     txt_maxl = 128                           # số byte chữ tối đa
     isbr     = 1                             # tự xuống dòng
     spax     = 0                             # giãn chữ ngang

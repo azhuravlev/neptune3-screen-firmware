@@ -111,7 +111,6 @@ component t1 {         # Text, id 2
     spax     = 0       # giãn chữ ngang
     spay     = 0       # giãn chữ dọc
     event codesdown {  # Touch Press Event
-        t1.txt="Le chauffage du lit chauffant échoue ; si la température du lit chauffant n'atteint pas la différence de température définie dans le délai défini, une erreur sera signalée ; veuillez vérifier les paramètres du fichier de configuration ou vérifier si l'alimentation électrique est suffisante"
         losspage=42
         wepo losspage,5
     }
