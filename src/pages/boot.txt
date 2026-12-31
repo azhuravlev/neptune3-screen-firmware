@@ -41,6 +41,8 @@ page boot {           # Page, id 0
         tm2.en=1
         va1.val=89
         com_star
+        //neptune3-screen: своя прошивка, версия интерфейса 1 (нажатие 0x4202 = 1)
+        printh 5A A5 06 83 42 02 01 00 01
     }
     event codesloadend {}  # Postinitialize Event
     event codesdown {}  # Touch Press Event

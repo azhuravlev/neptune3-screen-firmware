@@ -60,7 +60,15 @@ page printpause {     # Page, id 0
         wepo losspage,5
         wepo printpause.t0.txt,10
     }
-    event codesloadend {}  # Postinitialize Event
+    event codesloadend {  # Postinitialize Event
+        //cp0 локальный ради RAM: миниатюра живёт в глобальной va1, рисуем при каждом входе
+        if(va1.txt!="")
+        {
+          cp0.close()
+          cp0.aph=127
+          cp0.write(va1.txt)
+        }
+    }
     event codesdown {  # Touch Press Event
         if(en_dim==1)
         {
@@ -528,7 +536,7 @@ component zvalue {    # XFloat, id 13
 
 component cp0 {        # type 70, id 14
     type     = 70      # type 70
-    vscope   = 1       # global
+    vscope   = 0       # local: 100 КБ RAM только на этой странице
     drag     = 0       # no
     sendkey  = 0       # không gửi id
     aph      = 0       # độ đục 0..127
@@ -576,7 +584,7 @@ component va0 {       # Variable, id 15
     groupid1 = 0
     sta      = 1      # string
     txt      = ""
-    txt_maxl = 65000  # số byte chữ tối đa
+    txt_maxl = 1024   # сервис дописывает куски прямо в va1, va0 не нужна большой
     val      = 0
 }
 

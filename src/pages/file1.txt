@@ -282,9 +282,9 @@ component t0 {        # Text, id 9
     aph      = 127    # độ đục 0..127
     movex    = 0
     movey    = 0
-    x        = 19
+    x        = 72
     y        = 60
-    w        = 241
+    w        = 181
     h        = 54
     effect   = 0      # load
     first    = 0
@@ -345,9 +345,9 @@ component t1 {        # Text, id 10
     aph      = 127    # độ đục 0..127
     movex    = 0
     movey    = 0
-    x        = 19
+    x        = 73
     y        = 129
-    w        = 240
+    w        = 181
     h        = 57
     effect   = 0      # load
     first    = 0
@@ -408,9 +408,9 @@ component t2 {        # Text, id 11
     aph      = 127    # độ đục 0..127
     movex    = 0
     movey    = 0
-    x        = 19
+    x        = 75
     y        = 192
-    w        = 242
+    w        = 181
     h        = 56
     effect   = 0      # load
     first    = 0
@@ -471,9 +471,9 @@ component t3 {        # Text, id 12
     aph      = 127    # độ đục 0..127
     movex    = 0
     movey    = 0
-    x        = 19
+    x        = 74
     y        = 258
-    w        = 243
+    w        = 181
     h        = 61
     effect   = 0      # load
     first    = 0
@@ -534,9 +534,9 @@ component t4 {        # Text, id 13
     aph      = 127    # độ đục 0..127
     movex    = 0
     movey    = 0
-    x        = 19
+    x        = 74
     y        = 325
-    w        = 240
+    w        = 181
     h        = 61
     effect   = 0      # load
     first    = 0
@@ -727,5 +727,175 @@ component tm_rest {  # Timer, id 17
           rest_count=0
           tm_rest.en=0
         }
+    }
+}
+
+component thv : printpause.va1 {  # ColPic миниатюры строки, собирает сервис
+    vscope   = 0
+    txt_maxl = 12000
+}
+
+component th0 : printpause.cp0 {  # миниатюра строки 1
+    vscope   = 0
+    x        = 14
+    y        = 61
+    w        = 52
+    h        = 52
+    buffsize = 12000
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+        t0.pco=65504
+        q0.picc=30
+    }
+    event codesup {
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 21 99
+        printh 01
+        printh 00 01
+        t0.pco=65535
+        q0.picc=1
+    }
+}
+
+component th1 : printpause.cp0 {  # миниатюра строки 2
+    vscope   = 0
+    x        = 15
+    y        = 127
+    w        = 52
+    h        = 52
+    buffsize = 12000
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+        t1.pco=65504
+        q1.picc=30
+    }
+    event codesup {
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 21 99
+        printh 01
+        printh 00 02
+        t1.pco=65535
+        q1.picc=1
+    }
+}
+
+component th2 : printpause.cp0 {  # миниатюра строки 3
+    vscope   = 0
+    x        = 17
+    y        = 193
+    w        = 52
+    h        = 52
+    buffsize = 12000
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+        t2.pco=65504
+        q2.picc=30
+    }
+    event codesup {
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 21 99
+        printh 01
+        printh 00 03
+        t2.pco=65535
+        q2.picc=1
+    }
+}
+
+component th3 : printpause.cp0 {  # миниатюра строки 4
+    vscope   = 0
+    x        = 16
+    y        = 259
+    w        = 52
+    h        = 52
+    buffsize = 12000
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+        t3.pco=65504
+        q3.picc=30
+    }
+    event codesup {
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 21 99
+        printh 01
+        printh 00 04
+        t3.pco=65535
+        q3.picc=1
+    }
+}
+
+component th4 : printpause.cp0 {  # миниатюра строки 5
+    vscope   = 0
+    x        = 16
+    y        = 326
+    w        = 52
+    h        = 52
+    buffsize = 12000
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+        if(en_dim==1)
+        {
+          rest_count=0
+          tm_rest.en=1
+          dim=multiset.h0.val
+        }
+        t4.pco=65504
+        q4.picc=30
+    }
+    event codesup {
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 21 99
+        printh 01
+        printh 00 05
+        t4.pco=65535
+        q4.picc=1
     }
 }

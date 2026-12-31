@@ -324,7 +324,6 @@ component m0 {      # Hotspot, id 9
         printh 01
         printh 00 02
         printpause.tm0.en=1
-        printpause.cp0.write(printpause.va1.txt)
     }
 }
 

@@ -332,7 +332,7 @@ component tm_rest {  # Timer, id 7
 
 component cp0 {        # type 70, id 8
     type     = 70      # type 70
-    vscope   = 1       # global
+    vscope   = 0       # local: 100 КБ RAM только на этой странице
     drag     = 0       # no
     sendkey  = 0       # không gửi id
     aph      = 0       # độ đục 0..127
