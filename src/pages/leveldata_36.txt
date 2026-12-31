@@ -2122,3 +2122,28 @@ component tm_rest {  # Timer, id 53
         }
     }
 }
+
+component tsave : t3 {  # подпись кнопки сохранения Z-offset
+    vscope   = 0
+    x        = 190
+    y        = 8
+    w        = 78
+    h        = 30
+    pco      = rgb(170,178,190)
+    txt      = "Save"
+}
+
+component msave : m0 {  # Save: Z_OFFSET_APPLY_PROBE и SAVE_CONFIG (0x1040 = 7); «назад» больше не сохраняет
+    x        = 186
+    y        = 0
+    w        = 86
+    h        = 46
+    event codesup {
+        printh 5A A5
+        printh 06
+        printh 83
+        printh 10 40
+        printh 01
+        printh 00 07
+    }
+}

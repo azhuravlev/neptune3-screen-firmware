@@ -514,7 +514,7 @@ component lversion {       # Text, id 11
     xcen     = 2           # căn phải
     ycen     = 1           # căn giữa
     pw       = 0           # character
-    txt      = "n3s-1"
+    txt      = "n3s-2"
     txt_maxl = 32          # số byte chữ tối đa
     isbr     = 0           # không xuống dòng
     spax     = 0           # giãn chữ ngang
