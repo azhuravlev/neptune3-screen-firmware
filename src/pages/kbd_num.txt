@@ -111,6 +111,12 @@ component m0 {      # Hotspot, id 2
         }
     }
     event codesup {  # Touch Release Event
+        if(mode.val==1)
+        {
+          t0.txt=""
+          mode.val=0
+          page printpause
+        }
         if(t0.txt!="")
         {
           console.t0.txt=t0.txt
@@ -199,6 +205,24 @@ component m1 {      # Hotspot, id 5
     groupid1 = 0
     event codesdown {}  # Touch Press Event
     event codesup {  # Touch Release Event
+        // mode 1: номер слоя для паузы, кадр 0x4204 и назад на страницу печати
+        if(mode.val==1)
+        {
+          if(t0.txt!="")
+          {
+            strlen t0.txt,str_len.val
+            tot_len.val=str_len.val+4
+            printh 5A A5
+            prints tot_len.val,1
+            printh 42
+            printh 42 04
+            prints str_len.val,1
+            prints t0.txt,0
+          }
+          t0.txt=""
+          mode.val=0
+          page printpause
+        }
         if(t0.txt!="")
         {
           strlen t0.txt,str_len.val
@@ -780,7 +804,17 @@ component m20 {     # Hotspot, id 29
         }
     }
     event codesup {  # Touch Release Event
+        if(mode.val==1)
+        {
+          t0.txt=""
+          mode.val=0
+          page printpause
+        }
         console.slt0.txt=""
         page console
     }
+}
+
+component mode : tot_len {  # Variable: 1 — ввод слоя паузы, задаёт сервис
+    vscope   = 1            # global
 }
