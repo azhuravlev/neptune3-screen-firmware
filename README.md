@@ -21,10 +21,10 @@
 
 ## Сборка
 
-Правки делаются в `src/` обычным редактором. `.HMI` из текста собирает [nextion-hmitool](https://github.com/Thuong180702/nextion-hmitool) (MIT), закреплённый по коммиту:
+Правки делаются в `src/` обычным редактором. `.HMI` из текста собирает [nextion-hmitool](https://github.com/Thuong180702/nextion-hmitool) (MIT). Нужен наш форк, закреплённый по коммиту: upstream не регистрирует новые шрифты и картинки в `main.HMI` и не умеет UTF-8-шрифты для экранов TJC серии X.
 
 ```sh
-uv tool install git+https://github.com/Thuong180702/nextion-hmitool@50d2522f588b25d151fc8da9d1e8356348d87914
+uv tool install git+https://github.com/azhuravlev/nextion-hmitool@8984b8287e02a701611f6471f942d4c723f6b776
 ```
 
 1. Собрать `.HMI` на любой ОС:
@@ -53,6 +53,31 @@ uv tool install git+https://github.com/Thuong180702/nextion-hmitool@50d2522f588b
 - строки в JSON-экранировании.
 
 Описание формата — в README hmitool. `src/project.json` связывает файлы страниц с записями `.HMI` и хранит SHA256 базы; при сборке с `-o` он не меняется.
+
+### Шрифты
+
+Номер шрифта в компоненте (`font = N`) — позиция в списке ресурсов `main.HMI`, а не число в имени файла. Новые шрифты hmitool дописывает в конец списка, поэтому для них номер совпадает с префиксом файла. У старых шрифтов он другой: `font = 0` — `2_Arial_18`, `1` — `0_ch_jp_16`, `2` — `1_utf8_16_ascii`.
+
+| `font` | Файл             | Символы                           | Назначение                         |
+|--------|------------------|-----------------------------------|------------------------------------|
+| 3      | `3_Roboto_16.zi` | ASCII, Latin-1, кириллица, `–—…№` | имена файлов, подписи              |
+| 4      | `4_Roboto_24.zi` | ASCII, Latin-1 (`°·»`)            | кнопки, текст                      |
+| 5      | `5_Roboto_32.zi` | ASCII, Latin-1                    | температуры и другие крупные числа |
+| 6      | `6_Roboto_64.zi` | ASCII                             | заставка                           |
+
+Шрифты Roboto 2.138 (`Roboto-Regular.ttf` из [roboto-unhinted.zip](https://github.com/googlefonts/roboto/releases/download/v2.138/roboto-unhinted.zip), SHA256 архива `70f64c718510a601fbcf752aafe644314dacaeb85474dc689c89787c4a72a728`), лицензия Apache-2.0 — `src/fonts/LICENSE-Roboto.txt`. Пересборка:
+
+```sh
+hmitool font-gen Roboto-Regular.ttf -s 16 --encoding utf-8 --vertical --ranges 20-7E,A0-FF,400-45F,2013-2014,2026,2116 --name Roboto16
+hmitool font-gen Roboto-Regular.ttf -s 24 --encoding utf-8 --vertical --ranges 20-7E,A0-FF --name Roboto24
+hmitool font-gen Roboto-Regular.ttf -s 32 --encoding utf-8 --vertical --ranges 20-7E,A0-FF --name Roboto32
+hmitool font-gen Roboto-Regular.ttf -s 64 --encoding utf-8 --vertical --name Roboto64
+```
+
+Что важно знать про формат на этом экране:
+- экран ищет глиф по индексу. Набор до U+00FF занимает килобайты, а если в наборе есть символы дальше (кириллица), карта становится полной: 65 536 записей, около 655 КБ. Поэтому кириллица только в 16 px;
+- проект повёрнут на 90°, глифы хранятся по столбцам (`--vertical`); без этого текст рисуется косыми полосами;
+- стрелки `→` в Roboto 2.138 нет, вместо неё `»`.
 
 ## Переводы
 
