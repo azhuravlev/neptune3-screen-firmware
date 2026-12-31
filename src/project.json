@@ -255,23 +255,23 @@
     },
     {
       "entry": "61.pa",
-      "file": "pages/leveldata_49.txt"
+      "file": "pages/mesh.txt"
     },
     {
       "entry": "62.pa",
-      "file": "pages/leveling_49.txt"
+      "file": "pages/zprobe.txt"
     },
     {
       "entry": "63.pa",
-      "file": "pages/leveldata_64.txt"
+      "file": "pages/screws.txt"
     },
     {
       "entry": "64.pa",
-      "file": "pages/leveling_64.txt"
+      "file": "pages/pid.txt"
     },
     {
       "entry": "65.pa",
-      "file": "pages/leveling_25.txt"
+      "file": "pages/calib.txt"
     },
     {
       "entry": "66.pa",

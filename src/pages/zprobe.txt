@@ -1,0 +1,510 @@
+# Page "zprobe" — id 62 (was the empty "leveling_49" page). Мастер PROBE_CALIBRATE.
+# Шлёт 0x4203 = 62 при показе, кнопки — 0x5006:
+#   0 назад; 1 Start; 7–9 шаг 0.01/0.1/1; 10 ▲ (TESTZ +); 11 ▼; 12 Accept; 13 Abort.
+# Высоту (tz), подсказку (thint) и выбор шага (bs1..bs3 bco) задаёт сервис.
+# Шаблоны ": ИМЯ" hmitool берёт из исходного .HMI, поэтому блоки расписаны полностью.
+
+page zprobe {
+    type     = 121
+    vscope   = 0
+    drag     = 0
+    sendkey  = 0
+    aph      = 127
+    movex    = 0
+    movey    = 0
+    x        = 0
+    y        = 0
+    w        = 272
+    h        = 480
+    effect   = 0
+    first    = 0
+    time     = 300
+    lockobj  = 0
+    groupid0 = 0
+    groupid1 = 0
+    up       = 255
+    down     = 255
+    left     = 255
+    right    = 255
+    sta      = 1
+    bco      = rgb(20,23,28)
+    pic      = 65535
+    event codesload {
+        printh 5A A5 06 83 42 03 01 00 3E
+    }
+    event codesloadend {}
+    event codesdown {}
+    event codesup {}
+    event codesunload {}
+}
+
+component pback {
+    type     = 112
+    vscope   = 0
+    x        = 8
+    y        = 8
+    w        = 40
+    h        = 40
+    pic      = 235    # arrow_back
+    event codesdown {}
+    event codesup {}
+}
+
+component ttitle {
+    type     = 116
+    vscope   = 0
+    x        = 56
+    y        = 0
+    w        = 208
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = "Z-offset"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component hback {
+    type     = 109
+    vscope   = 0
+    x        = 0
+    y        = 0
+    w        = 56
+    h        = 56
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 06 01 00 00
+    }
+}
+
+# Высота и подсказка
+
+component tz {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 60
+    w        = 264
+    h        = 72
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 6
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = "0.000"
+    txt_maxl = 12
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component thint {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 132
+    w        = 264
+    h        = 28
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = "Press Start"
+    txt_maxl = 80
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component bstart {
+    type     = 98
+    vscope   = 0
+    x        = 4
+    y        = 164
+    w        = 264
+    h        = 52
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(40,46,56)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "Start"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 06 01 00 01
+    }
+}
+
+# ▼ ▲: плитка, значок, хотспот
+
+component tdown {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 220
+    w        = 130
+    h        = 76
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tup {
+    type     = 116
+    vscope   = 0
+    x        = 138
+    y        = 220
+    w        = 130
+    h        = 76
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component pdown {
+    type     = 112
+    vscope   = 0
+    x        = 49
+    y        = 238
+    w        = 40
+    h        = 40
+    pic      = 229    # keyboard_arrow_down
+    event codesdown {}
+    event codesup {}
+}
+
+component pup {
+    type     = 112
+    vscope   = 0
+    x        = 183
+    y        = 238
+    w        = 40
+    h        = 40
+    pic      = 228    # keyboard_arrow_up
+    event codesdown {}
+    event codesup {}
+}
+
+component hdown {
+    type     = 109
+    vscope   = 0
+    x        = 4
+    y        = 220
+    w        = 130
+    h        = 76
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 06 01 00 0B
+    }
+}
+
+component hup {
+    type     = 109
+    vscope   = 0
+    x        = 138
+    y        = 220
+    w        = 130
+    h        = 76
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 06 01 00 0A
+    }
+}
+
+# Шаг
+
+component bs1 {
+    type     = 98
+    vscope   = 0
+    x        = 4
+    y        = 300
+    w        = 85
+    h        = 56
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(40,46,56)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "0.01"
+    txt_maxl = 8
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 06 01 00 07
+    }
+}
+
+component bs2 {
+    type     = 98
+    vscope   = 0
+    x        = 93
+    y        = 300
+    w        = 85
+    h        = 56
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(47,129,247)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "0.1"
+    txt_maxl = 8
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 06 01 00 08
+    }
+}
+
+component bs3 {
+    type     = 98
+    vscope   = 0
+    x        = 182
+    y        = 300
+    w        = 86
+    h        = 56
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(40,46,56)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "1"
+    txt_maxl = 8
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 06 01 00 09
+    }
+}
+
+# Accept / Abort
+
+component bacc {
+    type     = 98
+    vscope   = 0
+    x        = 4
+    y        = 364
+    w        = 130
+    h        = 56
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(46,160,67)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "Accept"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 06 01 00 0C
+    }
+}
+
+component babort {
+    type     = 98
+    vscope   = 0
+    x        = 138
+    y        = 364
+    w        = 130
+    h        = 56
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(220,53,69)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "Abort"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 06 01 00 0D
+    }
+}
