@@ -62,13 +62,6 @@ if(restFlag!=0x12345678)
   repo leveling.va1.val,120
   repo main.va0.val,125
   repo en_dim,130
-  //获取机型信息
-  printh 5A A5
-  printh 06
-  printh 83
-  printh 10 44
-  printh 01
-  printh 00 16
 }
 baud=115200
 multiset.h0.val=50
