@@ -1,8 +1,9 @@
 """Заставка boot и homing: решётка корпуса N3P голубым на чёрном.
 
 Ортографическая проекция двоичного STL сверху (вдоль Z: решётка лежит
-плашмя), грани залиты цветом
-синего стиля n3s (#1E9BE8) с затенением по нормали, фон чёрный. Картинка
+плашмя) с наклоном TILT. Грани голубые (#1E9BE8) с затенением по нормали,
+верхний ярус (буквы N3P на ступице) высветлен по высоте, фон чёрный. Рисуется
+в SUPERSAMPLE раз крупнее и усредняется — края букв чёткие. Картинка
 вписывается в WIDTH×HEIGHT с полями и сохраняется как PNG без прозрачности
 (экран TJC её не знает).
 
@@ -13,7 +14,6 @@
 
 import struct
 import sys
-import zlib
 from pathlib import Path
 
 import matplotlib
@@ -22,12 +22,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.collections import PolyCollection
+from PIL import Image  # зависимость matplotlib
 
 WIDTH, HEIGHT = 200, 200  # px картинки на странице 272×480
 TILT = 15  # градусов наклона решётки к зрителю
 MARGIN = 8
 BLUE = np.array([0x1E, 0x9B, 0xE8]) / 255
 LIGHT = np.array([-0.35, 0.45, 1.0])  # свет сверху-слева, как на иконках
+HIGHLIGHT = np.array([0.55, 0.75, 0.85])  # добавка к верхнему ярусу (буквам)
+SUPERSAMPLE = 4
 
 
 def read_stl(path: Path) -> np.ndarray:
@@ -39,6 +42,9 @@ def read_stl(path: Path) -> np.ndarray:
 
 
 def render(triangles: np.ndarray, out: Path) -> None:
+    # высота грани до наклона: верх букв N3P выше ступицы, но смотрит туда же,
+    # поэтому различать их приходится по высоте, а не по нормали
+    height = triangles[:, :, 2].mean(axis=1)
     # наклон к зрителю: боковые грани рельефа дают объём
     t = np.radians(TILT)
     rotate = np.array([[1, 0, 0], [0, np.cos(t), -np.sin(t)], [0, np.sin(t), np.cos(t)]])
@@ -49,14 +55,22 @@ def render(triangles: np.ndarray, out: Path) -> None:
     length = np.linalg.norm(normals, axis=1)
     keep = length > 0
     triangles, normals = triangles[keep], normals[keep] / length[keep, None]
+    height = height[keep]
     facing = normals[:, 2] > 0  # смотрим сверху: видны грани с нормалью к +Z
-    triangles, normals = triangles[facing], normals[facing]
+    triangles, normals, height = triangles[facing], normals[facing], height[facing]
     shade = np.clip(normals @ (LIGHT / np.linalg.norm(LIGHT)), 0, 1)
-    colors = BLUE * (0.35 + 0.65 * shade[:, None])
+    rise = (height - height.min()) / (height.max() - height.min())
+    # верхний ярус (буквы) почти белёсо-голубой, нижние темнее
+    colors = np.clip(
+        BLUE * (0.3 + 0.6 * shade[:, None]) + rise[:, None] ** 10 * HIGHLIGHT, 0, 1
+    )
     order = np.argsort(triangles[:, :, 2].mean(axis=1))  # нижние первыми
     polys = triangles[order][:, :, :2]
 
-    fig = plt.figure(figsize=(WIDTH / 100, HEIGHT / 100), dpi=100)
+    # рисуем в SUPERSAMPLE раз крупнее и усредняем блоки: края букв чётче
+    fig = plt.figure(
+        figsize=(WIDTH * SUPERSAMPLE / 100, HEIGHT * SUPERSAMPLE / 100), dpi=100
+    )
     ax = fig.add_axes((0, 0, 1, 1))
     ax.set_facecolor("black")
     fig.patch.set_facecolor("black")
@@ -72,27 +86,12 @@ def render(triangles: np.ndarray, out: Path) -> None:
     ax.set_ylim(cy - HEIGHT / 2 / scale, cy + HEIGHT / 2 / scale)
     ax.axis("off")
     fig.canvas.draw()
-    rgb = np.asarray(fig.canvas.buffer_rgba())[:, :, :3]  # type: ignore[attr-defined]
+    big = np.asarray(fig.canvas.buffer_rgba())[:, :, :3].astype(float)  # type: ignore[attr-defined]
     plt.close(fig)
-    out.write_bytes(png_rgb(rgb))
-
-
-def png_rgb(rgb: np.ndarray) -> bytes:
-    """PNG RGB 8 бит без альфы: savefig пишет RGBA, а экрану альфа не нужна."""
-    h, w, _ = rgb.shape
-
-    def chunk(kind: bytes, body: bytes) -> bytes:
-        crc = zlib.crc32(kind + body)
-        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", crc)
-
-    raw = b"".join(b"\x00" + rgb[y].astype(np.uint8).tobytes() for y in range(h))
-    head = struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)
-    return (
-        b"\x89PNG\r\n\x1a\n"
-        + chunk(b"IHDR", head)
-        + chunk(b"IDAT", zlib.compress(raw, 9))
-        + chunk(b"IEND", b"")
-    )
+    s = SUPERSAMPLE
+    rgb = big.reshape(HEIGHT, s, WIDTH, s, 3).mean(axis=(1, 3)).round()
+    # RGB без альфы: savefig пишет RGBA, а экрану альфа не нужна
+    Image.fromarray(rgb.astype(np.uint8), "RGB").save(out)
 
 
 def main() -> None:

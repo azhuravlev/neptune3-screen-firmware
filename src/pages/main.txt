@@ -782,9 +782,9 @@ component fav0 {
     type     = 116
     vscope   = 0
     x        = 2
-    y        = 344
+    y        = 348    # 4 px зазора под плитками Macros/Calibrate
     w        = 66
-    h        = 56
+    h        = 52
     sta      = 1
     style    = 0
     key      = 255
@@ -818,9 +818,9 @@ component fav1 {
     type     = 116
     vscope   = 0
     x        = 70
-    y        = 344
+    y        = 348    # 4 px зазора под плитками Macros/Calibrate
     w        = 66
-    h        = 56
+    h        = 52
     sta      = 1
     style    = 0
     key      = 255
@@ -854,9 +854,9 @@ component fav2 {
     type     = 116
     vscope   = 0
     x        = 138
-    y        = 344
+    y        = 348    # 4 px зазора под плитками Macros/Calibrate
     w        = 66
-    h        = 56
+    h        = 52
     sta      = 1
     style    = 0
     key      = 255
@@ -890,9 +890,9 @@ component fav3 {
     type     = 116
     vscope   = 0
     x        = 206
-    y        = 344
+    y        = 348    # 4 px зазора под плитками Macros/Calibrate
     w        = 66
-    h        = 56
+    h        = 52
     sta      = 1
     style    = 0
     key      = 255
@@ -929,7 +929,7 @@ component pfav0 {
     type     = 112
     vscope   = 0
     x        = 15
-    y        = 352
+    y        = 354
     w        = 40
     h        = 40
     pic      = 268
@@ -948,7 +948,7 @@ component pfav1 {
     type     = 112
     vscope   = 0
     x        = 83
-    y        = 352
+    y        = 354
     w        = 40
     h        = 40
     pic      = 268
@@ -967,7 +967,7 @@ component pfav2 {
     type     = 112
     vscope   = 0
     x        = 151
-    y        = 352
+    y        = 354
     w        = 40
     h        = 40
     pic      = 268
@@ -986,7 +986,7 @@ component pfav3 {
     type     = 112
     vscope   = 0
     x        = 219
-    y        = 352
+    y        = 354
     w        = 40
     h        = 40
     pic      = 268
