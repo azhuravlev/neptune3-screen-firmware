@@ -35,7 +35,6 @@ if(restFlag!=0x12345678)
   restFlag1=0
   printpause.printprocess.val=0
   printpause.printvalue.txt=""
-  leveling.va1.val=0
   main.va0.val=0
   //写默认值
   wepo losspage,5
@@ -45,7 +44,6 @@ if(restFlag!=0x12345678)
   wepo restFlag1,105
   //wepo printpause.printprocess.val,110
   //wepo printpause.printvalue.txt,115
-  wepo leveling.va1.val,120
   wepo en_dim,130
   //写标志值
   wepo 0x12345678,1020
@@ -59,7 +57,6 @@ if(restFlag!=0x12345678)
   repo restFlag1,105
   //repo printpause.printprocess.val,110
   //repo printpause.printvalue.txt,115
-  repo leveling.va1.val,120
   repo main.va0.val,125
   repo en_dim,130
 }

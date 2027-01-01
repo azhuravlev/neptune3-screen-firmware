@@ -124,45 +124,6 @@ page keybdB {         # Page, id 0
             printh 01
             prints pretemp.va1.val,0
           }
-        }else if(loadpageid.val==9)
-        {
-          if(p[loadpageid.val].b[loadcmpid.val].id==9)
-          {
-            covx prefilament.filamentlength.txt,prefilament.va0.val,0,0
-            //    if(prefilament.va0.val>=300)
-            //    {
-            //      prefilament.va0.val=300
-            //      prefilament.filamentlength.txt="300"
-            //    }else if(prefilament.va0.val<10)
-            //    {
-            //      prefilament.va0.val=prefilament.va2.val
-            //      covx prefilament.va0.val,prefilament.filamentlength.txt,0,0
-            //    }
-            printh 5A A5
-            printh 06
-            printh 83
-            printh 10 54
-            printh 01
-            prints prefilament.va0.val,0
-          }else if(p[loadpageid.val].b[loadcmpid.val].id==10)
-          {
-            covx prefilament.filamentspeed.txt,prefilament.va1.val,0,0
-            //    if(prefilament.va1.val>=360)
-            //    {
-            //      prefilament.va1.val=360
-            //      prefilament.filamentlength.txt="360"
-            //    }else if(prefilament.va1.val<10)
-            //    {
-            //      prefilament.va1.val=prefilament.va2.val
-            //      covx prefilament.va1.val,prefilament.filamentspeed.txt,0,0
-            //    }
-            printh 5A A5
-            printh 06
-            printh 83
-            printh 10 58
-            printh 01
-            prints prefilament.va1.val,0
-          }
         }
     }
 }
