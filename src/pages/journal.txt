@@ -98,14 +98,188 @@ component hback {
     }
 }
 
-# Записи: 6 строк по 60 px
+# Записи: 6 строк по 60 px. Плитки tr — фон, e — текст с отступом 8 px
 
-component e1 {
+component tr1 {
     type     = 116
     vscope   = 0
     x        = 4
     y        = 60
     w        = 264
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tr2 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 120
+    w        = 264
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tr3 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 180
+    w        = 264
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tr4 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 240
+    w        = 264
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tr5 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 300
+    w        = 264
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component tr6 {
+    type     = 116
+    vscope   = 0
+    x        = 4
+    y        = 360
+    w        = 264
+    h        = 56
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component e1 {
+    type     = 116
+    vscope   = 0
+    x        = 12
+    y        = 60
+    w        = 248
     h        = 56
     sta      = 1
     style    = 0
@@ -132,9 +306,9 @@ component e1 {
 component e2 {
     type     = 116
     vscope   = 0
-    x        = 4
+    x        = 12
     y        = 120
-    w        = 264
+    w        = 248
     h        = 56
     sta      = 1
     style    = 0
@@ -161,9 +335,9 @@ component e2 {
 component e3 {
     type     = 116
     vscope   = 0
-    x        = 4
+    x        = 12
     y        = 180
-    w        = 264
+    w        = 248
     h        = 56
     sta      = 1
     style    = 0
@@ -190,9 +364,9 @@ component e3 {
 component e4 {
     type     = 116
     vscope   = 0
-    x        = 4
+    x        = 12
     y        = 240
-    w        = 264
+    w        = 248
     h        = 56
     sta      = 1
     style    = 0
@@ -219,9 +393,9 @@ component e4 {
 component e5 {
     type     = 116
     vscope   = 0
-    x        = 4
+    x        = 12
     y        = 300
-    w        = 264
+    w        = 248
     h        = 56
     sta      = 1
     style    = 0
@@ -248,9 +422,9 @@ component e5 {
 component e6 {
     type     = 116
     vscope   = 0
-    x        = 4
+    x        = 12
     y        = 360
-    w        = 264
+    w        = 248
     h        = 56
     sta      = 1
     style    = 0
