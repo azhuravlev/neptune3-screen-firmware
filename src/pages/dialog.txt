@@ -62,7 +62,7 @@ component ttitle {
     key      = 255
     borderc  = 0
     borderw  = 0
-    font     = 4      # Roboto 24
+    font     = 3      # Roboto 16: заголовок задают макросы (prompt_begin), нужна кириллица
     bco      = rgb(20,23,28)
     picc     = 65535
     pic      = 65535
