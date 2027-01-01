@@ -139,7 +139,7 @@ component tprof {
     key      = 255
     borderc  = 0
     borderw  = 0
-    font     = 3
+    font     = 4      # 24 px: после загрузки профиля сервис пишет сюда зелёное «<имя> loaded»
     bco      = rgb(20,23,28)
     picc     = 65535
     pic      = 65535

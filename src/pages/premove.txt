@@ -707,7 +707,7 @@ component thint {
     xcen     = 1
     ycen     = 1
     pw       = 0
-    txt      = "Step, mm: applies to X, Y and Z"
+    txt      = ""     # подпись про мм убрана: единица видна на кнопках шага
     txt_maxl = 40
     isbr     = 1
     spax     = 0

@@ -30,6 +30,8 @@ page wait {
     event codesload {
         printh 5A A5 06 83 42 03 01 00 1B
         t1.txt="Please wait"
+        ttemp.txt=""
+        vis bcancel,0
         losspage=27
         wepo losspage,5
     }
@@ -118,4 +120,74 @@ component pwait {
     pic      = 242    # schedule
     event codesdown {}
     event codesup {}
+}
+
+# Прогрев перед картой стола: сервис пишет температуры и показывает Cancel,
+# который шлёт 0x5006 = 1 (TURN_OFF_HEATERS и возврат на mesh)
+
+component ttemp {
+    type     = 116
+    vscope   = 0
+    x        = 8
+    y        = 328
+    w        = 256
+    h        = 36
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    bco      = rgb(20,23,28)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(240,160,32)
+    xcen     = 1
+    ycen     = 1
+    pw       = 0
+    txt      = ""
+    txt_maxl = 40
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component bcancel {
+    type     = 98
+    vscope   = 0
+    x        = 4
+    y        = 412
+    w        = 264
+    h        = 56
+    sta      = 1
+    style    = 0
+    borderc  = 0
+    borderw  = 0
+    font     = 4
+    pic      = 65535
+    picc     = 65535
+    bco      = rgb(40,46,56)
+    pic2     = 65535
+    picc2    = 65535
+    bco2     = rgb(60,70,84)
+    pco      = rgb(230,233,238)
+    pco2     = rgb(230,233,238)
+    xcen     = 1
+    ycen     = 1
+    txt      = "Cancel"
+    txt_maxl = 12
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 06 01 00 01
+    }
 }

@@ -132,7 +132,7 @@ component pestop {
     y        = 8
     w        = 40
     h        = 40
-    pic      = 248    # report
+    pic      = 285    # report, красная: аварийная остановка
     event codesdown {}
     event codesup {}
 }
@@ -800,7 +800,7 @@ component fav0 {
     pw       = 0
     txt      = ""
     txt_maxl = 60
-    isbr     = 1
+    isbr     = 0      # одна строка: длинное имя сервис обрезает с «..»
     spax     = 0
     spay     = 0
     event codesdown {
@@ -836,7 +836,7 @@ component fav1 {
     pw       = 0
     txt      = ""
     txt_maxl = 60
-    isbr     = 1
+    isbr     = 0      # одна строка: длинное имя сервис обрезает с «..»
     spax     = 0
     spay     = 0
     event codesdown {
@@ -872,7 +872,7 @@ component fav2 {
     pw       = 0
     txt      = ""
     txt_maxl = 60
-    isbr     = 1
+    isbr     = 0      # одна строка: длинное имя сервис обрезает с «..»
     spax     = 0
     spay     = 0
     event codesdown {
@@ -908,9 +908,88 @@ component fav3 {
     pw       = 0
     txt      = ""
     txt_maxl = 60
-    isbr     = 1
+    isbr     = 0      # одна строка: длинное имя сервис обрезает с «..»
     spax     = 0
     spay     = 0
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 01 01 00 17
+    }
+}
+
+# Иконки избранных макросов поверх кнопок (268–283, favorite_macros ИМЯ:иконка).
+# Сервис задаёт pic и vis; касание иконки шлёт то же, что и кнопка под ней.
+
+component pfav0 {
+    type     = 112
+    vscope   = 0
+    x        = 15
+    y        = 352
+    w        = 40
+    h        = 40
+    pic      = 268
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 01 01 00 14
+    }
+}
+
+component pfav1 {
+    type     = 112
+    vscope   = 0
+    x        = 83
+    y        = 352
+    w        = 40
+    h        = 40
+    pic      = 268
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 01 01 00 15
+    }
+}
+
+component pfav2 {
+    type     = 112
+    vscope   = 0
+    x        = 151
+    y        = 352
+    w        = 40
+    h        = 40
+    pic      = 268
+    event codesdown {
+        if(en_beep==1)
+        {
+          beep 50
+        }
+    }
+    event codesup {
+        printh 5A A5 06 83 50 01 01 00 16
+    }
+}
+
+component pfav3 {
+    type     = 112
+    vscope   = 0
+    x        = 219
+    y        = 352
+    w        = 40
+    h        = 40
+    pic      = 268
     event codesdown {
         if(en_beep==1)
         {

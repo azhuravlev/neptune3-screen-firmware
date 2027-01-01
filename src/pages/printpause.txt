@@ -107,7 +107,7 @@ component pestop {
     y        = 8
     w        = 40
     h        = 40
-    pic      = 248    # report
+    pic      = 285    # report, красная: аварийная остановка
     event codesdown {}
     event codesup {}
 }
@@ -421,9 +421,12 @@ component tlayer {
 
 # Плитки: сопло, стол (5); скорость·поток, обдув (6)
 
-component nozzletemp {
+# Температура: иконка слева, текущая 32 px и цель «» 220» 16 px справа от неё,
+# чтобы трёхзначные 212/220 не уходили под иконку.
+
+component bgnoz {
     type     = 116
-    vscope   = 1
+    vscope   = 0
     x        = 4
     y        = 308
     w        = 130
@@ -433,15 +436,73 @@ component nozzletemp {
     key      = 255
     borderc  = 0
     borderw  = 0
-    font     = 4
+    font     = 3
     bco      = rgb(40,46,56)
     picc     = 65535
     pic      = 65535
     pco      = rgb(230,233,238)
-    xcen     = 2
+    xcen     = 0
     ycen     = 1
     pw       = 0
-    txt      = "0/0 "
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component nozzletemp {
+    type     = 116
+    vscope   = 1
+    x        = 52
+    y        = 310
+    w        = 80
+    h        = 32
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 5
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = "0°"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component nozzlet {
+    type     = 116
+    vscope   = 1
+    x        = 52
+    y        = 342
+    w        = 80
+    h        = 20
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = "» 0"
     txt_maxl = 20
     isbr     = 0
     spax     = 0
@@ -462,9 +523,9 @@ component pnoz {
     event codesup {}
 }
 
-component bedtemp {
+component bgbed {
     type     = 116
-    vscope   = 1
+    vscope   = 0
     x        = 138
     y        = 308
     w        = 130
@@ -474,15 +535,73 @@ component bedtemp {
     key      = 255
     borderc  = 0
     borderw  = 0
-    font     = 4
+    font     = 3
     bco      = rgb(40,46,56)
     picc     = 65535
     pic      = 65535
     pco      = rgb(230,233,238)
-    xcen     = 2
+    xcen     = 0
     ycen     = 1
     pw       = 0
-    txt      = "0/0 "
+    txt      = ""
+    txt_maxl = 4
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component bedtemp {
+    type     = 116
+    vscope   = 1
+    x        = 186
+    y        = 310
+    w        = 80
+    h        = 32
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 5
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(230,233,238)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = "0°"
+    txt_maxl = 20
+    isbr     = 0
+    spax     = 0
+    spay     = 0
+    event codesdown {}
+    event codesup {}
+}
+
+component bedt {
+    type     = 116
+    vscope   = 1
+    x        = 186
+    y        = 342
+    w        = 80
+    h        = 20
+    sta      = 1
+    style    = 0
+    key      = 255
+    borderc  = 0
+    borderw  = 0
+    font     = 3
+    bco      = rgb(40,46,56)
+    picc     = 65535
+    pic      = 65535
+    pco      = rgb(150,158,170)
+    xcen     = 0
+    ycen     = 1
+    pw       = 0
+    txt      = "» 0"
     txt_maxl = 20
     isbr     = 0
     spax     = 0
